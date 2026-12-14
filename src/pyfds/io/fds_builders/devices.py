@@ -56,6 +56,23 @@ class DeviceBuilders:
             node_id=self._strs(d, "NODE_ID"),
             cell_l=self._flt(d, "CELL_L"),
             relative=self._bool(d, "RELATIVE"),
+            points=self._int(d, "POINTS"),
+            spatial_statistic=self._str(d, "SPATIAL_STATISTIC") or None,
+            time_averaged=self._bool(d, "TIME_AVERAGED"),
+            output=self._bool(d, "OUTPUT", True) if "OUTPUT" in d else None,
+            statistics_start=self._flt(d, "STATISTICS_START"),
+            statistics_end=self._flt(d, "STATISTICS_END"),
+            depth=self._flt(d, "DEPTH"),
+            time_history=self._bool(d, "TIME_HISTORY") if "TIME_HISTORY" in d else None,
+            matl_id=self._str1(d, "MATL_ID"),
+            init_id=self._str1(d, "INIT_ID"),
+            part_id=self._str1(d, "PART_ID"),
+            z_id=self._str1(d, "Z_ID"),
+            smoothing_factor=self._flt(d, "SMOOTHING_FACTOR"),
+            time_period=self._flt(d, "TIME_PERIOD"),
+            quantity_range=(tuple(self._floats(d, "QUANTITY_RANGE")) if len(self._floats(d, "QUANTITY_RANGE") or []) == 2 else None),
+            velo_index=self._int(d, "VELO_INDEX"),
+            move_id=self._str1(d, "MOVE_ID"),
         ))
 
     def _parse_slcf(self, p: FdsProject, d: Dict) -> None:
@@ -89,7 +106,8 @@ class DeviceBuilders:
     def _parse_bndf(self, p: FdsProject, d: Dict) -> None:
         name = self._str(d, "ID", f"BNDF_{len(p.bndfs)}")
         p.add_entity(BoundaryFile(name=name,
-                                   quantity=self._str(d, "QUANTITY", "WALL TEMPERATURE")))
+                                   quantity=self._str(d, "QUANTITY", "WALL TEMPERATURE"),
+                                   cell_centered=self._bool(d, "CELL_CENTERED")))
 
     def _parse_isof(self, p: FdsProject, d: Dict) -> None:
         name = self._str(d, "ID", f"ISOF_{len(p.isofs)}")

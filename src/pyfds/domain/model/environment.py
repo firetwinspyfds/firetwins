@@ -21,6 +21,15 @@ class Init(FdsEntity):
     part_id: Optional[str] = None
     n_particles: Optional[int] = None
     n_particles_pua: Optional[float] = None
+    n_particles_per_cell: Optional[int] = None    # N_PARTICLES_PER_CELL
+    dry: Optional[bool] = None                    # DRY - region is dry (vegetation fuel moisture is not taken from the surroundings)
+    mass_per_volume: Optional[float] = None       # MASS_PER_VOLUME (kg/m3) of a particle cloud
+    mass_per_time: Optional[float] = None         # MASS_PER_TIME (kg/s)
+    height: Optional[float] = None                # HEIGHT (m) of a cone or cylinder shape
+    dt_insert: Optional[float] = None             # DT_INSERT (s) - interval of repeated particle insertion
+    uvw: Optional[Tuple[float, float, float]] = None   # UVW - initial velocity
+    cell_centered: Optional[bool] = None          # CELL_CENTERED - place particles at cell centres
+    mult_id: Optional[str] = None                 # MULT_ID - replicate the region with a &MULT
     # Phase 1 additions
     shape: str = "BLOCK"                                        # BLOCK, SPHERE, CONE, RING
     radius: Optional[float] = None                              # sphere/cone/ring radius

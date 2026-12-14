@@ -150,6 +150,22 @@ class Surface(FdsEntity):
     no_slip: bool = False                              # NO_SLIP — explicit viscous (no-slip) wall BC
     tau_t: Optional[float] = None                     # TAU_T — temperature ramp-up time (s)
     tau_v: Optional[float] = None                     # TAU_V — velocity (mass flow) ramp-up time (s); 0 = instantly at full flow
+    heat_transfer_coefficient_back: Optional[float] = None           # HEAT_TRANSFER_COEFFICIENT_BACK (W/m2/K) - heat transfer to the back side
+    length: Optional[float] = None           # LENGTH (m) - length of a cylinder or sphere surface
+    width: Optional[float] = None           # WIDTH (m) - width of a sheet surface
+    surface_volume_ratio: Optional[float] = None           # SURFACE_VOLUME_RATIO (1/m) of a particle or vegetation surface
+    moisture_content: Optional[float] = None           # MOISTURE_CONTENT (kg/kg dry) of vegetation
+    moisture_fraction: Optional[float] = None           # MOISTURE_FRACTION of a layer
+    reference_heat_flux: Optional[float] = None           # REFERENCE_HEAT_FLUX (kW/m2) of a cone-calorimeter based surface
+    reference_heat_flux_time_interval: Optional[float] = None           # REFERENCE_HEAT_FLUX_TIME_INTERVAL (s)
+    reference_thickness: Optional[float] = None           # REFERENCE_THICKNESS (m)
+    tau_mf: Optional[float] = None           # TAU_MF (s) - mass flux ramp-up time
+    mlrpua: Optional[float] = None           # MLRPUA (kg/m2/s) - mass loss rate per unit area
+    profile: Optional[str] = None           # PROFILE - velocity profile of an inflow (ATMOSPHERIC, PARABOLIC)
+    tmp_gas_front: Optional[float] = None           # TMP_GAS_FRONT (deg C) - temperature of the gas injected from the surface
+    ramp_tmp_gas_front: Optional[str] = None           # RAMP_TMP_GAS_FRONT - ramp of that temperature
+    minimum_layer_mass_fraction: Optional[float] = None           # MINIMUM_LAYER_MASS_FRACTION - remaining mass fraction below which a layer is removed
+    ramp_ef: Optional[str] = None           # RAMP_EF - ramp of EXTERNAL_FLUX
     area_multiplier: Optional[float] = None           # AREA_MULTIPLIER — real surface area per unit of modelled area (e.g. the sticks of a wood crib)
     default: bool = False                             # DEFAULT — the surface of every solid face that has no SURF_ID
     roughness: Optional[float] = None                  # ROUGHNESS (m) — wall roughness for log-law
@@ -260,6 +276,14 @@ class Particle(FdsEntity):
     monodisperse: bool = False                       # MONODISPERSE - one diameter, no size distribution
     target_only: bool = False                        # TARGET_ONLY - solid particles that only receive heat
     initial_temperature: Optional[float] = None      # INITIAL_TEMPERATURE (deg C)
+    static: Optional[bool] = None                    # STATIC - particles that stay where they are inserted (vegetation)
+    drag_coefficient: Optional[float] = None         # DRAG_COEFFICIENT - fixed drag coefficient
+    ember_particle: Optional[bool] = None            # EMBER_PARTICLE - burning particle that can be blown off as an ember
+    ember_density_threshold: Optional[float] = None  # EMBER_DENSITY_THRESHOLD (kg/m3)
+    ember_velocity_threshold: Optional[float] = None # EMBER_VELOCITY_THRESHOLD (m/s)
+    primary_breakup_length: Optional[float] = None   # PRIMARY_BREAKUP_LENGTH (m)
+    primary_breakup_drag_reduction_factor: Optional[float] = None
+    heat_of_combustion: Optional[float] = None       # HEAT_OF_COMBUSTION (kJ/kg) of a fuel particle
     minimum_diameter: Optional[float] = None         # MINIMUM_DIAMETER (micron)
     maximum_diameter: Optional[float] = None         # MAXIMUM_DIAMETER (micron)
     free_area_fraction: Optional[float] = None       # FREE_AREA_FRACTION - mesh-like targets

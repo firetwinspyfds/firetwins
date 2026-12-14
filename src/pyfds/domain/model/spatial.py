@@ -92,6 +92,10 @@ class Vent(FdsEntity):
     ctrl_id: Optional[str] = None
     devc_id: Optional[str] = None
     dynamic_pressure: Optional[float] = None
+    mult_id: Optional[str] = None                 # MULT_ID - replicate the vent with a &MULT
+    radius: Optional[float] = None                # RADIUS (m) - circular vent (with XYZ)
+    xyz: Optional[Tuple[float, float, float]] = None   # XYZ - centre of a circular vent
+    obst_id: Optional[str] = None                 # OBST_ID - obstruction the vent is attached to
     transparency: float = 0.0
     # Extended VENT fields (extended fields)
     ior: Optional[int] = None                          # IOR ±1/±2/±3 — oriented normal for mesh-interior vents

@@ -61,6 +61,20 @@ class Device(FdsEntity):
     node_id: Optional[List[str]] = None   # NODE_ID - HVAC node(s) an output refers to
     cell_l: Optional[float] = None        # CELL_L (m) - distance along a duct for a duct-cell output
     relative: bool = False                # RELATIVE - node enthalpy relative to the duct quantity
+    output: Optional[bool] = None         # OUTPUT - .FALSE. keeps the device out of the CSV file
+    statistics_start: Optional[float] = None   # STATISTICS_START (s) - time the statistic starts
+    statistics_end: Optional[float] = None     # STATISTICS_END (s)
+    depth: Optional[float] = None         # DEPTH (m) - depth into a solid for a solid-phase output
+    time_history: Optional[bool] = None   # TIME_HISTORY - write the device time history
+    matl_id: Optional[str] = None         # MATL_ID - material an output refers to
+    init_id: Optional[str] = None         # INIT_ID - INIT region a particle output refers to
+    part_id: Optional[str] = None         # PART_ID - particle class an output refers to
+    z_id: Optional[str] = None            # Z_ID - lumped species an output refers to
+    smoothing_factor: Optional[float] = None   # SMOOTHING_FACTOR - weight of a running average
+    time_period: Optional[float] = None   # TIME_PERIOD (s) - averaging period
+    quantity_range: Optional[Tuple[float, float]] = None   # QUANTITY_RANGE - range of a SPRINKLER-type or histogram output
+    velo_index: Optional[int] = None      # VELO_INDEX - 1 = velocity along the device orientation, 2 = speed
+    move_id: Optional[str] = None         # MOVE_ID - transformation applied to the device position
 
 
 class Prop(FdsEntity):

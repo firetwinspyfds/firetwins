@@ -77,6 +77,11 @@ class FdsWriterDevicesMixin:
         if getattr(obj, "node_id", None):                         d["NODE_ID"]            = list(obj.node_id)
         if getattr(obj, "cell_l", None) is not None:              d["CELL_L"]             = obj.cell_l
         if getattr(obj, "relative", False):                       d["RELATIVE"]           = True
+        for attr, key in (("output", "OUTPUT"), ("statistics_start", "STATISTICS_START"), ("statistics_end", "STATISTICS_END"), ("depth", "DEPTH"),
+                          ("time_history", "TIME_HISTORY"), ("matl_id", "MATL_ID"), ("init_id", "INIT_ID"), ("part_id", "PART_ID"), ("z_id", "Z_ID"),
+                          ("smoothing_factor", "SMOOTHING_FACTOR"), ("time_period", "TIME_PERIOD"), ("velo_index", "VELO_INDEX"), ("move_id", "MOVE_ID")):
+            if getattr(obj, attr, None) is not None:              d[key] = getattr(obj, attr)
+        if getattr(obj, "quantity_range", None) is not None:      d["QUANTITY_RANGE"]     = list(obj.quantity_range)
         return _nl("DEVC", d)
 
     def _write_slice(self, obj: Slice) -> str:

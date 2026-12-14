@@ -101,3 +101,41 @@ def test_matl_mw_is_typed_and_written(tmp_path):
     p = FdsParser().parse(str(src))
     assert next(m for m in p.materials if m.name == "BENZENE").mw == 78.1
     assert "MW=78.1" in _line(FdsWriter().to_string(p), "&MATL")
+
+
+def test_device_vent_and_bndf_keywords_are_typed_not_extras(tmp_path):
+    src = tmp_path / "in.fds"
+    src.write_text("&HEAD CHID='t' /\n&MESH IJK=10,10,10, XB=0,1,0,1,0,1 /\n"
+                   "&DEVC ID='a', QUANTITY='TEMPERATURE', XB=0,1,0,1,0,1, SPATIAL_STATISTIC='MEAN', STATISTICS_START=5., POINTS=10, OUTPUT=.FALSE., DEPTH=0.01 /\n"
+                   "&VENT XB=0,1,0,1,0,0, SURF_ID='OPEN', COLOR='RED', MULT_ID='M' /\n&VENT XYZ=.5,.5,0, RADIUS=0.2, SURF_ID='OPEN' /\n"
+                   "&BNDF QUANTITY='WALL TEMPERATURE', CELL_CENTERED=.TRUE. /\n&TAIL /\n")
+    p = FdsParser().parse(str(src))
+    for o in list(p.devices) + list(p.vents) + list(p.bndfs):
+        assert not o.fds_extra
+    assert p.devices[0].statistics_start == 5.0 and p.devices[0].output is False and p.devices[0].spatial_statistic == "MEAN"
+    out = FdsWriter().to_string(p)
+    dev = _line(out, "&DEVC")
+    for tok in ("SPATIAL_STATISTIC='MEAN'", "STATISTICS_START=5.0", "POINTS=10", "OUTPUT=.FALSE.", "DEPTH=0.01"):
+        assert tok in dev
+    circ = [l for l in out.splitlines() if l.startswith("&VENT") and "RADIUS" in l][0]
+    assert "XB=" not in circ and "XYZ=0.5,0.5,0.0" in circ
+    assert "CELL_CENTERED=.TRUE." in _line(out, "&BNDF")
+
+
+def test_particle_init_and_surface_keywords_are_typed_not_extras(tmp_path):
+    src = tmp_path / "in.fds"
+    src.write_text("&HEAD CHID='t' /\n&MESH IJK=10,10,10, XB=0,1,0,1,0,1 /\n"
+                   "&PART ID='G', STATIC=.TRUE., DRAG_COEFFICIENT=2.8, QUANTITIES='PARTICLE TEMPERATURE','PARTICLE MASS', ORIENTATION=0,0,1, SPEC_ID='WATER VAPOR', N_STRATA=3 /\n"
+                   "&INIT ID='i', XB=0,1,0,1,0,1, PART_ID='G', N_PARTICLES_PER_CELL=1, DRY=.TRUE., MASS_PER_VOLUME=0.5, HEIGHT=0.3, DT_INSERT=2., UVW=1,0,0 /\n"
+                   "&SURF ID='S', LENGTH=0.5, SURFACE_VOLUME_RATIO=9770., MOISTURE_CONTENT=0.06, TAU_MF=5., RAMP_EF='r', REFERENCE_HEAT_FLUX=25,50 /\n&TAIL /\n")
+    p = FdsParser().parse(str(src))
+    assert not p.particles[0].fds_extra and not p.inits[0].fds_extra
+    assert p.particles[0].quantities == ["PARTICLE TEMPERATURE", "PARTICLE MASS"] and p.particles[0].n_strata == 3
+    assert p.surfaces[0].fds_extra == {"REFERENCE_HEAT_FLUX": "25,50"}          # a list stays verbatim
+    out = FdsWriter().to_string(p)
+    for tok in ("STATIC=.TRUE.", "DRAG_COEFFICIENT=2.8", "SPEC_ID='WATER VAPOR'"):
+        assert tok in _line(out, "&PART")
+    for tok in ("N_PARTICLES_PER_CELL=1", "DRY=.TRUE.", "MASS_PER_VOLUME=0.5", "DT_INSERT=2.0", "UVW=1.0,0.0,0.0"):
+        assert tok in _line(out, "&INIT")
+    for tok in ("LENGTH=0.5", "SURFACE_VOLUME_RATIO=9770", "TAU_MF=5.0", "RAMP_EF='r'", "REFERENCE_HEAT_FLUX=25,50"):
+        assert tok in _line(out, "&SURF")

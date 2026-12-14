@@ -98,7 +98,7 @@ def roundtrip(body):
 def test_unmodelled_parameters_survive_a_round_trip():
     p, out = roundtrip("&VENT MB='XMIN' SURF_ID='OPEN' COLOR='RED' OUTLINE=.TRUE. /")
     assert p.vents[0].mb == "XMIN"                      # MB is modelled (mesh face); the rest is carried as extras
-    assert p.vents[0].fds_extra == {"COLOR": "'RED'", "OUTLINE": ".TRUE."}
+    assert p.vents[0].fds_extra == {"OUTLINE": ".TRUE."} and p.vents[0].color == "RED"
     line = next(l for l in out.splitlines() if l.startswith("&VENT"))
     assert "MB='XMIN'" in line and "COLOR='RED'" in line and "OUTLINE=.TRUE." in line
 

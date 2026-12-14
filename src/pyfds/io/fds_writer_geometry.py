@@ -65,6 +65,8 @@ class FdsWriterGeometryMixin:
             d = {"ID": obj.name, "SURF_ID": obj.surface_id, **{f"PB{a.upper()}": v for a, v in pb.items() if v is not None}}
         elif getattr(obj, "mb", None):
             d["MB"] = obj.mb                       # a mesh face: FDS takes the extent from the mesh, XB must not be given
+        elif getattr(obj, "radius", None) is not None and getattr(obj, "xyz", None) is not None:
+            d = {"ID": obj.name, "SURF_ID": obj.surface_id}          # a circular vent: XYZ + RADIUS, no XB
         else:
             d = {"ID": obj.name, "XB": self._xb(obj), "SURF_ID": obj.surface_id}
         if obj.ctrl_id: d["CTRL_ID"] = obj.ctrl_id
@@ -74,6 +76,10 @@ class FdsWriterGeometryMixin:
         if getattr(obj, "dynamic_pressure", None) is not None: d["DYNAMIC_PRESSURE"] = obj.dynamic_pressure
         if getattr(obj, "devc_id", None):                      d["DEVC_ID"]          = obj.devc_id
         if getattr(obj, "rgb", None):                          d["RGB"]              = list(obj.rgb)
+        if getattr(obj, "mult_id", None):                      d["MULT_ID"]          = obj.mult_id
+        if getattr(obj, "radius", None) is not None:           d["RADIUS"]           = obj.radius
+        if getattr(obj, "xyz", None) is not None:              d["XYZ"]              = list(obj.xyz)
+        if getattr(obj, "obst_id", None):                      d["OBST_ID"]          = obj.obst_id
         # Extended VENT fields
         if getattr(obj, "ior", None) is not None:              d["IOR"]              = obj.ior
         if getattr(obj, "uvw", None) is not None:              d["UVW"]              = list(obj.uvw)
@@ -105,6 +111,12 @@ class FdsWriterGeometryMixin:
         if obj.shape != "BLOCK":          d["SHAPE"]         = obj.shape
         if obj.radius is not None:        d["RADIUS"]        = obj.radius
         if obj.xyz_center is not None:    d["XYZ"]           = list(obj.xyz_center)
+        for key, attr in (("N_PARTICLES_PER_CELL", "n_particles_per_cell"), ("DRY", "dry"), ("MASS_PER_VOLUME", "mass_per_volume"),
+                          ("MASS_PER_TIME", "mass_per_time"), ("HEIGHT", "height"), ("DT_INSERT", "dt_insert"),
+                          ("CELL_CENTERED", "cell_centered"), ("MULT_ID", "mult_id")):
+            if getattr(obj, attr, None) is not None:
+                d[key] = getattr(obj, attr)
+        if getattr(obj, "uvw", None) is not None: d["UVW"] = list(obj.uvw)
         return _nl("INIT", d)
 
     def _write_particle(self, obj: Particle) -> str:
@@ -134,7 +146,11 @@ class FdsWriterGeometryMixin:
                 d[key] = True
         for key, attr in (("INITIAL_TEMPERATURE", "initial_temperature"), ("MINIMUM_DIAMETER", "minimum_diameter"),
                           ("MAXIMUM_DIAMETER", "maximum_diameter"), ("FREE_AREA_FRACTION", "free_area_fraction"),
-                          ("HORIZONTAL_VELOCITY", "horizontal_velocity"), ("VERTICAL_VELOCITY", "vertical_velocity")):
+                          ("HORIZONTAL_VELOCITY", "horizontal_velocity"), ("VERTICAL_VELOCITY", "vertical_velocity"),
+                          ("STATIC", "static"), ("DRAG_COEFFICIENT", "drag_coefficient"), ("EMBER_PARTICLE", "ember_particle"),
+                          ("EMBER_DENSITY_THRESHOLD", "ember_density_threshold"), ("EMBER_VELOCITY_THRESHOLD", "ember_velocity_threshold"),
+                          ("PRIMARY_BREAKUP_LENGTH", "primary_breakup_length"),
+                          ("PRIMARY_BREAKUP_DRAG_REDUCTION_FACTOR", "primary_breakup_drag_reduction_factor"), ("HEAT_OF_COMBUSTION", "heat_of_combustion")):
             if getattr(obj, attr, None) is not None:
                 d[key] = getattr(obj, attr)
         return _nl("PART", d)

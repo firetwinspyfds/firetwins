@@ -132,6 +132,12 @@ class SpatialBuilders:
                           tmp_exterior=self._flt(d, "TMP_EXTERIOR"),
                           n_eddy=self._int(d, "N_EDDY"), l_eddy=self._flt(d, "L_EDDY"), vel_rms=self._flt(d, "VEL_RMS"),
                           mb=mb, pbx=pb["x"], pby=pb["y"], pbz=pb["z"],
+                          color=self._str(d, "COLOR") or None,
+                          devc_id=self._str(d, "DEVC_ID") or None,
+                          dynamic_pressure=self._flt(d, "DYNAMIC_PRESSURE"),
+                          mult_id=self._str(d, "MULT_ID") or None, radius=self._flt(d, "RADIUS"),
+                          xyz=(tuple(self._floats(d, "XYZ")) if len(self._floats(d, "XYZ") or []) == 3 else None),
+                          obst_id=self._str(d, "OBST_ID") or None,
                           ))
 
     def _parse_zone(self, p: FdsProject, d: Dict) -> None:

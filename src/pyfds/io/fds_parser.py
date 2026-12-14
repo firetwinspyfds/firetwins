@@ -342,6 +342,16 @@ class FdsParser(ParamBuilders, SpatialBuilders, PhysicsBuilders, DeviceBuilders,
             return None
         return [v.strip().strip("'\"") for v in raw.split(",") if v.strip()]
 
+    def _str1(self, d: Dict, key: str) -> Optional[str]:
+        """A single string value, or None (key left as a pass-through extra) when the value is a list."""
+        raw = d.get(key)
+        if raw is None:
+            return None
+        if "," in raw:
+            self._unread(d, key)
+            return None
+        return raw.strip().strip("'\"") or None
+
     def _str(self, d: Dict, key: str, default: str = "") -> str:
         return d.get(key, default).strip().strip("'\"")
 
