@@ -101,7 +101,7 @@ class PresParams(BaseModel):
     fds_extra: Optional[Dict[str, str]] = None
     #: VELOCITY_TOLERANCE (m/s). None leaves it to FDS, which derives it from the cell size.
     velocity_tolerance: Optional[float] = None
-    max_pressure_iterations: int = 10           # FDS default; written only when changed
+    max_pressure_iterations: Optional[int] = None   # None = FDS default (10); written when set
     solver: str = "FFT"                         # SOLVER; FDS default, written only when changed
 
 

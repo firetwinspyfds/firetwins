@@ -79,11 +79,14 @@ class FdsWriterGeometryMixin:
         if getattr(obj, "uvw", None) is not None:              d["UVW"]              = list(obj.uvw)
         if getattr(obj, "spread_rate", None) is not None:      d["SPREAD_RATE"]      = obj.spread_rate
         if getattr(obj, "tmp_exterior", None) is not None:     d["TMP_EXTERIOR"]     = obj.tmp_exterior
+        if getattr(obj, "n_eddy", None) is not None:           d["N_EDDY"]           = obj.n_eddy
+        if getattr(obj, "l_eddy", None) is not None:           d["L_EDDY"]           = obj.l_eddy
+        if getattr(obj, "vel_rms", None) is not None:          d["VEL_RMS"]          = obj.vel_rms
         return _nl("VENT", d)
 
     def _write_init(self, obj: Init) -> str:
         d: Dict[str, Any] = {"ID": obj.name}
-        if obj.xyz_center is None:                # XYZ (point/shape centre) replaces XB
+        if obj.xyz_center is None and not obj.no_xb:     # XYZ (point/shape centre) replaces XB; neither given = the whole domain
             d["XB"] = self._xb(obj)
         if obj.temperature is not None:   d["TEMPERATURE"]   = obj.temperature
         if obj.density is not None and not self._requires(self._project, "6.9"):    # FDS 6.10 rejects DENSITY on &INIT

@@ -13,6 +13,7 @@ class Init(FdsEntity):
     x_min: float = 0.0; x_max: float = 1.0
     y_min: float = 0.0; y_max: float = 1.0
     z_min: float = 0.0; z_max: float = 1.0
+    no_xb: bool = False                                          # the source gave neither XB nor XYZ: FDS then uses the whole domain, so no XB is written
     temperature: Optional[float] = None
     density: Optional[float] = None
     spec_id: Optional[str] = None

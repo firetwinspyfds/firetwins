@@ -96,7 +96,7 @@ class FdsWriterHeadMixin:
     def _write_pres(self, p: FdsProject) -> str:
         # Only what the user set: FDS derives VELOCITY_TOLERANCE from the cell size, and the others have FDS defaults.
         d = {"VELOCITY_TOLERANCE": p.pres.velocity_tolerance}
-        if p.pres.max_pressure_iterations != 10:
+        if p.pres.max_pressure_iterations is not None:
             d["MAX_PRESSURE_ITERATIONS"] = p.pres.max_pressure_iterations
         if (p.pres.solver or "FFT").upper() != "FFT":
             d["SOLVER"] = p.pres.solver.upper()

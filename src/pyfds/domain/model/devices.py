@@ -133,6 +133,8 @@ class Slice(FdsEntity):
     cell_centered: bool = False
     # 3D volumetric slice: when set, XB replaces PBX/PBY/PBZ
     xb: Optional[Tuple[float, float, float, float, float, float]] = None
+    no_position: bool = False          # the source gave no PBX/PBY/PBZ, XB or DB (e.g. AGL_SLICE): no position is written
+    db: Optional[str] = None           # DB (XMIN..ZMAX): a slice on the boundary of the domain; written instead of PBX/PBY/PBZ
     spec_id: Optional[str] = None      # SPEC_ID - for VOLUME FRACTION, MASS FRACTION ... slices
 
 

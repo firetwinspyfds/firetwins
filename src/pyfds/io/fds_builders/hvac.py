@@ -48,12 +48,13 @@ class HvacBuilders:
                 d.get(k)
         elif "XYZ" in d:
             xyz = list(self._parse_xyz(d["XYZ"]))
+        duct_order = self._strs(d, "DUCT_ID") or []
         d.get("DUCT_ID")                        # derived from the duct records; do not keep as an extra
         fid = self._str(d, "FILTER_ID")
         if fid:
             self._hvac_state()["filter"][name] = fid
         p.add_entity(HvacNode(name=name, x=xyz[0], y=xyz[1], z=xyz[2], vent_id=self._str(d, "VENT_ID") or None,
-                              ambient=self._bool(d, "AMBIENT")))
+                              ambient=self._bool(d, "AMBIENT"), duct_order=list(duct_order)))
 
     def _hvac_duct(self, p: FdsProject, d: Dict) -> None:
         name = self._str(d, "ID", f"DUCT_ID_{len(p.hvac_ducts)}")

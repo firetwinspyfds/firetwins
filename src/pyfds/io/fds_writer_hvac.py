@@ -39,6 +39,8 @@ class FdsWriterHvacMixin:
         p = self._project
         d: Dict[str, Any] = {"TYPE_ID": "NODE", "ID": obj.name}
         ducts = [x.name for x in p.hvac_ducts if obj.name in (x.node_id_1, x.node_id_2)]
+        order = list(getattr(obj, "duct_order", None) or [])
+        ducts.sort(key=lambda n: order.index(n) if n in order else len(order))
         if not ducts and getattr(obj, "duct_id", None):
             ducts = [obj.duct_id]
         if ducts:                              d["DUCT_ID"] = ducts

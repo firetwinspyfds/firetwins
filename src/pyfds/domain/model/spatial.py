@@ -101,6 +101,9 @@ class Vent(FdsEntity):
     pbx: Optional[float] = None                        # PBX / PBY / PBZ — the vent is the whole plane at this position (inside the mesh); written instead of XB
     pby: Optional[float] = None
     pbz: Optional[float] = None
+    n_eddy: Optional[int] = None                       # N_EDDY — synthetic eddy method: number of eddies injected at an inlet vent
+    l_eddy: Optional[float] = None                     # L_EDDY (m) — synthetic eddy method: characteristic eddy length scale
+    vel_rms: Optional[float] = None                    # VEL_RMS (m/s) — synthetic eddy method: isotropic RMS velocity fluctuation
     mb: Optional[str] = None                           # MB (XMIN..ZMAX) — whole mesh face; written instead of XB (x_min.. are the mesh bounds, for display)
 
 
@@ -117,6 +120,7 @@ class Zone(FdsEntity):
     z_min: float = 0.0; z_max: float = 1.0
     # Preferred: single interior point required by FDS &ZONE XYZ=
     xyz: Optional[Tuple[float, float, float]] = None
+    no_location: bool = False                  # the source gave neither XB nor XYZ (a leakage-only &ZONE for the ambient): no XYZ is written
     leak_areas: Optional[List[float]] = None   # LEAK_AREAS array (pairs per zone boundary)
 
 

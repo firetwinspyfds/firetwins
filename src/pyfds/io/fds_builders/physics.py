@@ -64,7 +64,7 @@ class PhysicsBuilders:
             color=self._str(d, "COLOR", "GRAY"),
             heat_release_rate=self._flt(d, "HRRPUA"),
             tau_q=self._flt(d, "TAU_Q"),
-            ramp_q=self._str(d, "RAMP_Q") or None,
+            ramp_q=",".join(self._str_list(d, "RAMP_Q") or []) or None,      # one name, or several separated by commas
             tmp_front=self._flt(d, "TMP_FRONT"),
             vel=self._flt(d, "VEL"),
             emissivity=self._flt(d, "EMISSIVITY"),
@@ -83,7 +83,7 @@ class PhysicsBuilders:
             inner_radius=self._flt(d, "INNER_RADIUS"),
             spec_id_surf=spec_id_surf,
             mass_flux_total=self._flt(d, "MASS_FLUX_TOTAL"),
-            ramp_mf=self._str(d, "RAMP_MF") or None,
+            ramp_mf=",".join(self._str_list(d, "RAMP_MF") or []) or None,      # one name, or several separated by commas
             leak_path=leak_path,
             minimum_layer_thickness=self._flt(d, "MINIMUM_LAYER_THICKNESS"),
             delta_tmp_max=self._flt(d, "DELTA_TMP_MAX"),
@@ -270,6 +270,7 @@ class PhysicsBuilders:
 
     def _parse_init(self, p: FdsProject, d: Dict) -> None:
         name = self._str(d, "ID", f"INIT_{len(p.inits)}")
+        no_xb = "XB" not in d and "XYZ" not in d                     # whole domain in FDS
         xb = self._parse_xb(d.get("XB", "0,1,0,1,0,1"))
         shape = self._str(d, "SHAPE", "BLOCK").upper() or "BLOCK"
         xyz_center = None
@@ -306,7 +307,7 @@ class PhysicsBuilders:
                     pass
         p.add_entity(Init(
             name=name, x_min=xb[0], x_max=xb[1],
-            y_min=xb[2], y_max=xb[3], z_min=xb[4], z_max=xb[5],
+            y_min=xb[2], y_max=xb[3], z_min=xb[4], z_max=xb[5], no_xb=no_xb,
             temperature=self._flt(d, "TEMPERATURE"),
             density=self._flt(d, "DENSITY"),
             mass_fraction=mass_fraction_scalar,

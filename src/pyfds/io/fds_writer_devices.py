@@ -34,8 +34,9 @@ class FdsWriterDevicesMixin:
     def _write_device(self, obj: Device) -> str:
         d: Dict[str, Any] = {
             "ID":       obj.name,
-            "QUANTITY": obj.quantity,
         }
+        if obj.quantity:                    # empty: FDS takes the QUANTITY from the PROP_ID property
+            d["QUANTITY"] = obj.quantity
         # HVAC outputs and bounded (XB) devices take no XYZ
         if not _no_xyz(obj):
             d["XYZ"] = [obj.x, obj.y, obj.z]
@@ -83,6 +84,10 @@ class FdsWriterDevicesMixin:
         # 3D volumetric slice uses XB; planar slice uses PBX/PBY/PBZ
         if getattr(obj, "xb", None) is not None:
             d["XB"] = list(obj.xb)
+        elif getattr(obj, "db", None):
+            d["DB"] = obj.db
+        elif getattr(obj, "no_position", False):
+            pass
         else:
             d[f"PB{obj.plane.upper()}"] = obj.position
         if obj.vector:        d["VECTOR"]       = obj.vector
@@ -124,6 +129,8 @@ class FdsWriterDevicesMixin:
         # Use xyz when set; fall back to centroid of the stored bounding box.
         if getattr(obj, "xyz", None) is not None:
             d["XYZ"] = list(obj.xyz)
+        elif getattr(obj, "no_location", False):
+            pass
         else:
             cx = (obj.x_min + obj.x_max) / 2.0
             cy = (obj.y_min + obj.y_max) / 2.0

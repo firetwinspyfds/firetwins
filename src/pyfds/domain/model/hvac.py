@@ -26,6 +26,8 @@ class HvacNode(FdsEntity):
     duct_id: Optional[str] = None
     filter_id: Optional[str] = None
     ambient: bool = False
+    #: DUCT_ID order of the imported record, so a round trip keeps it (FDS numbers a node's ducts in that order)
+    duct_order: List[str] = Field(default_factory=list)
 
 
 class HvacDuct(FdsEntity):

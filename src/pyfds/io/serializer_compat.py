@@ -13,6 +13,8 @@ def legacy_pres(values: Dict[str, Any]) -> Dict[str, Any]:
     out = {k: v for k, v in values.items() if k not in ("mach_number_limit", "pressure_iterations")}
     if out.get("velocity_tolerance") == 0.05:
         out["velocity_tolerance"] = None
+    if out.get("max_pressure_iterations") == 10:        # the old always-present default; None now means FDS's 10
+        out["max_pressure_iterations"] = None
     if out.get("solver") == "SCARC":
         out["solver"] = "FFT"
     return out

@@ -160,3 +160,48 @@ def test_material_editor_allows_negative_gas_yield_for_consumed_air():
     import pytest
     with pytest.raises(ValueError):
         m.validate(e, {"spec_ids": ["A"], "nu_gases": [1.5]})
+
+
+def test_vent_synthetic_eddy_method_round_trips():
+    text = ("&HEAD CHID='t' /\n&VENT MB='XMIN', SURF_ID='inlet', N_EDDY=100, L_EDDY=0.03, VEL_RMS=0.5 /\n&TAIL /\n")
+    project = FdsParser().parse_string(text)
+    v = project.vents[0]
+    assert (v.n_eddy, v.l_eddy, v.vel_rms) == (100, 0.03, 0.5) and not v.fds_extra
+    line = _line(FdsWriter().to_string(project), "&VENT")
+    assert "N_EDDY=100" in line and "L_EDDY=0.03" in line and "VEL_RMS=0.5" in line
+
+
+def test_device_with_prop_but_no_quantity_keeps_the_prop_quantity():
+    """FDS uses the PROP's QUANTITY only when the DEVC has none: an imported sprinkler must not get QUANTITY='TEMPERATURE' written."""
+    text = ("&HEAD CHID='t' /\n&PROP ID='S1', QUANTITY='SPRINKLER LINK TEMPERATURE', RTI=36, ACTIVATION_TEMPERATURE=68 /\n"
+            "&DEVC ID='SPRK', PROP_ID='S1', XYZ=1,1,2 /\n&TAIL /\n")
+    out = FdsWriter().to_string(FdsParser().parse_string(text))
+    line = _line(out, "&DEVC")
+    assert "PROP_ID='S1'" in line and "QUANTITY" not in line
+
+
+def test_multi_surface_geom_and_multi_ramp_surface_round_trip_without_doubled_quotes():
+    text = ("&HEAD CHID='t' /\n&GEOM ID='G', SURF_ID='A','B','C', VERTS=0,0,0,1,0,0,0,1,0, FACES=1,2,3,1 /\n"
+            "&SURF ID='S', RAMP_Q='R1','R2','R3' /\n&VENT DB='XMIN', SURF_ID='OPEN' /\n&TAIL /\n")
+    project = FdsParser().parse_string(text)
+    out = FdsWriter().to_string(project)
+    assert "SURF_ID='A','B','C'" in _line(out, "&GEOM") and "''" not in out
+    assert "RAMP_Q='R1','R2','R3'" in _line(out, "&SURF")
+    assert project.vents[0].mb == "XMIN" and "MB='XMIN'" in _line(out, "&VENT")
+
+
+def test_init_zone_slice_and_ramp_mf_keep_what_the_source_left_out():
+    text = ("&HEAD CHID='t' /\n&INIT PART_ID='P', N_PARTICLES_PER_CELL=1 /\n&ZONE LEAK_AREA(0)=0.053 /\n"
+            "&SLCF DB='XMIN', QUANTITY='VELOCITY', VECTOR=.TRUE. /\n&SURF ID='S', RAMP_MF='O2 RAMP','N2 RAMP' /\n&TAIL /\n")
+    out = FdsWriter().to_string(FdsParser().parse_string(text))
+    assert "XB" not in _line(out, "&INIT")                     # no XB in the source = the whole domain in FDS, not the unit box
+    assert "XYZ" not in _line(out, "&ZONE") and "LEAK_AREA(0)=0.053" in _line(out, "&ZONE")
+    slcf = _line(out, "&SLCF")
+    assert "DB='XMIN'" in slcf and "PB" not in slcf
+    assert "RAMP_MF='O2 RAMP','N2 RAMP'" in _line(out, "&SURF") and "''" not in out
+
+
+def test_slice_without_a_position_keeps_none():
+    text = "&HEAD CHID='t' /\n&SLCF AGL_SLICE=0.1, QUANTITY='LEVEL SET VALUE' /\n&TAIL /\n"
+    out = FdsWriter().to_string(FdsParser().parse_string(text))
+    assert "PB" not in _line(out, "&SLCF") and "AGL_SLICE=0.1" in _line(out, "&SLCF")

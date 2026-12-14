@@ -15,9 +15,10 @@ class FdsWriterPhysicsMixin:
             "DENSITY":      obj.density,
             "EMISSIVITY":   obj.emissivity,
         }
-        # a property given as a ramp of temperature replaces the constant (FDS rejects both)
-        if not getattr(obj, "conductivity_ramp", None):  d["CONDUCTIVITY"]  = obj.conductivity
-        if not getattr(obj, "specific_heat_ramp", None): d["SPECIFIC_HEAT"] = obj.specific_heat
+        # with a temperature ramp the constant is only written when it is not the model default (FDS accepts both;
+        # an imported input such as BST_FRS char has SPECIFIC_HEAT next to SPECIFIC_HEAT_RAMP)
+        if not getattr(obj, "conductivity_ramp", None) or obj.conductivity != 0.5:   d["CONDUCTIVITY"]  = obj.conductivity
+        if not getattr(obj, "specific_heat_ramp", None) or obj.specific_heat != 1.0: d["SPECIFIC_HEAT"] = obj.specific_heat
         for k in ("reference_temperature", "heat_of_reaction",
                   "heat_of_combustion", "a", "e", "n_s"):
             v = getattr(obj, k, None)
@@ -116,7 +117,7 @@ class FdsWriterPhysicsMixin:
         d: Dict[str, Any] = {"ID": obj.name, "COLOR": obj.color}
         if obj.heat_release_rate is not None: d["HRRPUA"]   = obj.heat_release_rate
         if obj.tau_q is not None:             d["TAU_Q"]    = obj.tau_q
-        if obj.ramp_q:                        d["RAMP_Q"]   = obj.ramp_q
+        if obj.ramp_q:                        d["RAMP_Q"]   = obj.ramp_q.split(",") if "," in obj.ramp_q else obj.ramp_q
         if obj.ramp_t:                        d["RAMP_T"]   = obj.ramp_t
         if obj.emissivity is not None:        d["EMISSIVITY"] = obj.emissivity
         if obj.backing:                       d["BACKING"]  = obj.backing
@@ -151,7 +152,7 @@ class FdsWriterPhysicsMixin:
         if getattr(obj, "spec_id_surf", None):              d["SPEC_ID"]                = obj.spec_id_surf
         if getattr(obj, "mass_fluxes", None):              d["MASS_FLUX"]              = list(obj.mass_fluxes)
         if getattr(obj, "mass_flux_total", None) is not None: d["MASS_FLUX_TOTAL"]      = obj.mass_flux_total
-        if getattr(obj, "ramp_mf", None):                   d["RAMP_MF"]               = obj.ramp_mf
+        if getattr(obj, "ramp_mf", None):                   d["RAMP_MF"]               = obj.ramp_mf.split(",") if "," in obj.ramp_mf else obj.ramp_mf
         if getattr(obj, "leak_path", None):                 d["LEAK_PATH"]              = obj.leak_path
         if getattr(obj, "minimum_layer_thickness", None) is not None: d["MINIMUM_LAYER_THICKNESS"] = obj.minimum_layer_thickness
         if getattr(obj, "delta_tmp_max", None) is not None:           d["DELTA_TMP_MAX"]           = obj.delta_tmp_max

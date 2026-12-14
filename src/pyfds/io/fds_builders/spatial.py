@@ -108,7 +108,7 @@ class SpatialBuilders:
 
     def _parse_vent(self, p: FdsProject, d: Dict) -> None:
         name = self._str(d, "ID", f"VENT_{len(p.vents)}")
-        mb = self._str(d, "MB").upper() or None
+        mb = (self._str(d, "MB") or self._str(d, "DB")).upper() or None      # DB is the older spelling of MB
         pb = {a: self._flt(d, f"PB{a.upper()}") for a in "xyz"}
         xb = self._parse_xb(d.get("XB", "0,1,0,1,0,1"))
         # UVW — velocity vector
@@ -130,6 +130,7 @@ class SpatialBuilders:
                           uvw=uvw,
                           spread_rate=self._flt(d, "SPREAD_RATE"),
                           tmp_exterior=self._flt(d, "TMP_EXTERIOR"),
+                          n_eddy=self._int(d, "N_EDDY"), l_eddy=self._flt(d, "L_EDDY"), vel_rms=self._flt(d, "VEL_RMS"),
                           mb=mb, pbx=pb["x"], pby=pb["y"], pbz=pb["z"],
                           ))
 
@@ -154,7 +155,7 @@ class SpatialBuilders:
                 self.warnings.append(f"&ZONE {name!r}: XYZ={d['XYZ']!r} is not three numbers; the zone point was not kept")
         p.add_entity(Zone(name=name, x_min=xb[0], x_max=xb[1],
                           y_min=xb[2], y_max=xb[3], z_min=xb[4], z_max=xb[5],
-                          xyz=xyz_interior,
+                          xyz=xyz_interior, no_location="XB" not in d and "XYZ" not in d,
                           leak_areas=leak_areas))
 
     def _parse_geom(self, p: FdsProject, d: Dict) -> None:
@@ -179,7 +180,8 @@ class SpatialBuilders:
                          for i in range(0, len(flat_f), 3)]
         p.add_entity(Geom(
             name=name,
-            surf_id=self._str(d, "SURF_ID", "INERT"),
+            surf_id=(self._str_list(d, "SURF_ID") or ["INERT"])[0],
+            surf_ids=(self._str_list(d, "SURF_ID") if len(self._str_list(d, "SURF_ID") or []) > 1 else None),
             is_terrain=self._bool(d, "IS_TERRAIN"),
             binary_file=self._str(d, "BINARY_FILE") or None,
             read_binary=self._bool(d, "READ_BINARY"),

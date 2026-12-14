@@ -23,7 +23,7 @@ class DeviceBuilders:
         if "XB" in d:
             xb_devc = tuple(self._parse_xb(d["XB"]))
         p.add_entity(Device(
-            name=name, quantity=self._str(d, "QUANTITY", "TEMPERATURE"),
+            name=name, quantity=self._str(d, "QUANTITY", "" if d.get("PROP_ID") else "TEMPERATURE"),   # FDS takes the QUANTITY of the PROP when the DEVC gives none; writing TEMPERATURE would override it (sprinklers, detectors)
             x=xyz[0], y=xyz[1], z=xyz[2], orientation=ori,
             prop_id=self._str(d, "PROP_ID") or None,
             ctrl_id=self._str(d, "CTRL_ID") or None,
@@ -65,6 +65,7 @@ class DeviceBuilders:
         xb_3d = None
         if "XB" in d:
             xb_3d = tuple(self._parse_xb(d["XB"]))
+        db = self._str(d, "DB").upper() or None                      # slice on a domain boundary
         plane = "X"
         pos = 0.0
         for ax in ["X", "Y", "Z"]:
@@ -74,7 +75,7 @@ class DeviceBuilders:
                 pos = float(d[key])
                 break
         p.add_entity(Slice(name=name, quantity=qty, plane=plane, position=pos,
-                           xb=xb_3d,
+                           xb=xb_3d, db=db, no_position=(xb_3d is None and db is None and not any(f"PB{a}" in d for a in "XYZ")),
                            vector=self._bool(d, "VECTOR"),
                            cell_centered=self._bool(d, "CELL_CENTERED"),
                            spec_id=self._str(d, "SPEC_ID") or None))
