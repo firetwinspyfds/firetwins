@@ -151,6 +151,7 @@ class FdsWriterPhysicsMixin:
         if getattr(obj, "tau_t", None) is not None:         d["TAU_T"]                  = obj.tau_t
         if getattr(obj, "tau_v", None) is not None:         d["TAU_V"]                  = obj.tau_v
         if getattr(obj, "default", False):                  d["DEFAULT"]                = True
+        if getattr(obj, "area_multiplier", None) is not None: d["AREA_MULTIPLIER"]      = obj.area_multiplier
         if getattr(obj, "roughness", None) is not None:     d["ROUGHNESS"]              = obj.roughness
         if getattr(obj, "inner_radius", None) is not None:  d["INNER_RADIUS"]           = obj.inner_radius
         if getattr(obj, "spec_id_surf", None):              d["SPEC_ID"]                = obj.spec_id_surf

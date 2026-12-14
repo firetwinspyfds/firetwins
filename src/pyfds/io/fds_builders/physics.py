@@ -81,6 +81,7 @@ class PhysicsBuilders:
             tau_t=self._flt(d, "TAU_T"),
             tau_v=self._flt(d, "TAU_V"),
             default=bool(self._bool(d, "DEFAULT", False)),
+            area_multiplier=self._flt(d, "AREA_MULTIPLIER"),
             roughness=self._flt(d, "ROUGHNESS"),
             inner_radius=self._flt(d, "INNER_RADIUS"),
             spec_id_surf=spec_id_surf,

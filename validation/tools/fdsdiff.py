@@ -23,7 +23,7 @@ def val(text):
         t2 = t.strip("'\" ")
         try: out.append(float(t2.replace("D", "E").replace("d", "e")))
         except ValueError:
-            out.append({".TRUE.": True, ".T.": True, ".FALSE.": False, ".F.": False, "T": True, "F": False, "TRUE": True, "FALSE": False}.get(t2.upper(), t2.upper()))
+            out.append({".TRUE.": True, ".T.": True, ".FALSE.": False, ".F.": False, "T": True, "F": False, "TRUE": True, "FALSE": False, ".TRUE": True, ".FALSE": False, ".T": True, ".F": False, "T.": True, "F.": False}.get(t2.upper(), t2.upper()))
     return out
 
 BENIGN = {("TIME", "T_BEGIN"), ("MISC", "GVEC"), ("MISC", "HUMIDITY"), ("MISC", "TURBULENCE_MODEL"), ("SURF", "COLOR"), ("SURF", "GEOMETRY"),

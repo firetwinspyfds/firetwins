@@ -85,3 +85,11 @@ def test_prop_keeps_fds_defaults_when_values_are_unset_and_spray_pattern_is_type
     line = _line(FdsWriter().to_string(p), "&PROP")
     assert " RTI=" not in line and " C_FACTOR=" not in line and " OFFSET=" not in line
     assert "SPRAY_PATTERN_SHAPE='UNIFORM'" in line and "PARTICLES_PER_SECOND=20000" in line
+
+
+def test_surf_area_multiplier_is_typed_and_written(tmp_path):
+    src = tmp_path / "in.fds"
+    src.write_text("&HEAD CHID='t' /\n&MATL ID='W', DENSITY=400. /\n&SURF ID='CRIB', MATL_ID='W', THICKNESS=0.025, AREA_MULTIPLIER=7.5 /\n&TAIL /\n")
+    p = FdsParser().parse(str(src))
+    assert next(s for s in p.surfaces if s.name == "CRIB").area_multiplier == 7.5
+    assert "AREA_MULTIPLIER=7.5" in _line(FdsWriter().to_string(p), "&SURF")

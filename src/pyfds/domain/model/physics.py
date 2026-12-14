@@ -149,6 +149,7 @@ class Surface(FdsEntity):
     no_slip: bool = False                              # NO_SLIP — explicit viscous (no-slip) wall BC
     tau_t: Optional[float] = None                     # TAU_T — temperature ramp-up time (s)
     tau_v: Optional[float] = None                     # TAU_V — velocity (mass flow) ramp-up time (s); 0 = instantly at full flow
+    area_multiplier: Optional[float] = None           # AREA_MULTIPLIER — real surface area per unit of modelled area (e.g. the sticks of a wood crib)
     default: bool = False                             # DEFAULT — the surface of every solid face that has no SURF_ID
     roughness: Optional[float] = None                  # ROUGHNESS (m) — wall roughness for log-law
     inner_radius: Optional[float] = None               # INNER_RADIUS (m) — for cylindrical surfaces

@@ -22,6 +22,8 @@ def _build_surface_schema() -> EntitySchema:
             _p("tau_q",            "Ramp-up time", FT.FLOAT, "s", min_val=0.0, fds_param="TAU_Q", category="Fire"),
             _p("tau_v",            "Flow ramp-up time", FT.FLOAT, "s", min_val=0.0, fds_param="TAU_V", category="Flow", advanced=True,
                desc="Time over which a prescribed velocity or mass flux rises to full value (FDS default 1 s; 0 = at once)."),
+            _p("area_multiplier",  "Area multiplier", FT.FLOAT, min_val=0.0, fds_param="AREA_MULTIPLIER", category="Fire", advanced=True,
+               desc="Real surface area per unit of modelled area, for surfaces that are not resolved by the mesh (sticks of a wood crib, foliage)."),
             _p("default",          "Default surface", FT.BOOL, fds_param="DEFAULT", category="General", advanced=True,
                desc="Use this surface for every solid face that has no SURF_ID of its own."),
             _p("ramp_q",           "HRR Ramp",     FT.ENTITY_REF, fds_param="RAMP_Q", ref_type="Ramp", category="Fire"),

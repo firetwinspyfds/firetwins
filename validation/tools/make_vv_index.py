@@ -38,6 +38,12 @@ DONE = {
 }
 
 
+import json as _json
+_st = VAL / "case_status.json"
+if _st.exists():                                   # rows written by tools/case_record.py
+    DONE.update({k: tuple(v) for k, v in _json.loads(_st.read_text(encoding="utf-8")).items()})
+
+
 def cases():
     out = []
     for l in (VAL / "V_AND_V_INVENTORY_DRAFT.md").read_text(encoding="utf-8").splitlines():

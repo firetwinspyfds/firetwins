@@ -103,9 +103,14 @@ def main():
         st = STATE.get(s)
         cases.append(dict(sec=s, name=name, topic=TOPIC_OF[s], ref_files=idx.get(s, 0), stage=st[0] if st else 0,
                           result=st[1] if st else "", page=st[2] if st else "", guide_only=s in GUIDE_ONLY))
+    sp = VAL / "sparse_cases.json"
+    sparse = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
+    for c in cases:
+        if c["sec"] in sparse:
+            c["flag"] = "sparse"; c["result"] = "Not built: the guide gives too little"; c["page"] = "sparse.html#" + c["sec"].replace(".", "-")
     assert len(cases) == 111 and not [c for c in cases if c["sec"] not in TOPIC_OF]
     out = WEB / "tools" / "cases.json"
-    out.write_text(json.dumps(dict(cases=cases, guide_only=GUIDE_ONLY), indent=1, ensure_ascii=False), encoding="utf-8")
+    out.write_text(json.dumps(dict(cases=cases, guide_only=GUIDE_ONLY, sparse=sparse), indent=1, ensure_ascii=False), encoding="utf-8")
     # downloads: generator script (every value tagged given/derived/assumed), generated inputs, comparison report
     for s, g in GUIDE_ONLY.items():
         src = VAL / g["folder"]
@@ -119,7 +124,7 @@ def main():
                 zf.write(f, f"generated_inputs/{f.name}")
         g["zip"] = f"validation/files/{g['folder']}/{z.name}"
         g["zip_kb"] = round(z.stat().st_size / 1024)
-    out.write_text(json.dumps(dict(cases=cases, guide_only=GUIDE_ONLY), indent=1, ensure_ascii=False), encoding="utf-8")
+    out.write_text(json.dumps(dict(cases=cases, guide_only=GUIDE_ONLY, sparse=sparse), indent=1, ensure_ascii=False), encoding="utf-8")
     print(len(cases), "cases;", {s: GUIDE_ONLY[s]["zip_kb"] for s in GUIDE_ONLY}, "KB")
 
 
