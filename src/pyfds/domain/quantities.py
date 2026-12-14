@@ -341,6 +341,38 @@ _add("GAS DENSITY",            "RHO_G", "kg/m3",     _ALL_GAS,
 # Public API
 # ---------------------------------------------------------------------------
 
+def _merge_user_guide_quantities() -> None:
+    """Add what the FDS User Guide documents and the entries above lack (generated table), and widen the output
+    types of entries that the guide allows in more places."""
+    from .quantities_user_guide import EXTRA
+    for name, (ctx, units, desc) in EXTRA.items():
+        old = QUANTITY_DB.get(name)
+        if old is not None:
+            old.contexts = frozenset(old.contexts) | frozenset(ctx)
+        else:
+            QUANTITY_DB[name] = _q(name, "", units, frozenset(ctx), desc)
+
+
+_merge_user_guide_quantities()
+
+# Used by the official FDS Validation inputs but missing from the User Guide's main tables (found by scanning all of them).
+for _n, _ctx, _u, _d in (
+    ("THERMAL WALL UNITS", {CONTEXT_DEVC, CONTEXT_BNDF}, "1", "Wall distance in thermal wall units (used with heat transfer models)"),
+    ("PARTICLE X", {CONTEXT_DEVC}, "m", "x position of a Lagrangian particle (for a single-particle device)"),
+    ("PARTICLE Y", {CONTEXT_DEVC}, "m", "y position of a Lagrangian particle (for a single-particle device)"),
+    ("PARTICLE Z", {CONTEXT_DEVC}, "m", "z position of a Lagrangian particle (for a single-particle device)"),
+    ("RADIANCE", {CONTEXT_DEVC, CONTEXT_SLCF}, "kW/m2/sr", "Radiative intensity in a given direction (needs ORIENTATION)"),
+    ("GAUGE HEAT FLUX GAS", {CONTEXT_DEVC}, "kW/m2", "Heat flux to a gauge in the gas phase (needs ORIENTATION and a gauge temperature)"),
+    ("UNMIXED FRACTION", {CONTEXT_DEVC, CONTEXT_SLCF}, "kg/kg", "Fraction of a mixture that has not yet reacted (mixing-controlled combustion)"),
+    ("LEVEL SET VALUE", {CONTEXT_DEVC, CONTEXT_SLCF}, "1", "Level-set value of the wildland fire spread model"),
+    ("PRESSURE COEFFICIENT TEST", {CONTEXT_DEVC}, "1", "Pressure coefficient (test quantity)"),
+    ("KINEMATIC VISCOSITY", {CONTEXT_DEVC, CONTEXT_SLCF}, "m2/s", "Kinematic viscosity of the gas"),
+    ("POTENTIAL TEMPERATURE", {CONTEXT_DEVC, CONTEXT_SLCF}, "K", "Potential temperature"),
+):
+    if _n not in QUANTITY_DB:
+        QUANTITY_DB[_n] = _q(_n, "", _u, frozenset(_ctx), _d)
+
+
 def list_quantities(context: Optional[str] = None) -> List[str]:
     """Return sorted quantity names, optionally filtered by output context.
 

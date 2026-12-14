@@ -62,3 +62,12 @@ def test_radi_path_length_is_typed_and_written(tmp_path):
     p = FdsParser().parse(str(src))
     assert p.radi.path_length == 50.0 and p.radi.number_radiation_angles == 600
     assert "PATH_LENGTH=50" in _line(FdsWriter().to_string(p), "&RADI")
+
+
+def test_every_quantity_documented_in_the_fds_user_guide_can_be_authored():
+    """Found by the Bouchair case: 'MASS FLUX Y' (mass flow through a plane) and 143 other documented quantities were rejected."""
+    from pyfds.domain.quantities import CONTEXT_DEVC, CONTEXT_SLCF, validate_quantity
+    for q in ("MASS FLUX X", "MASS FLUX Y", "MASS FLUX Z", "ADVECTIVE MASS FLUX Z", "ENTHALPY FLUX Z", "ACTUATED SPRINKLERS", "FRICTION VELOCITY"):
+        assert validate_quantity(q, CONTEXT_DEVC), q
+    assert validate_quantity("ABSOLUTE PRESSURE", CONTEXT_SLCF)
+    assert validate_quantity("TEMPERATURE", CONTEXT_DEVC) and not validate_quantity("NOT A QUANTITY", CONTEXT_DEVC)
