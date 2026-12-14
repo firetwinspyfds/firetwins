@@ -13,6 +13,8 @@ for f in sorted(glob.glob(os.path.join(OURS, "*.fds"))):
     if not os.path.exists(os.path.join(REF, refname)):          # reference file names may carry a suffix (DSF1 -> DSF1_3cm)
         cand = sorted(glob.glob(os.path.join(REF, os.path.splitext(name)[0] + "_*.fds")))
         refname = os.path.basename(cand[0]) if cand else name
+    if not os.path.exists(os.path.join(REF, refname)):          # a generated case with no reference file: nothing to compare
+        lines += [f"## {name}  -  no reference file in the NIST folder, not compared", ""]; summary.append((name, -1, -1)); continue
     d = fdsdiff.diff(os.path.join(REF, refname), f)
     real = [x for x in d if x[0] == "REAL"]; ben = [x for x in d if x[0] != "REAL"]
     summary.append((name, len(real), len(ben)))
