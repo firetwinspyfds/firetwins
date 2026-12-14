@@ -89,6 +89,10 @@ class Reaction(FdsEntity):
     lower_oxygen_limit: float = 0.15
     critical_flame_temperature: float = 1427.0
     auto_ignition_temperature: Optional[float] = None
+    #: N_SIMPLE_CHEMISTRY_REACTIONS: 2 = fuel -> CO + soot, then CO + soot -> CO2 (None = FDS default, one step)
+    n_simple_chemistry_reactions: Optional[int] = None
+    #: AIT_EXCLUSION_ZONE (xmin,xmax,ymin,ymax,zmin,zmax): a box where the auto-ignition temperature is not applied
+    ait_exclusion_zone: Optional[List[float]] = None
     # Phase 1 additions
     fuel_radcal_id: Optional[str] = None    # FUEL_RADCAL_ID — radcal fuel surrogate
     check_atom_balance: bool = False        # CHECK_ATOM_BALANCE flag
@@ -144,6 +148,8 @@ class Surface(FdsEntity):
     free_slip: bool = False                            # FREE_SLIP — inviscid (slip) wall BC
     no_slip: bool = False                              # NO_SLIP — explicit viscous (no-slip) wall BC
     tau_t: Optional[float] = None                     # TAU_T — temperature ramp-up time (s)
+    tau_v: Optional[float] = None                     # TAU_V — velocity (mass flow) ramp-up time (s); 0 = instantly at full flow
+    default: bool = False                             # DEFAULT — the surface of every solid face that has no SURF_ID
     roughness: Optional[float] = None                  # ROUGHNESS (m) — wall roughness for log-law
     inner_radius: Optional[float] = None               # INNER_RADIUS (m) — for cylindrical surfaces
     spec_id_surf: Optional[List[str]] = None           # SPEC_ID for species injection at surface

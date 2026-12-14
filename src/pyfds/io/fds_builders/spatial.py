@@ -31,8 +31,8 @@ class SpatialBuilders:
         so the model shows (and writes back) what FDS will use."""
         names = self.__dict__.pop("_obst_without_surface", [])
         no_color = set(self.__dict__.pop("_obst_without_color", []))
-        default = next((s for s in project.surfaces
-                        if str((s.fds_extra or {}).get("DEFAULT", "")).strip().upper() in (".TRUE.", "T", ".T.", "TRUE")), None)
+        default = next((s for s in project.surfaces if getattr(s, "default", False)
+                        or str((s.fds_extra or {}).get("DEFAULT", "")).strip().upper() in (".TRUE.", "T", ".T.", "TRUE")), None)
         names = set(names)
         for i, o in enumerate(project.obstructions):
             if default is not None and i in names:

@@ -77,6 +77,8 @@ class FdsWriterPhysicsMixin:
         if obj.lower_oxygen_limit != 0.15:          d["LOWER_OXYGEN_LIMIT"]          = obj.lower_oxygen_limit            # FDS defaults
         if obj.critical_flame_temperature != 1427.0: d["CRITICAL_FLAME_TEMPERATURE"] = obj.critical_flame_temperature
         if obj.auto_ignition_temperature is not None: d["AUTO_IGNITION_TEMPERATURE"] = obj.auto_ignition_temperature
+        if obj.n_simple_chemistry_reactions is not None: d["N_SIMPLE_CHEMISTRY_REACTIONS"] = obj.n_simple_chemistry_reactions
+        if obj.ait_exclusion_zone:                    d["AIT_EXCLUSION_ZONE"] = list(obj.ait_exclusion_zone)
         for k in ("c", "h", "o", "n", "cl", "a", "e", "n_t"):
             v = getattr(obj, k, None)
             if v is not None:
@@ -147,6 +149,8 @@ class FdsWriterPhysicsMixin:
         if getattr(obj, "free_slip", False):                d["FREE_SLIP"]              = True
         if getattr(obj, "no_slip", False):                  d["NO_SLIP"]                = True
         if getattr(obj, "tau_t", None) is not None:         d["TAU_T"]                  = obj.tau_t
+        if getattr(obj, "tau_v", None) is not None:         d["TAU_V"]                  = obj.tau_v
+        if getattr(obj, "default", False):                  d["DEFAULT"]                = True
         if getattr(obj, "roughness", None) is not None:     d["ROUGHNESS"]              = obj.roughness
         if getattr(obj, "inner_radius", None) is not None:  d["INNER_RADIUS"]           = obj.inner_radius
         if getattr(obj, "spec_id_surf", None):              d["SPEC_ID"]                = obj.spec_id_surf

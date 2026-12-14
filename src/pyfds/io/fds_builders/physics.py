@@ -79,6 +79,8 @@ class PhysicsBuilders:
             free_slip=self._bool(d, "FREE_SLIP"),
             no_slip=self._bool(d, "NO_SLIP"),
             tau_t=self._flt(d, "TAU_T"),
+            tau_v=self._flt(d, "TAU_V"),
+            default=bool(self._bool(d, "DEFAULT", False)),
             roughness=self._flt(d, "ROUGHNESS"),
             inner_radius=self._flt(d, "INNER_RADIUS"),
             spec_id_surf=spec_id_surf,
@@ -208,6 +210,8 @@ class PhysicsBuilders:
             lower_oxygen_limit=self._flt(d, "LOWER_OXYGEN_LIMIT", 0.15),
             critical_flame_temperature=self._flt(d, "CRITICAL_FLAME_TEMPERATURE", 1427.0),
             auto_ignition_temperature=self._flt(d, "AUTO_IGNITION_TEMPERATURE"),
+            n_simple_chemistry_reactions=self._int(d, "N_SIMPLE_CHEMISTRY_REACTIONS") if "N_SIMPLE_CHEMISTRY_REACTIONS" in d else None,
+            ait_exclusion_zone=self._floats(d, "AIT_EXCLUSION_ZONE") or None,
             # Phase 1 additions
             fuel_radcal_id=self._str(d, "FUEL_RADCAL_ID") or None,
             check_atom_balance=self._bool(d, "CHECK_ATOM_BALANCE"),

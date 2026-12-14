@@ -40,3 +40,17 @@ def test_node_duct_id_order_is_kept(tmp_path):
                                "&HVAC TYPE_ID='DUCT', ID='B1_2', NODE_ID='N1','N2', AREA=1, LOSS=0,0 /")
     n1 = next(x for x in out.splitlines() if "ID='N1'" in x and "NODE'" in x)
     assert "DUCT_ID='B1_2','B0_1'" in n1.replace(" ", "") or "DUCT_ID='B1_2', 'B0_1'" in n1
+
+
+def test_surf_tau_v_default_and_two_step_reac_are_typed_and_written(tmp_path):
+    from pyfds.io.fds_parser import FdsParser
+    src = tmp_path / "in.fds"
+    src.write_text("&HEAD CHID='t' /\n&SURF ID='INS', ADIABATIC=.TRUE., DEFAULT=.TRUE., TAU_V=0. /\n"
+                   "&REAC FUEL='ACETONE', N_SIMPLE_CHEMISTRY_REACTIONS=2, AIT_EXCLUSION_ZONE=-0.1,0.1,-0.1,0.1,-0.2,0.1, AUTO_IGNITION_TEMPERATURE=465. /\n&TAIL /\n")
+    p = FdsParser().parse(str(src))
+    s = next(x for x in p.surfaces if x.name == "INS"); r = p.reactions[0]
+    assert s.default is True and s.tau_v == 0.0
+    assert r.n_simple_chemistry_reactions == 2 and r.ait_exclusion_zone == [-0.1, 0.1, -0.1, 0.1, -0.2, 0.1]
+    out = FdsWriter().to_string(p)
+    assert "DEFAULT=.TRUE." in _line(out, "&SURF") and "TAU_V=0" in _line(out, "&SURF")
+    assert "N_SIMPLE_CHEMISTRY_REACTIONS=2" in _line(out, "&REAC") and "AIT_EXCLUSION_ZONE=-0.1,0.1,-0.1,0.1,-0.2,0.1" in _line(out, "&REAC").replace(" ", "")
