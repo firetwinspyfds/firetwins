@@ -77,7 +77,18 @@ GUIDE_ONLY = {
 }
 
 
+def load_case_files():
+    """validation/<case>/site_case.json: {"sec", "stage", "result", "page", plus the GUIDE_ONLY fields}; one file per finished case."""
+    for f in sorted(VAL.glob("*/site_case.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        sec = d.pop("sec")
+        STATE[sec] = (d.pop("stage"), d.pop("result"), d.pop("page"))
+        d["causes"] = [tuple(x) for x in d["causes"]]
+        GUIDE_ONLY[sec] = d
+
+
 def main():
+    load_case_files()
     idx = {}
     for l in (VAL / "V_AND_V_CASE_INDEX.md").read_text(encoding="utf-8").splitlines():
         m = re.match(r"\| (3\.\d+) \| (.+?) \| (.+?) \| (\d+) \|", l)

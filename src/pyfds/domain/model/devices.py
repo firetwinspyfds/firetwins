@@ -79,13 +79,20 @@ class Prop(FdsEntity):
         return [str(x) for x in v] if isinstance(v, (list, tuple)) else v
 
     # Sprinkler-specific
-    rti: float = 50.0
-    c_factor: float = 0.7
+    #: None = not set: FDS then uses its own defaults (RTI 100, C_FACTOR 0, OFFSET 0.05 m), which differ from what
+    #: FireTwins used to write for an unset value (50, 0.7, 0.1)
+    rti: Optional[float] = None
+    c_factor: Optional[float] = None
     operating_pressure: Optional[float] = None
     spray_angle: Optional[Tuple[float, float]] = None
     flow_rate: Optional[float] = None
+    mass_flow_rate: Optional[float] = None           # MASS_FLOW_RATE (kg/s), instead of FLOW_RATE
+    particles_per_second: Optional[int] = None       # PARTICLES_PER_SECOND (FDS default 5000)
+    spray_pattern_shape: Optional[str] = None        # SPRAY_PATTERN_SHAPE: 'GAUSSIAN' (FDS default) or 'UNIFORM'
+    spray_pattern_mu: Optional[float] = None         # SPRAY_PATTERN_MU: latitude of the maximum droplet density (degrees)
+    spray_pattern_beta: Optional[float] = None       # SPRAY_PATTERN_BETA: width of the Gaussian pattern (degrees)
     particle_velocity: Optional[float] = None
-    offset: float = 0.1
+    offset: Optional[float] = None
     # Detector-specific
     activation_obscuration: Optional[float] = None
     activation_temperature: Optional[float] = None   # ACTIVATION_TEMPERATURE, C (heat detector / sprinkler link)

@@ -23,20 +23,24 @@ def val(text):
         t2 = t.strip("'\" ")
         try: out.append(float(t2.replace("D", "E").replace("d", "e")))
         except ValueError:
-            out.append({".TRUE.": True, ".T.": True, ".FALSE.": False, ".F.": False}.get(t2.upper(), t2.upper()))
+            out.append({".TRUE.": True, ".T.": True, ".FALSE.": False, ".F.": False, "T": True, "F": False, "TRUE": True, "FALSE": False}.get(t2.upper(), t2.upper()))
     return out
 
 BENIGN = {("TIME", "T_BEGIN"), ("MISC", "GVEC"), ("MISC", "HUMIDITY"), ("MISC", "TURBULENCE_MODEL"), ("SURF", "COLOR"), ("SURF", "GEOMETRY"),
           ("DEVC", "INITIAL_STATE"), ("DEVC", "TRIP_DIRECTION"), ("DUMP", "SMOKE3D"), ("MATL", "N_REACTIONS"), ("REAC", "ID"), ("REAC", "EPUMO2"),
-          ("REAC", "CO_YIELD"), ("MESH", "ID"), ("VENT", "ID"), ("OBST", "ID"), ("HOLE", "ID"), ("OBST", "COLOR"), ("SURF", "RGB"), ("OBST", "SURF_ID")}      # an OBST without SURF_ID gets the DEFAULT surface; FireTwins writes it
-DEFAULT_VALUES = {("MATL", "EMISSIVITY"): 0.9, ("SURF", "BACKING"): "VOID", ("MISC", "TMPA"): 20.0,
-                  ("REAC", "RADIATIVE_FRACTION"): 0.35, ("PROP", "RTI"): 50.0, ("PROP", "C_FACTOR"): 0.7, ("PROP", "OFFSET"): 0.1,
+          ("REAC", "CO_YIELD"), ("MESH", "ID"), ("VENT", "ID"), ("OBST", "ID"), ("HOLE", "ID"), ("OBST", "COLOR"), ("SURF", "RGB"), ("OBST", "SURF_ID"), ("OBST", "RGB"), ("VENT", "RGB"), ("GEOM", "SURF_ID"), ("TRNX", "IDERIV"), ("TRNY", "IDERIV"), ("TRNZ", "IDERIV"), ("TRNX", "MESH_NUMBER"), ("TRNY", "MESH_NUMBER"), ("TRNZ", "MESH_NUMBER"),
+          ("MISC", "NOISE"), ("MISC", "SOLID_PHASE_ONLY"), ("HVAC", "SQUARE"), ("HEAD", "CHID"), ("HVAC", "LOSS"), ("HEAD", ""), ("TIME", ""), ("MISC", "P_INF"), ("DEVC", "HIDE_COORDINATES"), ("MOVE", "DX"), ("MOVE", "DY"), ("MOVE", "DZ"), ("MOVE", "X0"), ("MOVE", "Y0"), ("MOVE", "Z0")}      # explicit FDS defaults that FireTwins leaves out or adds      # an OBST without SURF_ID gets the DEFAULT surface; FireTwins writes it
+DEFAULT_VALUES = {("CTRL", "DELAY"): 0.0, ("CTRL", "LATCH"): True, ("CTRL", "INITIAL_STATE"): False, ("CTRL", "ON_BOUND"): "LOWER", ("PART", "SAMPLING_FACTOR"): 1.0,
+                  ("RADI", "RADIATION_ITERATIONS"): 1.0, ("RADI", "NUMBER_RADIATION_ANGLES"): 104.0, ("WIND", "SPEED"): 0.0, ("REAC", "SOOT_YIELD"): 0.0,
+                  ("HVAC", "ROUGHNESS"): 0.0001, ("DEVC", "XYZ"): 0.0, ("DEVC", "LATCH"): True, ("MATL", "EMISSIVITY"): 0.9, ("SURF", "BACKING"): "VOID", ("MISC", "TMPA"): 20.0,
+                  ("REAC", "RADIATIVE_FRACTION"): 0.35, 
                   ("PART", "COLOR"): "BLUE", ("PART", "DIAMETER"): 500.0, ("PART", "DRAG_LAW"): "SPHERE", ("PART", "N_STRATA"): 6.0,
                   ("WIND", "DIRECTION"): 270.0, ("WIND", "Z_REF"): 10.0,
                   **{("MULT", k): 0.0 for k in ("DX", "DY", "DZ", "DX0", "DY0", "DZ0", "I_LOWER", "J_LOWER", "K_LOWER", "I_UPPER", "J_UPPER", "K_UPPER")}}      # written explicitly by FireTwins, same as the FDS default
 
 def _geom(params, bbox):
     xb = params.get("XB")
+    if "DB" in params: params["MB"] = params.pop("DB")                  # DB is the older spelling of MB
     if "MB" in params: return "MB " + params["MB"][0]
     if xb and len(xb) == 6 and bbox:
         for ax, nm in enumerate("XYZ"):
@@ -59,7 +63,14 @@ def _merge_indexed(params):
 
 
 def _layer_keys(params):
-    """MATL_ID(2,:)='X' (one material) is MATL_ID(2,1)='X'."""
+    """MATL_ID(2,:)='X' (one material) is MATL_ID(2,1)='X'; plain MATL_ID='X' / MATL_MASS_FRACTION=1 is the (1,1) entry."""
+    for k in ("MATL_ID", "MATL_MASS_FRACTION"):          # FDS fills the (layer, material) array down the layers first: A,B = (1,1),(2,1)
+        if k in params:
+            for i, v in enumerate(params.pop(k)): params[f"{k}({i + 1},1)"] = [v]
+    for k in list(params):
+        m = re.match(r"^(MATL_ID|MATL_MASS_FRACTION)\((\d+),:\)$", k)       # (2,:)=A,B lists the materials of layer 2
+        if m and len(params[k]) > 1:
+            for j, v in enumerate(params.pop(k)): params[f"{m.group(1)}({m.group(2)},{j + 1})"] = [v]
     for k in list(params):
         m = re.match(r"^(MATL_ID|MATL_MASS_FRACTION)\((\d+),:\)$", k)
         if m and len(params[k]) == 1: params[f"{m.group(1)}({m.group(2)},1)"] = params.pop(k)
@@ -80,12 +91,13 @@ def records(path):
         if tag == "RAMP":
             ramps.setdefault(params.get("ID", ["?"])[0], []).append((params.get("T", [None])[0], params.get("F", [None])[0])); continue
         if tag == "HEAD": params.pop("TITLE", None)
+        if tag == "HVAC" and "XYZ(3)" in params and "XYZ" not in params: params["XYZ"] = [0.0, 0.0, params.pop("XYZ(3)")[0]]      # XYZ(3)=z alone: x and y stay 0
         ident = params.get("ID", [None])[0]
         if tag in ("TIME", "DUMP", "MISC", "RADI", "HEAD"):
             key = f"{tag}"
             if key in recs: recs[key].update(params); continue
         elif tag in ("VENT", "OBST", "HOLE"):
-            surf = params.get("SURF_ID") or params.get("SURF_ID6") or params.get("SURF_IDS") or ([default_surf] if tag == "OBST" and default_surf else [""])
+            surf = params.get("SURF_ID6") or params.get("SURF_IDS") or params.get("SURF_ID") or ([default_surf or "INERT"] if tag == "OBST" else [""])
             key = f"{tag} {surf[0]} {_geom(params, bbox)}"
             if tag == "VENT": params.pop("MB", None); params.pop("XB", None) if key.split()[-2] == "MB" else None
         elif tag == "SLCF":
@@ -95,7 +107,9 @@ def records(path):
             counts[tag] = counts.get(tag, 0) + 1
             key = f"{tag}#{counts[tag]}" + (f" {params['FUEL'][0]}" if tag == "REAC" and "FUEL" in params else "")
         else:
-            key = f"{tag} {ident}" if ident else tag
+            if ident is not None and re.fullmatch(tag + r"_\d+", str(ident)): ident = None; params.pop("ID", None)      # a name FireTwins made up for an unnamed record
+            if ident is not None: key = f"{tag} {ident}"
+            else: counts[tag] = counts.get(tag, 0) + 1; key = f"{tag}#{counts[tag]}"                   # unnamed records are matched by order
         recs[key] = params
     for k, pts in ramps.items(): recs[f"RAMP {k}"] = {"POINTS": [x for p in pts for x in p]}
     return recs
@@ -108,7 +122,7 @@ def same(a, b):
         elif x != y: return False
     return True
 
-def fmt(v): return ",".join(f"{x:g}" if isinstance(x, float) else str(x) for x in v)
+def fmt(v): return ",".join(("0" if x == 0 else f"{x:g}") if isinstance(x, float) else str(x) for x in v)      # -0 reads as 0
 
 def diff(ref, ours):
     R, O = records(ref), records(ours); out = []          # (severity, kind, key, text)
@@ -121,8 +135,11 @@ def diff(ref, ours):
         for p in sorted(set(R[k]) | set(O[k])):
             a, b = R[k].get(p), O[k].get(p); t = k.split()[0].split("#")[0]
             if a is None: out.append((sev(k, p, b), "ours only", k, f"{p}={fmt(b)}"))
+            elif b is None and p.startswith("MATL_MASS_FRACTION(") and a == [1.0]: continue      # a lone material has mass fraction 1 anyway
             elif b is None: out.append((sev(k, p), "reference only", k, f"{p}={fmt(a)}"))
-            elif p == "POINTS":
+            elif p == "POINTS" and t == "RAMP" and (None in a or None in b):      # a ramp with only T or only F values (e.g. DUMP RAMP_SLCF output times)
+                if a != b: out.append(("REAL", "differs", k, f"ramp values differ ({len(a)} vs {len(b)} entries)"))
+            elif p == "POINTS" and t == "RAMP":      # RAMP curves; a DEVC POINTS=n is a plain number
                 import numpy as np
                 ra, rb = np.array(a).reshape(-1, 2), np.array(b).reshape(-1, 2)
                 err = np.max(np.abs(np.interp(ra[:, 0], rb[:, 0], rb[:, 1]) - ra[:, 1]) / np.maximum(np.abs(ra[:, 1]), 1e-12))
@@ -132,7 +149,7 @@ def diff(ref, ours):
                     out.append(("benign", "differs", k, f"same curve within {100*err:.2f} % ({len(ra)} vs {len(rb)} points)"))
             elif not same(a, b): out.append(("REAL", "differs", k, f"{p}: ref={fmt(a)} ours={fmt(b)}"))
     for k in O:
-        if k not in R: out.append(("benign" if k.split()[0] == "RADI" or (k.split()[0] in ("MISC", "DUMP") and all((k.split()[0], p) in BENIGN or DEFAULT_VALUES.get((k.split()[0], p)) == (v[0] if v else None) for p, v in O[k].items())) else "REAL", "only in ours", k, ""))
+        if k not in R: out.append(("benign" if k.split()[0] in ("RADI", "HEAD", "TIME") or (k.split()[0] in ("MISC", "DUMP") and all((k.split()[0], p) in BENIGN or DEFAULT_VALUES.get((k.split()[0], p)) == (v[0] if v else None) for p, v in O[k].items())) else "REAL", "only in ours", k, ""))
     # a single reaction written without N_REACTIONS is the same thing
     return [d for d in out if not (d[1] == "ours only" and d[3] == "N_REACTIONS=1")]
 

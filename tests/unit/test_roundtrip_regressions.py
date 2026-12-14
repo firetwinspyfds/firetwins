@@ -71,3 +71,17 @@ def test_every_quantity_documented_in_the_fds_user_guide_can_be_authored():
         assert validate_quantity(q, CONTEXT_DEVC), q
     assert validate_quantity("ABSOLUTE PRESSURE", CONTEXT_SLCF)
     assert validate_quantity("TEMPERATURE", CONTEXT_DEVC) and not validate_quantity("NOT A QUANTITY", CONTEXT_DEVC)
+
+
+def test_prop_keeps_fds_defaults_when_values_are_unset_and_spray_pattern_is_typed(tmp_path):
+    """FDS defaults are RTI 100, C_FACTOR 0, OFFSET 0.05; FireTwins used to write 50, 0.7 and 0.1 for a PROP that did not set them."""
+    src = tmp_path / "in.fds"
+    src.write_text("&HEAD CHID='t' /\n&PART ID='w', SPEC_ID='WATER VAPOR' /\n&PROP ID='N', PART_ID='w', FLOW_RATE=10., PARTICLE_VELOCITY=10., SPRAY_ANGLE=0.,45., "
+                   "SPRAY_PATTERN_SHAPE='UNIFORM', PARTICLES_PER_SECOND=20000 /\n&TAIL /\n")
+    p = FdsParser().parse(str(src))
+    n = p.props[0]
+    assert n.rti is None and n.c_factor is None and n.offset is None
+    assert n.spray_pattern_shape == "UNIFORM" and n.particles_per_second == 20000
+    line = _line(FdsWriter().to_string(p), "&PROP")
+    assert " RTI=" not in line and " C_FACTOR=" not in line and " OFFSET=" not in line
+    assert "SPRAY_PATTERN_SHAPE='UNIFORM'" in line and "PARTICLES_PER_SECOND=20000" in line
