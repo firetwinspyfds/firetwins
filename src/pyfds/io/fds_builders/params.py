@@ -121,3 +121,4 @@ class ParamBuilders:
         if "RADIATION_ITERATIONS"    in d: p.radi.radiation_iterations = int(float(d["RADIATION_ITERATIONS"]))
         if "C_RAD"                   in d: p.radi.c_rad = float(d["C_RAD"])
         if "TIME_STEP_INCREMENT"     in d: p.radi.time_step_increment = int(float(d["TIME_STEP_INCREMENT"]))
+        if "PATH_LENGTH"             in d: p.radi.path_length = float(d["PATH_LENGTH"])

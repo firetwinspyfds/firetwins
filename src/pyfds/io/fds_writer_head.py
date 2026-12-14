@@ -107,4 +107,5 @@ class FdsWriterHeadMixin:
             "NUMBER_RADIATION_ANGLES": p.radi.number_radiation_angles,
             "RADIATION_ITERATIONS":    p.radi.radiation_iterations,
             **({"TIME_STEP_INCREMENT": p.radi.time_step_increment} if p.radi.time_step_increment != 3 else {}),     # FDS default is 3
+            **({"PATH_LENGTH": p.radi.path_length} if p.radi.path_length is not None else {}),
         })

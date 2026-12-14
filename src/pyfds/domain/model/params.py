@@ -116,3 +116,5 @@ class RadiParams(BaseModel):
     kfst4_cutoff: float = 0.0
     c_rad: float = 1.0
     time_step_increment: int = 3
+    #: PATH_LENGTH (m): length over which the gas absorption coefficients are evaluated; None = FDS default
+    path_length: Optional[float] = None

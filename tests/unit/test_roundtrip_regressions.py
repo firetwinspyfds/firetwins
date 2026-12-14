@@ -54,3 +54,11 @@ def test_surf_tau_v_default_and_two_step_reac_are_typed_and_written(tmp_path):
     out = FdsWriter().to_string(p)
     assert "DEFAULT=.TRUE." in _line(out, "&SURF") and "TAU_V=0" in _line(out, "&SURF")
     assert "N_SIMPLE_CHEMISTRY_REACTIONS=2" in _line(out, "&REAC") and "AIT_EXCLUSION_ZONE=-0.1,0.1,-0.1,0.1,-0.2,0.1" in _line(out, "&REAC").replace(" ", "")
+
+
+def test_radi_path_length_is_typed_and_written(tmp_path):
+    src = tmp_path / "in.fds"
+    src.write_text("&HEAD CHID='t' /\n&RADI NUMBER_RADIATION_ANGLES=600, PATH_LENGTH=50. /\n&TAIL /\n")
+    p = FdsParser().parse(str(src))
+    assert p.radi.path_length == 50.0 and p.radi.number_radiation_angles == 600
+    assert "PATH_LENGTH=50" in _line(FdsWriter().to_string(p), "&RADI")
