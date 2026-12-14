@@ -9,7 +9,11 @@ REPORT = os.path.join(os.path.dirname(OURS), "diff_report.md")
 lines = [f"# {CASE}: FireTwins-generated vs firemodels/fds Validation input files", ""]
 summary = []
 for f in sorted(glob.glob(os.path.join(OURS, "*.fds"))):
-    name = os.path.basename(f); d = fdsdiff.diff(os.path.join(REF, name), f)
+    name = os.path.basename(f); refname = name
+    if not os.path.exists(os.path.join(REF, refname)):          # reference file names may carry a suffix (DSF1 -> DSF1_3cm)
+        cand = sorted(glob.glob(os.path.join(REF, os.path.splitext(name)[0] + "_*.fds")))
+        refname = os.path.basename(cand[0]) if cand else name
+    d = fdsdiff.diff(os.path.join(REF, refname), f)
     real = [x for x in d if x[0] == "REAL"]; ben = [x for x in d if x[0] != "REAL"]
     summary.append((name, len(real), len(ben)))
     lines += [f"## {name}  -  {len(real)} real, {len(ben)} benign", ""]

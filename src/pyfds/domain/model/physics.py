@@ -66,6 +66,7 @@ class Material(FdsEntity):
     # Liquid fuel properties
     absorption_coefficient: Optional[float] = None   # ABSORPTION_COEFFICIENT (1/m)
     boiling_temperature: Optional[float] = None      # BOILING_TEMPERATURE (°C)
+    mw: Optional[float] = None                       # MW (g/mol) of a liquid component
 
 
 class Reaction(FdsEntity):

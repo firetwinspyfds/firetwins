@@ -193,6 +193,7 @@ class PhysicsBuilders:
             specific_heat_ramp=self._str(d, "SPECIFIC_HEAT_RAMP") or None,
             absorption_coefficient=self._flt(d, "ABSORPTION_COEFFICIENT"),
             boiling_temperature=self._flt(d, "BOILING_TEMPERATURE"),
+            mw=self._flt(d, "MW"),
             spec_ids=self._strs(d, "SPEC_ID"),
             nu_gases=self._floats(d, "NU_SPEC") or self._floats(d, "NU_GASES"),
         ))

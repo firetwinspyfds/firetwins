@@ -93,3 +93,11 @@ def test_surf_area_multiplier_is_typed_and_written(tmp_path):
     p = FdsParser().parse(str(src))
     assert next(s for s in p.surfaces if s.name == "CRIB").area_multiplier == 7.5
     assert "AREA_MULTIPLIER=7.5" in _line(FdsWriter().to_string(p), "&SURF")
+
+
+def test_matl_mw_is_typed_and_written(tmp_path):
+    src = tmp_path / "in.fds"
+    src.write_text("&HEAD CHID='t' /\n&MATL ID='BENZENE', DENSITY=879., MW=78.1 /\n&TAIL /\n")
+    p = FdsParser().parse(str(src))
+    assert next(m for m in p.materials if m.name == "BENZENE").mw == 78.1
+    assert "MW=78.1" in _line(FdsWriter().to_string(p), "&MATL")

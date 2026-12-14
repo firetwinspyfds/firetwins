@@ -42,6 +42,7 @@ class FdsWriterPhysicsMixin:
         # Liquid fuel properties
         if getattr(obj, "absorption_coefficient", None) is not None: d["ABSORPTION_COEFFICIENT"] = obj.absorption_coefficient
         if getattr(obj, "boiling_temperature", None) is not None:    d["BOILING_TEMPERATURE"]    = obj.boiling_temperature
+        if getattr(obj, "mw", None) is not None:                     d["MW"]                     = obj.mw
         # Multi-reaction: write N_REACTIONS if > 1
         # (FDS defaults N_REACTIONS to 0, so it is required even for a single reaction)
         # but only for a material that actually reacts: FDS 6.10 refuses N_REACTIONS=1 without

@@ -68,6 +68,10 @@ def _layer_keys(params):
         if k in params:
             for i, v in enumerate(params.pop(k)): params[f"{k}({i + 1},1)"] = [v]
     for k in list(params):
+        m = re.match(r"^(MATL_ID|MATL_MASS_FRACTION)\((\d+),1:(\d+)\)$", k)        # (1,1:6)=A,..,F lists six materials of layer 1
+        if m and len(params[k]) == int(m.group(3)):
+            for j, v in enumerate(params.pop(k)): params[f"{m.group(1)}({m.group(2)},{j + 1})"] = [v]
+    for k in list(params):
         m = re.match(r"^(MATL_ID|MATL_MASS_FRACTION)\((\d+),:\)$", k)       # (2,:)=A,B lists the materials of layer 2
         if m and len(params[k]) > 1:
             for j, v in enumerate(params.pop(k)): params[f"{m.group(1)}({m.group(2)},{j + 1})"] = [v]
