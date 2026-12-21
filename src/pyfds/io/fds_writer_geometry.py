@@ -66,7 +66,10 @@ class FdsWriterGeometryMixin:
         elif getattr(obj, "mb", None):
             d["MB"] = obj.mb                       # a mesh face: FDS takes the extent from the mesh, XB must not be given
         elif getattr(obj, "radius", None) is not None and getattr(obj, "xyz", None) is not None:
-            d = {"ID": obj.name, "SURF_ID": obj.surface_id}          # a circular vent: XYZ + RADIUS, no XB
+            d = {"ID": obj.name, "SURF_ID": obj.surface_id}          # a circular vent: XYZ + RADIUS
+            xb = self._xb(obj)
+            if sum(1 for a, b in zip(xb[0::2], xb[1::2]) if a == b) == 1:        # a planar XB was given (an unset vent is a 1 m box)
+                d = {"ID": obj.name, "XB": xb, "SURF_ID": obj.surface_id}   # FDS 6.10.1 needs the plane of the circle in XB
         else:
             d = {"ID": obj.name, "XB": self._xb(obj), "SURF_ID": obj.surface_id}
         if obj.ctrl_id: d["CTRL_ID"] = obj.ctrl_id

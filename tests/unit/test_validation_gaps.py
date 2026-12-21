@@ -247,3 +247,11 @@ def test_wind_u_star_and_tmp_ref_round_trip():
     assert (w.ustar, w.tmp_ref, w.speed) == (0.255, 34.5, 0.0)
     out = _line(FdsWriter().to_string(project), "&WIND")
     assert "U_STAR=0.255" in out and "TMP_REF=34.5" in out and "SPEED" not in out
+
+
+def test_circular_vent_writes_its_plane_in_xb_when_given():
+    from pyfds.domain.model import Vent
+    p = FdsProject(chid="t")
+    p.add_entity(Vent(name="POOL", surface_id="LNG", xyz=(0.0, 0.0, 0.0), radius=2.0, x_min=-2.0, x_max=2.0, y_min=-2.0, y_max=2.0, z_min=0.0, z_max=0.0))
+    line = _line(FdsWriter().to_string(p), "&VENT")
+    assert "XB=-2.0,2.0,-2.0,2.0,0.0,0.0" in line and "RADIUS=2.0" in line and "XYZ=0.0,0.0,0.0" in line
