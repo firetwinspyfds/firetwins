@@ -173,6 +173,7 @@ class FdsWriterPhysicsMixin:
         if getattr(obj, "inner_radius", None) is not None:  d["INNER_RADIUS"]           = obj.inner_radius
         if getattr(obj, "spec_id_surf", None):              d["SPEC_ID"]                = obj.spec_id_surf
         if getattr(obj, "mass_fluxes", None):              d["MASS_FLUX"]              = list(obj.mass_fluxes)
+        if getattr(obj, "mass_fractions", None):           d["MASS_FRACTION"]          = list(obj.mass_fractions)
         if getattr(obj, "mass_flux_total", None) is not None: d["MASS_FLUX_TOTAL"]      = obj.mass_flux_total
         if getattr(obj, "ramp_mf", None):                   d["RAMP_MF"]               = obj.ramp_mf.split(",") if "," in obj.ramp_mf else obj.ramp_mf
         if getattr(obj, "leak_path", None):                 d["LEAK_PATH"]              = obj.leak_path

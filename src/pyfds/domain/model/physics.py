@@ -172,6 +172,7 @@ class Surface(FdsEntity):
     inner_radius: Optional[float] = None               # INNER_RADIUS (m) — for cylindrical surfaces
     spec_id_surf: Optional[List[str]] = None           # SPEC_ID for species injection at surface
     mass_fluxes: Optional[List[float]] = None          # MASS_FLUX(i) (kg/m2/s) — one per species of spec_id_surf (a stack emitting a pollutant in hot air)
+    mass_fractions: Optional[List[float]] = None       # MASS_FRACTION(i) - composition of the gas injected with MASS_FLUX_TOTAL / VEL, one per species of spec_id_surf (e.g. nitrogen-diluted co-flow air)
     mass_flux_total: Optional[float] = None            # MASS_FLUX_TOTAL (kg/m²/s) — total mass flux
     ramp_mf: Optional[str] = None                     # RAMP_MF — ramp ID for mass flux
     leak_path: Optional[List[str]] = None              # LEAK_PATH zone pair ['Zone1','Zone2']

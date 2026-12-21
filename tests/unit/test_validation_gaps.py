@@ -205,3 +205,36 @@ def test_slice_without_a_position_keeps_none():
     text = "&HEAD CHID='t' /\n&SLCF AGL_SLICE=0.1, QUANTITY='LEVEL SET VALUE' /\n&TAIL /\n"
     out = FdsWriter().to_string(FdsParser().parse_string(text))
     assert "PB" not in _line(out, "&SLCF") and "AGL_SLICE=0.1" in _line(out, "&SLCF")
+
+
+def test_surface_mass_fractions_round_trip():
+    """A co-flow of diluted air: MASS_FRACTION per species of SPEC_ID, with one ramp per species."""
+    nl = chr(10)
+    text = nl.join(["&HEAD CHID='t' /", "&SURF ID='COFLOW', MASS_FLUX_TOTAL=0.2, SPEC_ID(1)='OXYGEN', SPEC_ID(2)='NITROGEN', MASS_FRACTION(1)=0.233, MASS_FRACTION(2)=0.767,",
+                    "  RAMP_MF='O2 RAMP','N2 RAMP' /", "&TAIL /"]) + nl
+    surf = FdsParser().parse_string(text).surfaces[0]
+    assert surf.mass_fractions == [0.233, 0.767] and not surf.fds_extra
+    out = FdsWriter().to_string(FdsParser().parse_string(text))
+    assert "MASS_FRACTION=0.233,0.767" in _line(out, "&SURF")
+    assert FdsParser().parse_string(out).surfaces[0].mass_fractions == [0.233, 0.767]
+
+
+def test_surface_mass_fractions_from_the_api():
+    from pyfds.api import FdsApi
+    from pyfds.domain.model import Surface
+    api = FdsApi(); api.new(chid="t")
+    api.add_entity(Surface(name="COFLOW", mass_flux_total=0.2, spec_id_surf=["OXYGEN", "NITROGEN"], mass_fractions=[0.233, 0.767]))
+    assert "MASS_FRACTION=0.233,0.767" in _line(FdsWriter().to_string(api.project), "&SURF")
+
+
+def test_vent_switched_off_by_a_device_through_a_control():
+    """A burner that stops when an HRR device trips: device -> CTRL ANY starting true -> VENT CTRL_ID."""
+    from pyfds.api import FdsApi
+    from pyfds.domain.model import Surface, Vent, Device, Control
+    api = FdsApi(); api.new(chid="t")
+    api.add_entity(Surface(name="BURNER", heat_release_rate=100.0))
+    api.add_entity(Device(name="HRR_300", quantity="HRR", setpoint=300.0))
+    api.add_entity(Control(name="BURNER_ON", function_type="ANY", input_ids=["HRR_300"], initial_state=True, latch=True))
+    api.add_entity(Vent(name="B", surface_id="BURNER", x_min=0, x_max=1, y_min=0, y_max=1, z_min=0, z_max=0, ctrl_id="BURNER_ON"))
+    out = FdsWriter().to_string(api.project)
+    assert "CTRL_ID='BURNER_ON'" in _line(out, "&VENT ID='B'") and "INITIAL_STATE=.TRUE." in _line(out, "&CTRL")

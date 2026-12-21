@@ -45,6 +45,7 @@ class PhysicsBuilders:
         self._layer_grid(d, layers)
         mass_fluxes = self._indexed(d, "MASS_FLUX", float)
         mass_fluxes = mass_fluxes if mass_fluxes and len(mass_fluxes) > 1 else None        # one value is the plain MASS_FLUX
+        mass_fractions = self._indexed(d, "MASS_FRACTION", float) or None
         rgb = self._floats(d, "RGB")
         s = Surface(
             name=name,
@@ -53,6 +54,7 @@ class PhysicsBuilders:
             volume_flow=self._flt(d, "VOLUME_FLOW"),
             mass_flux=None if mass_fluxes else self._flt(d, "MASS_FLUX"),
             mass_fluxes=mass_fluxes,
+            mass_fractions=mass_fractions,
             ramp_t=self._str(d, "RAMP_T") or None,
             ramp_v=self._str(d, "RAMP_V") or None,
             tmp_back=self._flt(d, "TMP_BACK"),
