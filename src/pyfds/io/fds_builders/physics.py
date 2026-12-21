@@ -392,4 +392,6 @@ class PhysicsBuilders:
             lapse_rate=self._flt(d, "LAPSE_RATE"),
             stratification=self._bool(d, "STRATIFICATION", None),
             theta_star=self._flt(d, "THETA_STAR"),
+            ustar=self._flt(d, "U_STAR"),
+            tmp_ref=self._flt(d, "TMP_REF"),
         ))

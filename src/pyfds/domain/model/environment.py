@@ -47,7 +47,8 @@ class WindProfile(FdsEntity):
     z_ref: float = 10.0                         # reference height (m)
     z0: Optional[float] = None                  # aerodynamic roughness length (m)
     l: Optional[float] = None                   # Obukhov length (m, stability parameter)
-    ustar: Optional[float] = None               # friction velocity (m/s)
+    ustar: Optional[float] = None               # U_STAR (m/s) friction velocity; with no SPEED FDS derives the profile from it
+    tmp_ref: Optional[float] = None             # TMP_REF (deg C) reference temperature of the wind profile
     ramp_id: Optional[str] = None               # time-varying speed via RAMP
     latitude: Optional[float] = None            # latitude for Coriolis effects
     ground_level: Optional[float] = None        # GROUND_LEVEL (m) - elevation the profile starts from

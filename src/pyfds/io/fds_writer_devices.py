@@ -153,7 +153,12 @@ class FdsWriterDevicesMixin:
             "Z_REF":     obj.z_ref,
         }
         # FDS 6.10.1 names (verified against the real solver): Z_0, RAMP_SPEED_T, RAMP_DIRECTION_T.
-        # Z0, RAMP_ID, USTAR and L_INF are rejected by it, so ustar/l_inf are model-only.
+        # Z0, RAMP_ID and L_INF are rejected by it, so l_inf is model-only. U_STAR and TMP_REF are written only when set
+        # (the NIST validation inputs use them); a friction velocity given without a speed replaces SPEED.
+        if obj.ustar is not None:
+            d["U_STAR"] = obj.ustar
+            if not obj.speed: d.pop("SPEED")
+        if obj.tmp_ref is not None:  d["TMP_REF"] = obj.tmp_ref
         if obj.z0 is not None:       d["Z_0"]      = obj.z0
         if obj.l is not None:        d["L"]        = obj.l
         if obj.ramp_id:              d["RAMP_SPEED_T"]     = obj.ramp_id

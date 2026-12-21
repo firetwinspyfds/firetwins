@@ -147,7 +147,7 @@ def _build_wind_profile_schema() -> EntitySchema:
             _p("z_ref",     "Ref Height",FT.FLOAT, "m", min_val=0.001, fds_param="Z_REF"),
             _p("z0",        "Roughness Length", FT.FLOAT, "m", min_val=0.0, fds_param="Z0", advanced=True),
             _p("l",         "Obukhov Length",   FT.FLOAT, "m", fds_param="L", advanced=True),
-            _p("ustar",     "Friction Velocity", FT.FLOAT, "m/s", min_val=0.0, fds_param="USTAR", advanced=True),
+            _p("ustar",     "Friction Velocity", FT.FLOAT, "m/s", min_val=0.0, fds_param="U_STAR", advanced=True),
             _p("latitude",  "Latitude",  FT.FLOAT, "°", fds_param="LATITUDE", advanced=True),
             _p("l_inf",     "Mixing Height", FT.FLOAT, "m", min_val=0.0, fds_param="L_INF", advanced=True),
             _p("ramp_id",   "Speed Ramp",    FT.ENTITY_REF, fds_param="RAMP_ID", ref_type="Ramp"),

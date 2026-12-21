@@ -238,3 +238,12 @@ def test_vent_switched_off_by_a_device_through_a_control():
     api.add_entity(Vent(name="B", surface_id="BURNER", x_min=0, x_max=1, y_min=0, y_max=1, z_min=0, z_max=0, ctrl_id="BURNER_ON"))
     out = FdsWriter().to_string(api.project)
     assert "CTRL_ID='BURNER_ON'" in _line(out, "&VENT ID='B'") and "INITIAL_STATE=.TRUE." in _line(out, "&CTRL")
+
+
+def test_wind_u_star_and_tmp_ref_round_trip():
+    text = "&HEAD CHID='t' /\n&WIND Z_REF=1., Z_0=0.0002, L=-9.49, U_STAR=0.255, TMP_REF=34.5, THETA_STAR=-0.532 /\n&TAIL /\n"
+    project = FdsParser().parse_string(text)
+    w = project.wind_profiles[0]
+    assert (w.ustar, w.tmp_ref, w.speed) == (0.255, 34.5, 0.0)
+    out = _line(FdsWriter().to_string(project), "&WIND")
+    assert "U_STAR=0.255" in out and "TMP_REF=34.5" in out and "SPEED" not in out
