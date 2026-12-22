@@ -25,7 +25,7 @@ def about_text() -> str:
             "built on the NIST Fire Dynamics Simulator (FDS).</p>"
             "<p>Free software under the GNU General Public License v3 or later; no warranty. "
             "The licence texts (LICENSE, THIRD-PARTY-NOTICES.md, ADDITIONAL-PERMISSION.md) are in the <b>licenses</b> folder "
-            "next to the program. Source code: <a href=\"https://github.com/KumaranBabu/firetwins\">github.com/KumaranBabu/firetwins</a>. Results are engineering aids and must be "
+            "next to the program. Source code: <a href=\"https://github.com/firetwins-app/FireTwins\">github.com/firetwins-app/FireTwins</a>. Results are engineering aids and must be "
             "checked by a qualified engineer.</p>"
             f"<p>Contact: <a href=\"mailto:{CONTACT_EMAIL}\">{CONTACT_EMAIL}</a></p>")
 
