@@ -105,6 +105,8 @@ class MainWindow(
 
     def __init__(self, api: Optional[FdsApi] = None) -> None:
         super().__init__()
+        from pyfds.gui.dialog_fit import install as _fit_dialogs
+        _fit_dialogs()                     # every dialog is kept inside the usable screen
         self.api = api or FdsApi()
         self.setWindowTitle("FireTwins")
         self.resize(1200, 750)

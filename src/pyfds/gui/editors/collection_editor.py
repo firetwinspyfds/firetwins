@@ -22,6 +22,7 @@ from .extras import EditorExtrasMixin
 from .mesh_tools import MeshToolsMixin
 from .model import EntityEditorModel, FieldSpec
 from .widgets import FieldWidget, make_field_widget
+from pyfds.gui.dialog_fit import fit_size, scrolled
 
 ADVANCED_TAB = "Advanced"
 
@@ -42,7 +43,7 @@ class EntityCollectionEditor(MeshToolsMixin, EditorExtrasMixin, QDialog):
         self.attr = attr
         self.model = EntityEditorModel(api, attr)
         self.setWindowTitle(title)
-        self.resize(900, 620)
+        self.resize(*fit_size(900, 620))
         self._current: Optional[Any] = None
         self._widgets: Dict[str, FieldWidget] = {}
         self._loading = False
@@ -175,7 +176,7 @@ class EntityCollectionEditor(MeshToolsMixin, EditorExtrasMixin, QDialog):
         for tab, names in plan.items():
             page = QWidget(self.tabs)
             pages[tab] = QFormLayout(page)
-            self.tabs.addTab(page, tab)
+            self.tabs.addTab(scrolled(page), tab)
             for name in names:
                 self._add_field(by_name[name], shown, pages[tab])
         if self.attr == "materials" and "Pyrolysis" in pages:
@@ -213,7 +214,7 @@ class EntityCollectionEditor(MeshToolsMixin, EditorExtrasMixin, QDialog):
         if advanced_form is None:
             page = QWidget(self.tabs)
             advanced_form = QFormLayout(page)
-            self.tabs.addTab(page, ADVANCED_TAB)
+            self.tabs.addTab(scrolled(page), ADVANCED_TAB)
         holder = QWidget(self)
         v = QVBoxLayout(holder)
         v.setContentsMargins(0, 0, 0, 0)

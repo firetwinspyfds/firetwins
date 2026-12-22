@@ -13,6 +13,11 @@ from pyfds.api import FdsApi  # noqa: E402
 from pyfds.gui.editors.collection_editor import EntityCollectionEditor, changed_tokens  # noqa: E402
 
 
+
+def _page(tab):
+    """A tab page: the form itself, or the scroll area that holds it."""
+    return tab.widget() if hasattr(tab, "widget") and callable(tab.widget) and tab.widget() is not None else tab
+
 @pytest.fixture(scope="module", autouse=True)
 def qapp():
     yield QApplication.instance() or QApplication([])
@@ -126,7 +131,7 @@ def test_advanced_tab_edits_raw_fds_keywords(editor, api):
 def test_units_follow_the_project(api):
     api.units.set_system("EN")
     ed = EntityCollectionEditor(api, "meshes", "Edit Meshes")
-    form = ed.tabs.widget(_tab_names(ed).index("Geometry")).layout()
+    form = _page(ed.tabs.widget(_tab_names(ed).index("Geometry"))).layout()
     labels = [form.itemAt(i, QFormLayout.LabelRole).widget().text() for i in range(form.rowCount())]
     assert any(l.endswith("(ft)") for l in labels)
     assert ed.field_widget("x_max").value() == pytest.approx(3.28084, rel=1e-4)

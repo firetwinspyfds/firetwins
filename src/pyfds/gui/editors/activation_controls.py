@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
 )
 
 
+from pyfds.gui.dialog_fit import fit_size, scrolled  # noqa: E402
 from .activation_controls_extras import extras_to_text, text_to_extras, typed_keys  # noqa: E402
 from .activation_controls_ops import ControlOperationsMixin  # noqa: E402
 
@@ -38,7 +39,7 @@ class ActivationControlsDialog(ControlOperationsMixin, QDialog):
         super().__init__(parent)
         self.api = api
         self.setWindowTitle("Edit Activation Controls")
-        self.resize(900, 640)
+        self.resize(*fit_size(900, 640))
         self._current: Optional[Any] = None
         self._loading = False
         outer = QVBoxLayout(self)
@@ -57,7 +58,7 @@ class ActivationControlsDialog(ControlOperationsMixin, QDialog):
             b.clicked.connect(lambda _c=False, s=slot: s())
             lv.addWidget(b)
 
-        right = QWidget(split)
+        right = QWidget()
         rv = QVBoxLayout(right)
         rv.setContentsMargins(0, 0, 0, 0)
         top = QFormLayout()
@@ -135,6 +136,7 @@ class ActivationControlsDialog(ControlOperationsMixin, QDialog):
         self.used_label.setWordWrap(True)
         bv.addWidget(self.used_label)
         rv.addWidget(box)
+        split.addWidget(scrolled(right))               # the form scrolls on a short screen
         split.setSizes([220, 680])
 
         self.buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Apply | QDialogButtonBox.Cancel, self)

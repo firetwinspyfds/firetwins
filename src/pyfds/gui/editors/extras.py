@@ -9,6 +9,7 @@ from PySide6.QtWidgets import QComboBox, QDialog, QHBoxLayout, QLabel, QMessageB
 
 from .material_widgets import ByproductsWidget, PyrolysisCalculatorDialog
 from .widgets import FieldWidget
+from pyfds.gui.dialog_fit import scrolled
 
 _BYPRODUCT_NAMES = ("spec_ids", "nu_gases", "nu_residue", "residue_id")
 
@@ -93,7 +94,7 @@ class EditorExtrasMixin:
                 self._widgets[name] = FieldWidget(spec, widget, getters[name], lambda _v: None, self)
         widget.changed.connect(self._update_preview)
         self._byproducts = widget
-        tabs.addTab(widget, "Byproducts")
+        tabs.addTab(scrolled(widget), "Byproducts")
 
     def _add_calculator_button(self, form_layout) -> None:
         btn = QPushButton("Pyrolysis calculator...", self)
