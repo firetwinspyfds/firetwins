@@ -64,8 +64,8 @@ pyfds-gui = "pyfds.gui.main_window:main"
 pyfds-results = "pyfds.gui.results.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/firetwins-app/FireTwins"
-Source = "https://github.com/firetwins-app/FireTwins"
+Homepage = "https://github.com/firetwinspyfds/FireTwins"
+Source = "https://github.com/firetwinspyfds/FireTwins"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

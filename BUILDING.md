@@ -1,7 +1,7 @@
 # Building the Windows installer
 
 The installer (`FireTwins-Setup-<version>.exe`, about 250 MB) is **not stored in git**: GitHub refuses files over 100 MB.
-It is published as a file on the [Releases page](https://github.com/firetwins-app/FireTwins/releases). This page tells you how to
+It is published as a file on the [Releases page](https://github.com/firetwinspyfds/FireTwins/releases). This page tells you how to
 check a download and how to build the same installer yourself.
 
 ## Check a download
