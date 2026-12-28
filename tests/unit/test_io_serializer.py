@@ -40,7 +40,7 @@ class TestSerializerString:
 
     def test_save_string_contains_version(self):
         text = Serializer().save_string(_simple_project())
-        assert json.loads(text)["version"] == "2.0"
+        assert json.loads(text)["version"] == "2.1"
 
     def test_roundtrip_via_string(self):
         orig = _simple_project()

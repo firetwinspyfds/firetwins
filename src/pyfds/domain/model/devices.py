@@ -33,7 +33,7 @@ class Device(FdsEntity):
     trip_direction: int = 1
     statistics: Optional[str] = None     # MAX, MIN, MEAN, etc.
     points: Optional[int] = None          # for line sensors
-    time_averaged: bool = False
+    time_averaged: Optional[bool] = None
     spatial_statistic: Optional[str] = None
     temporal_statistic: Optional[str] = None   # TEMPORAL_STATISTIC ("Time Statistic": TIME AVERAGE, RUNNING AVERAGE, MAX, MIN, TIME INTEGRAL, SMOOTHED ...)
     no_update_ctrl_id: Optional[str] = None    # NO_UPDATE_CTRL_ID - "Freeze Output": the output stays at its value once this control activates

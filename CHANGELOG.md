@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.3.3
+
+- Many more FDS keywords can be edited and survive opening and saving an input file, and 155 output quantities were added.
+- Dialogs fit smaller screens: editor tabs and long forms scroll.
+- Circular VENT input is written in the form FDS 6.10.1 accepts.
+- Fixed: `TIME_AVERAGED=.FALSE.` on devices is no longer dropped when an input file is saved.
+- Relative CSV paths in saved results visualizations now load.
+- Repository links point to github.com/firetwinspyfds/FireTwins.
+
+## 0.3.2 and earlier
 
 Fixes from the December 2026 code review (finding ids in the regression tests `tests/unit/test_review_fixes_2026_12.py`):
 

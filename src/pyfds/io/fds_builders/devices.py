@@ -58,7 +58,7 @@ class DeviceBuilders:
             relative=self._bool(d, "RELATIVE"),
             points=self._int(d, "POINTS"),
             spatial_statistic=self._str(d, "SPATIAL_STATISTIC") or None,
-            time_averaged=self._bool(d, "TIME_AVERAGED"),
+            time_averaged=self._bool(d, "TIME_AVERAGED", True) if "TIME_AVERAGED" in d else None,
             output=self._bool(d, "OUTPUT", True) if "OUTPUT" in d else None,
             statistics_start=self._flt(d, "STATISTICS_START"),
             statistics_end=self._flt(d, "STATISTICS_END"),

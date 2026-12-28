@@ -10,7 +10,7 @@ model fields through a ``model_dump`` / ``model_validate`` cycle.
 Format layout::
 
     {
-      "version":  "2.0",
+      "version":  "2.1",
       "chid":     "my_case",
       "title":    "My fire scenario",
       "params":   { ... },
@@ -45,7 +45,7 @@ from .atomic import write_project_zip
 from .serializer_compat import legacy_pres as _legacy_pres
 
 logger = logging.getLogger(__name__)
-_VERSION = "2.0"
+_VERSION = "2.1"
 
 
 # Ordered list of (collection_attr, entity_class) for serialization
@@ -353,7 +353,7 @@ class Serializer:
         return obj.model_dump(exclude_none=True)
 
     def _from_dict(self, data: Dict[str, Any]) -> FdsProject:
-        if data.get("version", "1.0") not in ("1.0", "2.0"):
+        if data.get("version", "1.0") not in ("1.0", "2.0", "2.1"):
             logger.warning("Unknown pyfds version %r — attempting to load anyway", data.get("version"))
 
         project = FdsProject()
@@ -379,6 +379,9 @@ class Serializer:
             for item_dict in data.get(attr, []):
                 try:
                     obj = cls(**item_dict)
+                    # before 2.1 every device was saved with time_averaged=false meaning "not set" (FDS default: true)
+                    if attr == "devices" and data.get("version") in ("1.0", "2.0") and obj.time_averaged is False:
+                        obj.time_averaged = None
                     project.add_entity(obj)
                 except Exception as exc:
                     logger.warning("Could not restore %s item: %s — %s",

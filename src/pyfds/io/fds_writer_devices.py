@@ -46,7 +46,7 @@ class FdsWriterDevicesMixin:
         if obj.setpoint is not None:        d["SETPOINT"]      = obj.setpoint
         if not obj.latch:                   d["LATCH"]         = obj.latch
         if obj.statistics:                  d["STATISTICS"]    = obj.statistics
-        if obj.time_averaged:               d["TIME_AVERAGED"] = obj.time_averaged
+        if obj.time_averaged is not None:   d["TIME_AVERAGED"] = obj.time_averaged
         # Phase 1 additions
         if obj.quantity2:                   d["QUANTITY2"]     = obj.quantity2
         if obj.duct_id:                     d["DUCT_ID"]       = obj.duct_id
