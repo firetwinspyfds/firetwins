@@ -207,4 +207,8 @@ def load(path: str) -> ResultsVisualization:
     viz = from_plain(ResultsVisualization, data)
     if viz.results and not os.path.isabs(viz.results):
         viz.results = str((p.resolve().parent / viz.results).resolve())
+    for c in viz.csv_files:
+        beside = p.resolve().parent / c.path
+        if c.path and not os.path.isabs(c.path) and beside.is_file():
+            c.path = str(beside.resolve())
     return viz
