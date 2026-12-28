@@ -1,0 +1,54 @@
+{
+ "sec": "3.68",
+ "stage": 2,
+ "result": "Differences found: about 88 to 101 per file (tests 10 to 12 not compared) (15 files)",
+ "page": "nist-vent-study.html",
+ "folder": "nist_vent",
+ "script": "nist_vent.py",
+ "built": "15 of 15 tests (12 have a NIST file; tests 10 to 12 have none)",
+ "gen": "fds",
+ "what": "A two-storey reduced-scale enclosure has a 2.5 kW propane fire on the ground floor and windows and vents that open at set times. The test checks the temperature profile in each storey.",
+ "given": [
+  "Enclosure interior size, storey heights, gypsum board properties and thickness, lab room size",
+  "Burner: 10 cm square, 1.65 L/min propane, 2.5 kW",
+  "Thermocouple heights on both storeys",
+  "The table of window and vent opening times and areas for the 15 tests",
+  "Dimensioned drawings: burner, door, window and vent positions"
+ ],
+ "open": [
+  "Cell size, domain placement, boundary conditions of the lab",
+  "How a timed opening is modelled",
+  "What the roof-vent column is (read as a vent over the burner)",
+  "Back and side wall construction, soot yield, run time of the cool-down",
+  "Round vent in tests 10 to 12 modelled as a square of the same side (circle diameter)"
+ ],
+ "causes": [
+  [
+   "Placement",
+   "Reference puts the enclosure at the origin with a small domain and a mesh multiplier; ours centres it in the 3 by 3 m lab, so every position is offset."
+  ],
+  [
+   "Walls",
+   "Reference builds walls, floor, slab and roof as 2 cm obstructions; ours uses thin sheets with a gypsum layer."
+  ],
+  [
+   "Timed openings",
+   "Reference uses clocks and holes; ours uses a time device, a control and holes."
+  ],
+  [
+   "Burner and fuel",
+   "Reference has a 5 cm fire obstruction and a soot yield of 0.024; ours has a mass flux over the burner area and no soot yield."
+  ],
+  [
+   "Thermocouples",
+   "Reference thermocouples use a sheathed-thermocouple property; ours are plain thermocouples."
+  ],
+  [
+   "Run settings",
+   "Ambient 18 against 20 C; a time-shrink setting in the reference."
+  ]
+ ],
+ "gaps": [
+  "None new. The HOLE controlled by a control worked; a HOLE with a device id directly has no typed field (known)."
+ ]
+}

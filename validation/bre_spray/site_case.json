@@ -1,0 +1,45 @@
+{
+ "sec": "3.10",
+ "stage": 2,
+ "result": "Differences found: 44 per file (24 files)",
+ "page": "bre-spray.html",
+ "folder": "bre_spray",
+ "script": "bre_spray.py",
+ "built": "24 of 24 files",
+ "gen": "fds",
+ "what": "Water spray between a hot radiant panel and a heat flux gauge. The test measures how much radiation the droplets absorb and scatter, for three nozzles at eight pressures.",
+ "given": [
+  "Panel 1 m square at 900 C; nozzle 2 m from the panel; gauge 4 m from it, on the panel's centre line",
+  "Nozzle 0.24 m above the panel's upper edge",
+  "Three full-cone nozzles (90 to 108 degree opening), eight pressures",
+  "Droplet speed v = 0.9 sqrt(2P/rho); median diameter proportional to p^(-1/3)"
+ ],
+ "open": [
+  "The eight pressures and the nozzle flow rates",
+  "The constant in the diameter law and the size distribution",
+  "Domain, mesh, run time, number of radiation angles",
+  "How the droplet speed and size are measured in the model"
+ ],
+ "causes": [
+  [
+   "Domain and mesh",
+   "The NIST input models a 4 m long box with a cold wall on the gauge side."
+  ],
+  [
+   "Spray set-up",
+   "Droplet and nozzle values per pressure differ, as they are not in the guide."
+  ],
+  [
+   "Radiation",
+   "1000 radiation angles in the NIST input, FDS default in ours."
+  ],
+  [
+   "Measuring devices",
+   "The NIST input adds spray-measurement devices and slices."
+  ]
+ ],
+ "gaps": [
+  "Properties without RTI, C-factor or offset were written with FireTwins values (50, 0.7, 0.1) instead of the FDS defaults (100, 0, 0.05 m). Fixed.",
+  "Spray pattern shape, droplets per second and mass flow rate were not available in the editor. They are now."
+ ]
+}

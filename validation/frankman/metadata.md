@@ -1,0 +1,23 @@
+# 3.32 Frankman Vegetation Experiments: guide-only generation (1 files)
+
+- Generator: `frankman.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (about 70). NOT simulated. NOT verified.
+- Independence: none for the inputs. Only the file name frankman.fds was seen in a directory listing.
+- Given in the guide [G]:
+  - Burner size, flux and fuel element distances
+  - Hydraulic diameters of the three fuels
+  - Material properties of the vegetation, emissivity 1
+  - Cylindrical Lagrangian particles, horizontal cylinder convection, crude grid, hot plate burner
+- Silent in the guide [A]:
+  - Domain, cell size, run time
+  - Height and sideways spacing of the elements
+  - Particle length and how many particles per element
+  - Plate temperature (derived here from 37 kW/m2 at emissivity 1: 626 C)
+- Main causes of the differences:
+  - Domain: NIST uses a small 0.6 by 0.33 by 0.21 m box with a symmetry plane at the lower face; ours is a 1.0 by 0.6 by 0.8 m box.
+  - Burner: NIST sets a surface of its own on an XMIN vent; ours is a thin obstruction with a plate temperature.
+  - Particles: NIST names three particle classes with spaces in the names and gives a particle length of 0.05 m; ours has none of that. NIST names are my generated names with underscores, a naming difference only.
+  - Output: NIST writes two slices; ours writes devices at each element.
+  - Run: 100 s against 300 s.
+- App gaps found and fixed:
+  - Surface HORIZONTAL (free convection of horizontal cylinders) is not a typed field. It is written through the additional keywords box, so the file is correct, but it has no checkbox.

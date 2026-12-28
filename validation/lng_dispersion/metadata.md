@@ -1,0 +1,22 @@
+# 3.47 LNG Dispersion Experiments: guide-only generation (13 files)
+
+- Generator: `lng_dispersion.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (46 to 124 real per file). NOT simulated. NOT verified.
+- Independence: Only the 13 file names were seen in a directory listing; the file contents were opened after generation.
+- Given in the guide [G]:
+  - Ambient temperature, pressure and humidity per test (table)
+  - Monin-Obukhov parameters: Obukhov length, friction velocity, roughness, theta* (table)
+  - Fixed mass flux 0.167 kg/m2/s of natural gas at -162 C from a circular pool of the tabulated diameter
+  - Falcon: four separated spills
+- Silent in the guide [A]:
+  - Domain and cell size, the wind reference height, run time
+  - Positions of the four Falcon spills
+  - Gas concentration gauge positions
+- Main causes of the differences:
+  - Wind: Both give the friction velocity (U_STAR), the reference temperature and L, z0, theta*; NIST sets the reference height to 1 m (0.5 m for Coyote), ours leaves it at 10 m and takes the reference temperature as the rounded ambient temperature
+  - Domain: NIST has a 100 m by 100 m by 32 m tiled mesh with grid stretching and a periodic flow-only vent; ours is one 400 m by 240 m by 40 m mesh
+  - Source: NIST has a square 32 m source; ours a circular vent of the tabulated diameter
+  - Species: NIST declares METHANE as a species with radiation off; ours uses a reaction fuel and default radiation
+- App gaps found and fixed:
+  - WIND U_STAR and TMP_REF were not typed when this case was first built; typed afterwards (commit 34c599c) and the case now uses them; not tested against the shipped FDS 6.10.1
+  - No typed periodic flow-only vent or grid stretching (TRNZ) in this build

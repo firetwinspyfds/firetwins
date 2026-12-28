@@ -1,0 +1,25 @@
+# 3.97 UMD Line Burner: guide-only generation (6 files)
+
+- Generator: `umd_line_burner.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (91 to 105 real per file). NOT simulated. NOT verified.
+- Independence: Only the 6 file names were seen in a directory listing.
+- Given in the guide [G]:
+  - Fuel port 5 cm by 50 cm, fuel flow rates, oxidizer port 50 cm by 75 cm, co-flow 75 g/s
+  - Ceramic board 5 mm tall around the fuel port, 10 mm below the lip
+  - Two-step reaction, critical flame temperatures and auto-ignition temperatures
+  - 80 s run, nitrogen from 10 s lowering O2 to 10 % at 80 s
+  - Three cell sizes; radiometer 1 m away, thermocouples on the centreline
+- Silent in the guide [A]:
+  - Domain size and the mesh division
+  - How the nitrogen is injected and the pilot volume
+  - Radiative fraction
+  - Orientation of the 50 by 75 cm oxidizer port (ours is turned 90 degrees from NIST's)
+  - Heat flux wall conditions
+- Main causes of the differences:
+  - Domain: NIST models a half burner with a mesh multiplier and a 0.34 m by 0.3 m domain; ours is a 2.2 m by 1.0 m domain in one mesh
+  - Nitrogen ramp: NIST has a NITROGEN species with N2 and O2 ramps and a control; ours dilutes the oxidizer with two mass-fraction ramps (O2 0.233 to 0.113, N2 0.767 to 0.887, 10 s to 80 s) and has no control that pauses the ramp at 18 % O2
+  - Reaction: NIST gives auto-ignition 600 C with an exclusion zone above the burner and a radiative fraction of 0; the guide gives 540 C for methane and says nothing of the exclusion zone's size, ours has none
+  - Burner and co-flow: NIST uses a heated KAOWOOL ceramic board and a coflow surface with an oxidizer port with the 75 cm side along x; ours has the 75 cm side along y
+  - Radiation: NIST uses 400 angles; ours the default 104
+- App gaps found and fixed:
+  - Surface MASS_FRACTION (composition of an injected gas) was not typed: added, with writer, reader and tests; the co-flow dilution is now built

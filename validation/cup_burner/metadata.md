@@ -1,0 +1,24 @@
+# 3.17 Cup Burner Experiments: guide-only generation (46 files)
+
+- Generator: `cup_burner.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (about 45 per file). NOT simulated. NOT verified.
+- Independence: none for the inputs. Only the 46 file names were seen in a directory listing.
+- Given in the guide [G]:
+  - Axisymmetric geometry: burner radius 1 cm, tube radius 4 cm, 1 mm grid
+  - Gas fuel inlet 1 cm/s; co-flow 12 cm/s
+  - Fuel temperature: ambient for gases, half the boiling point for liquids
+  - Agent mass fraction ramped from 10 % below to 10 % above the table value
+  - Critical flame temperature and extinguishing concentration of each of the 46 pairs
+- Silent in the guide [A]:
+  - Domain height, run time, ramp shape
+  - Fuel formulas, boiling points and burning rates of the liquids (from a handbook the guide only cites)
+  - How the cup wall is built
+  - Humidity, simulation mode, output
+- Main causes of the differences:
+  - Domain: Reference starts the mesh above the floor and builds the burner and the cup wall (Pyrex) as obstructions; ours has the inlet at the bottom of the domain.
+  - Fuel inlet: Reference feeds liquids at the gas inlet velocity with the vapour mass fraction; ours uses a mass flux from the assumed burning rate. Boiling points differ, so TMP_FRONT differs.
+  - Fuel names: Reference uses the library names (N-HEPTANE); ours HEPTANE.
+  - Run settings: Reference sets DNS mode and zero humidity, and outputs volume fractions with a timer and a controller that holds the fraction; ours has none of these.
+  - Agent ramp: Both ramp the agent; the reference ramp is written in a different form, so the comparison tool reports a curve difference.
+- App gaps found and fixed:
+  - None found by this case. The surface mass fraction of an inflow had to be added as an extra keyword (no typed field yet).

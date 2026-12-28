@@ -1,0 +1,22 @@
+# 3.51 Montoir LNG Fires: guide-only generation (3 files)
+
+- Generator: `montoir.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (285 to 307 real per file). NOT simulated. NOT verified.
+- Independence: Only the 3 file names were seen in a directory listing; the file contents were opened after generation.
+- Given in the guide [G]:
+  - 35 m diameter pool, 1 m bund, methane fuel
+  - Burning rate, wind direction and 9 m wind speed for each time interval (table)
+  - Ambient temperature, humidity and pressure per test (table)
+  - Obukhov length -350 m, roughness 0.1 m, radiative fraction 0.14, path length 300 m, 600 angles, soot yield 0.01
+- Silent in the guide [A]:
+  - Domain, cell size (2.5 m) and bund thickness
+  - How burning rate and wind change between the intervals (linear ramps)
+  - Radiometer positions
+- Main causes of the differences:
+  - Domain: NIST uses a 50 m by 50 m by 50 m tiled mesh; ours one 250 m by 200 m by 100 m mesh
+  - Wind: NIST uses unit speed and the direction ramps as absolute values with the wind set per interval; ours uses the first interval speed as the reference speed with ramps
+  - Pool: NIST has a square 40 m burner; ours a 35 m circular vent with an assumed bund ring
+  - Gauges: NIST has numbered heat flux positions around the pool; ours has 4 assumed
+- App gaps found and fixed:
+  - The guide does not say how wind speed ramps map to the interval times
+  - Bund ring built from 24 blocks

@@ -103,6 +103,11 @@ def main():
         st = STATE.get(s)
         cases.append(dict(sec=s, name=name, topic=TOPIC_OF[s], ref_files=idx.get(s, 0), stage=st[0] if st else 0,
                           result=st[1] if st else "", page=st[2] if st else "", guide_only=s in GUIDE_ONLY))
+    simf = VAL / "sim_results.json"
+    sim = json.loads(simf.read_text(encoding="utf-8")) if simf.exists() else {}
+    for c in cases:
+        if c["sec"] in sim:
+            c["sim"] = sim[c["sec"]]
     sp = VAL / "sparse_cases.json"
     sparse = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
     for c in cases:

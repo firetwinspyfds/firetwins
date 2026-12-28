@@ -1,0 +1,24 @@
+# 3.48 Loughborough Jet Fire Experiments: guide-only generation (3 files)
+
+- Generator: `loughborough.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (117 real per file). NOT simulated. NOT verified.
+- Independence: Only the 3 file names were seen in a directory listing; the file contents were opened after generation.
+- Given in the guide [G]:
+  - Mass flow, radiative fraction, wind speed and direction, and pipe distance for each test (table)
+  - Cold droplets: -160 C, 1000 micron, 1000 m/s, 10 degree spray angle
+  - Pipe of 20 cm square rods with the corners removed, free slip, 0.8 m by 0.8 m, 16 m long
+  - 20 cm cells, 600 radiation angles, 100 m absorption path length
+  - Wind profile with roughness 0.03 m, Obukhov length 100000 m, 1 m eddies and 0.1 m/s fluctuation
+- Silent in the guide [A]:
+  - Domain size and the jet height
+  - Droplet count and the heat transfer coefficient
+  - Positions of the gauges and far-field radiometers
+  - Run time and the wind ramp-up
+- Main causes of the differences:
+  - Domain: NIST models a 8 m by 8 m by 5 m mesh multiplied into a tiled domain with a ground vent; ours is a single assumed box
+  - Wind: NIST drives the wind with a pressure gradient force and a pre-run (start time -60 s); ours gives only the log-law profile
+  - Pipe: NIST gives the pipe a calorimeter surface with the gauge heat transfer; ours has a free slip inert surface
+  - Gauges: NIST has 11 or more numbered pipe gauges and radiometers; ours has an assumed 5 pipe gauges and 3 radiometers
+- App gaps found and fixed:
+  - The Nusselt number heat transfer correlation of the pipe is not typed
+  - A nozzle device always writes a QUANTITY (TEMPERATURE)

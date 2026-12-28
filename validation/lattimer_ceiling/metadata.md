@@ -1,0 +1,22 @@
+# 3.41 Lattimer Corridor Ceiling: guide-only generation (24 files)
+
+- Generator: `lattimer_ceiling.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (61 per file). NOT simulated. NOT verified.
+- Independence: none for the inputs. Only the 24 file names were seen in a directory listing; the Build_Input_Files folder name was listed but not opened.
+- Given in the guide [G]:
+  - Corridor and apparatus dimensions, side wall depths, elevation above the floor
+  - Burner size and the burner top distance H below the ceiling
+  - The table of the 8 tests: fire size and H
+  - Positions of the heat flux gauges and thermocouples along the ceiling
+- Silent in the guide [A]:
+  - Cell sizes (taken from the file names: 12.5, 25 and 50 mm)
+  - Wall and ceiling material and thickness, burner stand, domain around the apparatus, run time
+  - Soot and CO yields of the propane reaction
+- Main causes of the differences:
+  - Domain and symmetry: NIST models half the corridor (a symmetry plane) with a small domain placed at negative x and a mesh multiplier; ours is the whole apparatus in one mesh, with 144 by 112 by 92 cells at 25 mm.
+  - Materials: NIST uses 25.4 mm ceramic fibre insulation and a concrete block; ours uses one assumed board of 25 mm.
+  - Reaction: NIST sets soot yield 0.024 and CO yield 0.005; ours leaves the FDS defaults.
+  - Burner: NIST burner is 0.45 m deep with its top 0.15 m below the lip of the box walls; the heights agree with the table but the depth is 0.45 against my 0.46 m from the guide text.
+  - Run and output: NIST runs 200 s with a time-shrink factor and writes boundary files and profile devices; ours runs 600 s with the gauge devices.
+- App gaps found and fixed:
+  - None new.

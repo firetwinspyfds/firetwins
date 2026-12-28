@@ -1,0 +1,26 @@
+# 3.59 NIST/NRC Corner, Wall, and Cabinet Experiments: guide-only generation (18 files)
+
+- Generator: `nist_nrc_corner.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (220 to 288 per file). NOT simulated. NOT verified.
+- Independence: none for the inputs. Only the 18 file names were seen in a directory listing.
+- Given in the guide [G]:
+  - Compartment 11 by 7 by 3.8 m with a 1.8 by 2.4 m door
+  - Burner size, quad burner size and height, and where each one sits
+  - The 12-test cabinet matrix: cabinet size, door, vents, fire-size steps and minutes
+  - Cabinet drawings: sheet thickness, outer size, slots, door opening and nine top holes
+  - Thermocouple tree positions
+- Silent in the guide [A]:
+  - Wall materials, cell size, run time
+  - Kind of grill (treated as an open slot)
+  - Fire size of each corner and wall file (the file names say 200, 300 and 400 kW; I used that and the first 30 minutes)
+  - Steel properties, soot yield, radiative fraction
+- Main causes of the differences:
+  - Domain: NIST models a quarter of the room (3.7 by 3.5 m) with a mesh multiplier and a time-shrink factor of 5; ours is the whole room, 122 by 72 by 39 cells.
+  - Walls: NIST uses 16 mm gypsum board with a hardened concrete wall surface on the symmetry sides; ours uses an assumed wall of 0.1 m.
+  - Cabinet: NIST's large cabinet is 0.9 m square at x 4.2 to 5.1 m, a plate at 2.8 mm and holes in the front plate; ours is 0.92 m square at x 4.28 to 5.2 m with the slots at 1.93 to 2.03 m against NIST's 1.9 to 2.0 m.
+  - Burner: NIST's burner is one 0.3 by 0.6 m obstruction at 0.4 to 0.5 m; ours are two 0.305 m boxes with a ramp.
+  - Reaction: NIST sets radiative fraction 0.25 and soot yield 0.001; ours uses the FDS defaults of 0.35 and 0.
+  - Steel: NIST: 54 W/m/K, 7833 kg/m3, 0.465 kJ/kg/K; ours 45.8, 7850 and 0.46.
+  - Run: 5400 s against 4500 s (test 1), ambient 23 against 20 C.
+- App gaps found and fixed:
+  - None new.

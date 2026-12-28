@@ -1,7 +1,10 @@
 # Arup_Tunnel: FireTwins-generated vs firemodels/fds Validation input files
 
-## Arup_Tunnel.fds  -  0 real, 174 benign
+## Arup_Tunnel.fds  -  3 real, 171 benign
 
+    REAL    ours only         PROP BIG TC                                C_FACTOR=0.7
+    REAL    ours only         PROP BIG TC                                OFFSET=0.1
+    REAL    ours only         PROP BIG TC                                RTI=50
     benign  ours only         TIME                                       T_BEGIN=0
     benign  ours only         MISC                                       GVEC=0,0,-9.81
     benign  ours only         MISC                                       HUMIDITY=40
@@ -26,9 +29,6 @@
     benign  ours only         OBST BURNER XB 49,51,3.8,4.8,0,0.4         COLOR=GRAY
     benign  ours only         OBST BURNER XB 49,51,3.8,4.8,0,0.4         ID=POOL
     benign  ours only         DUMP                                       SMOKE3D=False
-    benign  ours only         PROP BIG TC                                C_FACTOR=0.7
-    benign  ours only         PROP BIG TC                                OFFSET=0.1
-    benign  ours only         PROP BIG TC                                RTI=50
     benign  ours only         DEVC TF01                                  INITIAL_STATE=False
     benign  ours only         DEVC TF01                                  TRIP_DIRECTION=1
     benign  ours only         DEVC TF02                                  INITIAL_STATE=False

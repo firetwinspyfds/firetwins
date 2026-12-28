@@ -28,8 +28,8 @@
     benign  ours only         MISC                                       GVEC=0,0,-9.81
     benign  ours only         MISC                                       HUMIDITY=40
     benign  ours only         MISC                                       TURBULENCE_MODEL=DEARDORFF
-    benign  ours only         WIND                                       DIRECTION=270
-    benign  ours only         WIND                                       Z_REF=10
+    benign  ours only         WIND#1                                     DIRECTION=270
+    benign  ours only         WIND#1                                     Z_REF=10
     benign  ours only         VENT OPEN MB XMIN                          ID=OPEN_XMIN
     benign  ours only         VENT OPEN MB XMAX                          ID=OPEN_XMAX
     benign  ours only         VENT OPEN MB YMIN                          ID=OPEN_YMIN
@@ -76,8 +76,8 @@
     benign  ours only         MISC                                       GVEC=0,0,-9.81
     benign  ours only         MISC                                       HUMIDITY=40
     benign  ours only         MISC                                       TURBULENCE_MODEL=DEARDORFF
-    benign  ours only         WIND                                       DIRECTION=270
-    benign  ours only         WIND                                       Z_REF=10
+    benign  ours only         WIND#1                                     DIRECTION=270
+    benign  ours only         WIND#1                                     Z_REF=10
     benign  ours only         VENT OPEN MB XMIN                          ID=OPEN_XMIN
     benign  ours only         VENT OPEN MB XMAX                          ID=OPEN_XMAX
     benign  ours only         VENT OPEN MB YMIN                          ID=OPEN_YMIN
@@ -124,8 +124,8 @@
     benign  ours only         MISC                                       GVEC=0,0,-9.81
     benign  ours only         MISC                                       HUMIDITY=40
     benign  ours only         MISC                                       TURBULENCE_MODEL=DEARDORFF
-    benign  ours only         WIND                                       DIRECTION=270
-    benign  ours only         WIND                                       Z_REF=10
+    benign  ours only         WIND#1                                     DIRECTION=270
+    benign  ours only         WIND#1                                     Z_REF=10
     benign  ours only         VENT OPEN MB XMIN                          ID=OPEN_XMIN
     benign  ours only         VENT OPEN MB XMAX                          ID=OPEN_XMAX
     benign  ours only         VENT OPEN MB YMIN                          ID=OPEN_YMIN

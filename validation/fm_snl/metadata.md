@@ -1,0 +1,23 @@
+# 3.29 FM/SNL Experiments: guide-only generation (19 files)
+
+- Generator: `fm_snl.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (166 to 173 per file). NOT simulated. NOT verified.
+- Independence: none for the inputs. Only the 19 file names were seen in a directory listing.
+- Given in the guide [G]:
+  - Enclosure size, 19 tests with fuel, peak fire size, burner position and air changes per hour
+  - 4-minute t-squared growth, 6 or 16 minute steady burn, radiative fraction 0.35
+  - Drawing: burner diameter and height, vent sizes and positions
+- Silent in the guide [A]:
+  - Furnishings for tests 21 and 22, cabinet position
+  - Soot yield, wall materials, cell size, run time of each test
+  - Exact fire history of tests not described, supply diffuser geometry
+  - Temperature tree positions
+- Main causes of the differences:
+  - Vent positions: I read the drawing's 2.75, 8.84 and 14.93 m as the vent centres. NIST puts the 0.6 m supply boxes at 2.8 to 3.4, 8.9 to 9.5 and 15.0 to 15.6 m, so the drawing gives the near edge. The exhaust is at 0 to 0.6 m in x, not 0.2 to 1.0 m. Both are my misreading of the drawing.
+  - Domain: NIST runs five meshes around the fire (a 2.4 m column), 24 by 24 by 60 cells; ours is the whole room in one mesh at 0.2 m.
+  - Burner: NIST's burner is 0.8 m square, 0.2 m above the floor, with a fire ramp and 806 kW/m2; ours is a 0.91 m disc 0.3 m high with a t-squared start. The 0.91 m and 0.3 m were read from the drawing, so the drawing and NIST's file disagree.
+  - Reaction: NIST gives soot yield 0.02 for propylene; ours uses the FDS default of 0.
+  - Walls: NIST uses a marinite board; ours uses an assumed concrete.
+  - Run: NIST runs 1210 s with 15 C ambient; ours runs 660 s at 20 C.
+- App gaps found and fixed:
+  - None new.

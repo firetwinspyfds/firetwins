@@ -140,7 +140,7 @@
   "motion_blur": false,
   "csv_files": [
     {
-      "path": "E:\\firetwins\\validation\\aalto\\runs\\spruce_flaming_25\\spruce_flaming_25_devc.csv",
+      "path": "../runs/spruce_flaming_25/spruce_flaming_25_devc.csv",
       "csv_type": "FDS devices",
       "time_column": 1,
       "header_rows": 2,
@@ -149,7 +149,7 @@
       "unit_row": 1
     },
     {
-      "path": "E:\\firetwins\\validation\\reference\\Aalto_Woods\\exp\\spruce_flaming_25kW.csv",
+      "path": "../../reference/Aalto_Woods/exp/spruce_flaming_25kW.csv",
       "csv_type": "custom",
       "time_column": 1,
       "header_rows": 2,

@@ -1,0 +1,5 @@
+pine_smolder_30  (MLRPUA, kg/m2/s; errors in g/m2/s)
+peak: experiment 7.4700 at 310 s | NIST input 6.5488 at 1390 s | FireTwins input 6.5489 at 1390 s
+FireTwins vs NIST run                MAE   0.0003  RMSE   0.0005  NRMSE   0.01 % of ref peak  peak 6.5489 vs 6.5488 g/m2/s (0.00 % diff)
+NIST run vs experiment               MAE   1.6446  RMSE   1.9372  NRMSE  25.93 % of ref peak  peak 6.5488 vs 7.4700 g/m2/s (12.33 % diff)
+FireTwins run vs experiment          MAE   1.6443  RMSE   1.9369  NRMSE  25.93 % of ref peak  peak 6.5489 vs 7.4700 g/m2/s (12.33 % diff)

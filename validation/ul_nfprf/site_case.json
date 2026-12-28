@@ -1,0 +1,51 @@
+{
+ "sec": "3.93",
+ "stage": 2,
+ "result": "Differences found: 235 to 362 real per file (34 files)",
+ "page": "ul-nfprf.html",
+ "folder": "ul_nfprf",
+ "script": "ul_nfprf.py",
+ "built": "34 of 39 files (22 series I and 12 series II spray burner tests; the 5 plastic commodity tests not built)",
+ "gen": "fds",
+ "what": "Heptane spray burner fires of 4.4 to 10 MW under a 7.6 m adjustable ceiling in a 37 m test cell with 10 ft sprinkler grid, draft curtains and 4 ft by 8 ft ceiling vents, measuring ceiling jet temperatures and sprinkler and vent actuation.",
+ "given": [
+  "Ceiling tile, curtain, sprinkler (RTI 148, C 0.7, 74 C) and vent data",
+  "Burner 1 m by 1 m at 0.6 m, t-squared growth to the table heat release rate and time, convective fraction 0.65",
+  "Burner positions, vent positions, curtain rectangles and sprinkler grid read from the plan drawing",
+  "Vent operation, burner position and curtains for each of the 22 + 12 tests (tables)",
+  "Thermocouple trees at 7 to 120 in below the ceiling"
+ ],
+ "open": [
+  "Cell size, run time and the walls",
+  "Sprinkler spray (no flow or nozzle data), so no water droplets",
+  "Vent links, vent opening delays and the vent cover model",
+  "Series II sprinkler positions (assumed as series I)",
+  "Material properties of the curtain; heptane soot yield"
+ ],
+ "causes": [
+  [
+   "Domain",
+   "NIST models a 21 m by 22 m by 9 m volume with 102 by 108 by 45 cells inside the test cell; ours models the whole 37 m cell in 1 ft cells (a much larger problem)"
+  ],
+  [
+   "Fuel",
+   "NIST has the heptane spray as droplets from a nozzle; ours is a gas burner vent with the table heat release rate"
+  ],
+  [
+   "Sprinklers",
+   "NIST has water spray particles and a K-11 nozzle; ours has only the link devices"
+  ],
+  [
+   "Vents",
+   "NIST has the vents as openings; ours covers them with a tile obstruction removed by a device"
+  ],
+  [
+   "Materials",
+   "NIST declares concrete, steel and a tile material surface for the floor and walls; ours has an inert wall"
+  ]
+ ],
+ "gaps": [
+  "Sprinkler spray needs a flow rate; none in the guide",
+  "No typed fusible-link vent: vent covers are obstructions removed by a device"
+ ]
+}

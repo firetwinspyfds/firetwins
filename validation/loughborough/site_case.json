@@ -1,0 +1,46 @@
+{
+ "sec": "3.48",
+ "stage": 2,
+ "result": "Differences found: 117 real per file (3 files)",
+ "page": "loughborough-jet-fires.html",
+ "folder": "loughborough",
+ "script": "loughborough.py",
+ "built": "3 of 3 files (the 3 natural gas tests of the table)",
+ "gen": "fds",
+ "what": "High pressure natural gas jet fires (about 60 bar through 20, 35 and 50 mm holes) engulfing a 0.9 m diameter pipe, with heat flux measured on the pipe and in the far field; the jet is modelled as cold methane droplets injected at 1000 m/s.",
+ "given": [
+  "Mass flow, radiative fraction, wind speed and direction, and pipe distance for each test (table)",
+  "Cold droplets: -160 C, 1000 micron, 1000 m/s, 10 degree spray angle",
+  "Pipe of 20 cm square rods with the corners removed, free slip, 0.8 m by 0.8 m, 16 m long",
+  "20 cm cells, 600 radiation angles, 100 m absorption path length",
+  "Wind profile with roughness 0.03 m, Obukhov length 100000 m, 1 m eddies and 0.1 m/s fluctuation"
+ ],
+ "open": [
+  "Domain size and the jet height",
+  "Droplet count and the heat transfer coefficient",
+  "Positions of the gauges and far-field radiometers",
+  "Run time and the wind ramp-up"
+ ],
+ "causes": [
+  [
+   "Domain",
+   "NIST models a 8 m by 8 m by 5 m mesh multiplied into a tiled domain with a ground vent; ours is a single assumed box"
+  ],
+  [
+   "Wind",
+   "NIST drives the wind with a pressure gradient force and a pre-run (start time -60 s); ours gives only the log-law profile"
+  ],
+  [
+   "Pipe",
+   "NIST gives the pipe a calorimeter surface with the gauge heat transfer; ours has a free slip inert surface"
+  ],
+  [
+   "Gauges",
+   "NIST has 11 or more numbered pipe gauges and radiometers; ours has an assumed 5 pipe gauges and 3 radiometers"
+  ]
+ ],
+ "gaps": [
+  "The Nusselt number heat transfer correlation of the pipe is not typed",
+  "A nozzle device always writes a QUANTITY (TEMPERATURE)"
+ ]
+}

@@ -1,0 +1,24 @@
+# 3.55 NIST Douglas Firs: guide-only generation (3 files)
+
+- Generator: `douglas_firs.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (about 100 per file). NOT simulated. NOT verified.
+- Independence: none for the inputs. Only the 4 file names were seen in a directory listing; vegetation_model.txt was not opened.
+- Given in the guide [G]:
+  - Measured tree properties for the three cases: crown and base height, base width, foliage surface-to-volume ratio, mass, moisture, bulk density
+  - Assumed fuel properties: formula, heat of combustion, soot and char yield, specific heat, conductivity, density, heat of pyrolysis
+  - Four size classes of particles with their mass fractions; moisture modelled as water
+  - Burner size, power and duration for each case
+- Silent in the guide [A]:
+  - Domain, mesh, run time
+  - Pyrolysis rate constants (A, E), water and char properties
+  - Diameters of the three roundwood classes
+  - How the burner is built (the guide gives ring and hexagon, no shape for the model)
+  - Drag coefficient, output
+- Main causes of the differences:
+  - Domain: Reference uses a quarter-size domain with a mesh multiplier and a 30 s run; ours is the full domain for 120 s.
+  - Particles: Reference names the classes FOLIAGE, SMALL, MEDIUM and LARGE ROUNDWOOD, and sets up the tree with its own INIT blocks; ours uses cone-shaped regions, so the objects do not pair up in the comparison.
+  - Materials: Reference has a generic vegetation, a char with oxidation, ash and a heat of reaction; ours has simple cellulose, char and water.
+  - Ignition: Reference ignites the tree with an igniter particle of 1500 K at a ramp; ours uses a circular vent burner at the guide's power.
+  - Output: Reference has a device for each class and its mass loss; ours has one temperature probe.
+- App gaps found and fixed:
+  - None new. The new typed fields (INIT cone height and particle density, PART static and drag, SURF moisture fraction and circular VENT) worked for this case.

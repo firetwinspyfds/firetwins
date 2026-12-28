@@ -1,0 +1,48 @@
+{
+ "sec": "3.88",
+ "stage": 2,
+ "result": "Differences found: 84 to 88 per file (55 files)",
+ "page": "steckler-compartment.html",
+ "folder": "steckler",
+ "script": "steckler.py",
+ "built": "55 of 55 files",
+ "gen": "fds",
+ "what": "A 2.8 m square compartment with a door of different widths and heights holds a 30 cm methane burner at several positions and fire sizes. The test checks the temperature and velocity profiles in the doorway and the room.",
+ "given": [
+  "Compartment size 2.8 by 2.8 by 2.13 m and the layers of floor, walls and ceiling with thicknesses",
+  "Methane burner 30 cm diameter, fire sizes 31.6 to 158 kW",
+  "The 55-test table: door width and height, fire size and burner location",
+  "Drawing of the room and the burner positions A to H"
+ ],
+ "open": [
+  "Material properties, cell size, domain around the room, run time",
+  "Where the door is in the wall and how its sill is set",
+  "Height of the raised burner",
+  "Positions of the doorway and in-room profile devices"
+ ],
+ "causes": [
+  [
+   "Domain and symmetry",
+   "Reference models half the room (a symmetry plane through the burner) with the door in a different wall, a smaller mesh multiplier and the area outside the door; ours is the full room."
+  ],
+  [
+   "Burner",
+   "Reference gives a heat release per area of 1048 kW/m2 for 62.9 kW (burner area 0.06 m2) and builds the burner from several vents; ours is one disc of 30 cm diameter at 890 kW/m2."
+  ],
+  [
+   "Walls",
+   "Reference makes the walls from 10 cm fibre board obstructions with an insulation material; ours uses thin sheets with the layers from the guide."
+  ],
+  [
+   "Run",
+   "Run time 1800 against 600 s; ambient 22 against 20 C; a time-shrink factor in the reference."
+  ],
+  [
+   "Output",
+   "Reference writes a slice and thermocouples with a property; ours has plain thermocouples and velocity devices."
+  ]
+ ],
+ "gaps": [
+  "None new."
+ ]
+}

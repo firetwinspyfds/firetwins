@@ -1,0 +1,24 @@
+# 3.108 Wasson Impinging Plumes: guide-only generation (8 files)
+
+- Generator: `wasson.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (35 real, 13 benign per file). NOT simulated. NOT verified.
+- Independence: Only the 8 file names were seen in a directory listing (they give the cell sizes and the test-3 refinement).
+- Given in the guide [G]:
+  - Ceiling 1.2 m square; burner 0.3 m square and 0.15 m tall
+  - Table of 6 tests: heat release rate 50 or 90 kW and ceiling distance H
+  - Propane soot yield 0.024 and CO yield 0.005
+  - Burner front surface temperature 400 C
+  - Heat flux gauge and gas temperature at the stagnation point
+- Silent in the guide [A]:
+  - Cell sizes (12, 25, 50 mm: from the file names)
+  - Domain, ceiling construction and thickness, run time
+  - Radiative fraction
+  - Gauge and thermocouple positions and output intervals
+- Main causes of the differences:
+  - Domain: NIST models one quarter of the apparatus with a mesh multiplier (30 by 30 by 32 cells); ours is the whole apparatus in one mesh (150 by 150 by 118 cells at 12 mm)
+  - Run time: NIST runs 500 s with a time shrink factor of 10; the guide gives no time, ours runs 60 s
+  - Ceiling: NIST uses gypsum 4 cm thick; the guide does not name the ceiling material, ours is an assumed 2.5 cm board
+  - Radiative fraction: NIST uses 0.29 for propane; the guide gives none, ours is the FDS default of 0.35
+  - Outputs: NIST has boundary files and temperature profile devices through the ceiling; ours has one gauge heat flux and one thermocouple device
+- App gaps found and fixed:
+  - None new.

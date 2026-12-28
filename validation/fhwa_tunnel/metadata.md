@@ -1,0 +1,25 @@
+# 3.24 FHWA Tunnel: guide-only generation (11 files)
+
+- Generator: `fhwa_tunnel.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (77 to 99 per file). NOT simulated. NOT verified.
+- Independence: none for the inputs. Only the 11 test names and four support file names (mesh.txt, nozzle_a.txt, nozzle_b.txt, output.txt) were seen in a directory listing.
+- Given in the guide [G]:
+  - Tunnel size, lining, 5 cm cell size
+  - The 11-test table: fuel, fire size, air velocity, nozzle type and activation time
+  - Steel box size and which sides are closed
+  - Nozzle A and B drop size, flow rate and positions (from the sketches)
+- Silent in the guide [A]:
+  - Pan size of each test (0.3 or 0.5 m2 is not assigned to tests)
+  - Spray angle, drop speed and drop-size distribution
+  - Measured inlet velocity profile, lining materials, soot and CO yields, diesel composition
+  - Mesh layout and run time
+- Main causes of the differences:
+  - Domain: NIST models half the tunnel (a symmetry plane in y) with a mesh multiplier, a stretched grid in one direction and a 40 by 25 by 25 cell block; ours is the full tunnel in one mesh, 240 by 50 by 25.
+  - Fire: NIST burner is 0.8 by 0.7 m at 0.25 m above the floor with a fire ramp; ours is a pan of 0.3 or 0.5 m2 with a 60 s start. The pan sizes were assumed.
+  - Reaction: NIST sets soot 0.037 and CO 0.01 yields for heptane; ours leaves the defaults.
+  - Inflow: NIST uses an inflow ramp for the measured fluctuating profile; ours is a constant bulk velocity.
+  - Water: NIST defines water vapour, a water drop particle and two nozzle properties; ours has the same pieces but with an assumed spray angle and speed.
+  - Lining: NIST uses concrete and an aquapanel board; ours uses an assumed cement board.
+  - Output: NIST writes five slices, profile properties and thermocouples; ours has six thermocouples.
+- App gaps found and fixed:
+  - None new. The first build left out the water vapour species; added, because FDS needs it for evaporating droplets.

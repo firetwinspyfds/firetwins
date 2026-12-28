@@ -1,0 +1,24 @@
+# 3.66 NIST Soot Deposition Gauge: guide-only generation (22 files)
+
+- Generator: `nist_sdg.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (335 real per file). NOT simulated. NOT verified.
+- Independence: Only the 22 file names were seen in a directory listing; the file contents were opened after generation.
+- Given in the guide [G]:
+  - Plate size 8 cm by 41 cm and spacing 1 cm
+  - Flow, temperature difference and inlet soot concentration for each of the 22 tests (table)
+  - Laminar, vertical channel, thermophoretic deposition only
+  - Four 47 mm foil locations on the cold plate
+- Silent in the guide [A]:
+  - The plate temperatures (only the difference is given)
+  - Inlet gas temperature and the soot particle size and properties
+  - Foil positions along the plate
+  - Channel length before and after the plates, cell size, run time
+- Main causes of the differences:
+  - Domain: NIST models an inlet piece upstream of the plates in six meshes with gravity along x and DNS; ours is the plate section alone in one mesh with gravity along z
+  - Soot: NIST declares the soot as an aerosol of 0.39 micron mean diameter, with a lumped air species; the guide gives no particle size, ours is an assumed 0.1 micron with only thermophoretic deposition switched on
+  - Temperatures: NIST uses 112.4 C and 18.2 C for the plates and 44.7 C ambient for test 1; ours assumes a 20 C cold plate and a 20 C inlet and adds the difference
+  - Inlet: NIST gives an inlet velocity of 0.44 m/s with a soot mass fraction as a species initial value; ours gives the flow as a volume flow of 2.5 SLPM and the concentration of the table as a mass fraction
+  - Sensors: NIST has an adiabatic sensor surface and obstructions in the channel; ours has only 4 surface deposition devices
+- App gaps found and fixed:
+  - Species aerosol and deposition options (AEROSOL, THERMOPHORETIC_DEPOSITION, MEAN_DIAMETER and more) are written only as extra keywords: not typed in the Species model
+  - Table row to file name mapping is mine

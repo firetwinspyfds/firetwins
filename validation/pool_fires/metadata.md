@@ -1,0 +1,24 @@
+# 3.73 Pool Fires: guide-only generation (8 files)
+
+- Generator: `pool_fires.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (about 51 per file for the six pans, 316 and 471 for the two VTT pools). NOT simulated. NOT verified.
+- Independence: none for the inputs. Only the 9 file names were seen in a directory listing. The VTT pool areas come from those names.
+- Given in the guide [G]:
+  - Pan 1 m square with 10 cm of fuel
+  - Property table for six fuels: density, specific heat, conductivity, heat of vaporization, heat of combustion, radiative fraction, CO and soot yield, boiling point, absorption coefficient
+  - VTT pools: 4 by 4 by 6 m open domain, circular pool, steel lip one cell high and thick, pool surface 1 m above the floor
+- Silent in the guide [A]:
+  - Cell size, run time, ignition
+  - Fuel chemical formulas
+  - Pool areas of the VTT tests (taken from the file names)
+  - Details of the ASTM E2058 water test (not built)
+  - Output
+- Main causes of the differences:
+  - Domain: Reference uses a quarter of the pool with a mesh multiplier and a smaller domain; ours is the full pool in a 4 by 4 by 6 m domain.
+  - Fuel: The guide says the heat of combustion is computed in FDS; ours writes the table value. The reference takes the fuel from the library.
+  - Liquid and pan: Names differ (N-HEPTANE LIQUID); pan lip thickness differs (3 mm against one cell).
+  - Ignition and run: Ignition flux 20 against 50 kW/m2; run time 400 s against 120 s.
+  - Output: Reference writes slices, boundary files and devices for burning rate and surface temperature; ours writes one burning rate.
+  - VTT pools: Our disc of cells has a different cell pattern from the reference.
+- App gaps found and fixed:
+  - None found.

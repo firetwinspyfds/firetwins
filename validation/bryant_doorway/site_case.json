@@ -1,0 +1,44 @@
+{
+ "sec": "3.11",
+ "stage": 2,
+ "result": "Differences found: 72 real differences each (7 files)",
+ "page": "bryant-doorway.html",
+ "folder": "bryant_doorway",
+ "script": "bryant_doorway.py",
+ "built": "7 of 7 files",
+ "gen": "fds",
+ "what": "Hot gas flows out of, and cool air into, the doorway of a standard ISO 9705 compartment with a gas burner. The test measures the velocity profile across the doorway for fires from 34 to 511 kW.",
+ "given": [
+  "Compartment inner size 3.6 by 2.4 by 2.4 m; doorway 0.79 by 1.96 m with a 0.37 m jamb",
+  "Compartment raised 0.30 m above the laboratory floor",
+  "Natural gas burner 31 cm square, centred",
+  "Heat release rates from 34 to 511 kW"
+ ],
+ "open": [
+  "The seven exact heat release rates (we took them from the file names)",
+  "Wall and ceiling lining materials",
+  "Domain around the door, mesh, run time",
+  "Position of the door in the wall, measurement points, soot yield"
+ ],
+ "causes": [
+  [
+   "Domain and mesh",
+   "The NIST input uses a smaller domain with a different cell size and a long run (1800 s with time shrinking)."
+  ],
+  [
+   "Walls",
+   "NIST uses gypsum board and steel plate surfaces; ours are adiabatic."
+  ],
+  [
+   "Burner",
+   "NIST burner is 0.30 m square (HRRPUA 1778 kW/m2 at 160 kW); the guide says 31 cm."
+  ],
+  [
+   "Devices and output",
+   "Velocity and temperature devices and slices differ."
+  ]
+ ],
+ "gaps": [
+  "None found: every feature used was already available."
+ ]
+}

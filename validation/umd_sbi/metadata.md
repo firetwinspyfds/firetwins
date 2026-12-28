@@ -1,0 +1,24 @@
+# 3.98 UMD SBI Experiment: guide-only generation (3 files)
+
+- Generator: `umd_sbi.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (287 to 431 real per file). NOT simulated. NOT verified.
+- Independence: Only the 3 file names were seen in a directory listing.
+- Given in the guide [G]:
+  - Panel width 50 cm, PMMA thickness 5.8 mm, panel height 146 cm, Marinite I backing 1.27 cm
+  - Triangular burner, side 25 cm, height 3.5 cm, 4 cm from both panels, 30 kW
+  - Burner off above 300 kW
+  - Stand height 15 cm, hood 200 cm square at 160 cm, gauge positions (figure)
+- Silent in the guide [A]:
+  - PMMA and Marinite properties (cited paper only)
+  - Pyrolysis model and the fuel species
+  - Domain, run time, hood and curtain model
+  - Heat flux gauge positions on the panels
+- Main causes of the differences:
+  - Fuel: NIST has a MMA species and reaction for the PMMA and a separate propane reaction; ours uses one propane reaction for everything, because the guide gives no PMMA gas
+  - PMMA: NIST has three PMMA materials with ramped Marinite properties; ours has one PMMA with assumed constants
+  - Domain: NIST models the hood, a curtain, the floor, the U-channels and the burner with holes through a multiplied mesh; ours is a 1.2 m by 1.2 m by 2 m box with open sides
+  - Run time: NIST runs 200 s; the guide gives no time, ours 900 s
+  - Burner: NIST has a steel burner; ours is a stepped triangle of fire vents on inert blocks, switched off by a control when the 300 kW device trips
+  - Radiation: NIST uses 400 angles; ours the default 104
+- App gaps found and fixed:
+  - None new in the app: the 300 kW switch-off is a CTRL (ANY, starting on) fed by an HRR device and set on the burner vents; the first version removed obstructions, which was a wrong workaround

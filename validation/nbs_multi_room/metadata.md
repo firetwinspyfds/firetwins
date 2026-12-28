@@ -1,0 +1,22 @@
+# 3.52 NBS Multi-Room Experiments: guide-only generation (3 files)
+
+- Generator: `nbs_multi_room.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (165 to 189 per file). NOT simulated. NOT verified.
+- Independence: none for the inputs. Only the 3 file names were seen in a directory listing.
+- Given in the guide [G]:
+  - The three tests used, fire size 110 kW and radiative fractions 0.20 and 0.30
+  - Which tests had the door open
+  - Drawing: corridor, rooms, doorways and burner dimensions
+- Silent in the guide [A]:
+  - Wall and ceiling materials and thicknesses, cell size, run time
+  - The end door position, run length
+  - Acetylene content of the fuel in two tests, soot yield
+  - Thermocouple positions
+- Main causes of the differences:
+  - Domain: NIST models only the burn room in two meshes (9.8 to 12.2 m, 24 by 34 by 22 cells) and treats the corridor as a boundary; ours models the whole suite in one mesh of 136 by 63 by 27 cells.
+  - Fire: NIST's burner is at 10.9 to 11.2 m in x, 0.4 to 0.5 m high, driven by a ramp; mine is centred in the room, so the burner position is off by about 0.1 m, and the fire is a constant 110 kW.
+  - Materials: NIST uses gypsum at 930 kg/m3, 0.17 W/m/K and 1.09 kJ/kg/K plus calcium silicate, ceramic fibre, fire brick, concrete and steel; ours has one gypsum with assumed values.
+  - Reaction: NIST sets soot yield 0.005; ours leaves the default. Ours writes the radiative fraction, NIST's file does not.
+  - Mode and output: NIST sets simulation mode SVLES and writes HRR every 15 s; ours writes devices every second.
+- App gaps found and fixed:
+  - None new.

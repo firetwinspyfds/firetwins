@@ -1,0 +1,24 @@
+# 3.104 Vettori Flat Ceiling Experiments: guide-only generation (18 files)
+
+- Generator: `vettori_flat.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (118 to 162 per file). NOT simulated. NOT verified.
+- Independence: none for the inputs. Only the 18 file names were seen in a directory listing.
+- Given in the guide [G]:
+  - Room size and beam size and spacing (text and drawing)
+  - Heat release tables for the three growth rates
+  - Burner location names, with footprint dimensions in the plan drawing
+  - Smooth ceiling = beams covered by gypsum board
+- Silent in the guide [A]:
+  - Burner area and height (the drawing shows 0.7 m by 1.0 m; I used 0.7 m square)
+  - Wall, ceiling and beam materials, cell size, openings of the room
+  - Sprinkler properties and positions, thermocouple positions
+  - Beam height above the ceiling (I put them in the ceiling layer)
+- Main causes of the differences:
+  - Burner: NIST's burner is 0.7 by 1.0 m with a heat release per area of 2930 kW/m2 and a ramp named after the fire; ours is 0.7 m square, a ramp over a base of 1000 kW/m2. I misread the drawing: the 1.0 m was the burner depth.
+  - Beams: NIST has beams 0.038 m wide and 0.24 m high at about 0.405 m spacing starting 0.37 m from the end wall, and a steel beam; ours are at the 0.41 m spacing from the guide, centred in each pitch.
+  - Materials: NIST uses a WOOD of 640 kg/m3, 0.14 W/m/K and 2.85 kJ/kg/K and a gypsum wall of 12 mm; ours uses assumed values (500 kg/m3, 0.13, 2.5 and 12.7 mm).
+  - Sprinkler: NIST includes a residential quick-response sprinkler property and device; ours has none.
+  - Domain: NIST mesh is 96 by 54 by 30 cells to 2.64 m; ours 92 by 56 by 26 to 2.6 m; NIST sets DT=0.1 and a 370 s run; ours runs 30 s past the last table row.
+  - Room opening: Ours has an assumed door in the end wall; this is not in the guide.
+- App gaps found and fixed:
+  - None new.

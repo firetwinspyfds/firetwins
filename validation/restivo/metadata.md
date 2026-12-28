@@ -1,0 +1,22 @@
+# 3.77 Restivo Compartment Air Flow Experiment: guide-only generation (1 files)
+
+- Generator: `restivo.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (19 real, 10 benign). NOT simulated. NOT verified.
+- Independence: NOT independent. The reference input was printed to the screen by mistake before the generator was written; the generator uses none of the reference's values but the comparison does not count as a blind test.
+- Given in the guide [G]:
+  - Room size 9 m by 3 m by 3 m
+  - Slot height 0.168 m along the ceiling, inflow velocity 0.455 m/s
+  - Passive exhaust near the floor on the opposite wall, opening 0.48 m high (drawing)
+  - Measurement lines: vertical at 3 m and 6 m from the inlet, horizontal 8.4 cm above the floor and below the ceiling
+- Silent in the guide [A]:
+  - Cell size and run time
+  - Radiation switch (the reference turns it off)
+  - Wall condition of the inlet (reference sets no-slip)
+  - Number of points along each line
+- Main causes of the differences:
+  - Mesh: NIST splits the 9 m length into three meshes with a stretched grid (144 by 48 by 48 cells each); ours is one uniform 0.1 m mesh (90 by 30 by 30)
+  - Run time: NIST runs 900 s; the guide gives no time, ours runs 300 s
+  - Radiation and wall: NIST switches radiation off and sets no-slip at the inlet; the guide says neither
+  - Devices: NIST has 144-point horizontal lines starting 3 cm from the end walls and two named vertical lines; ours has 90 points over the full length and the vertical lines at 3 m and 6 m
+- App gaps found and fixed:
+  - Bounded (XB) devices wrote an XYZ as well, which FDS rejects: fixed by leaving XYZ out for line devices (already done in the writer)

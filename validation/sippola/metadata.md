@@ -1,0 +1,24 @@
+# 3.83 Sippola Aerosol Deposition Experiments: guide-only generation (31 files)
+
+- Generator: `sippola.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (120 to 121 real per file). NOT simulated. NOT verified.
+- Independence: Only the 31 file names were seen in a directory listing; the file contents were opened after generation.
+- Given in the guide [G]:
+  - 15 cm by 15 cm duct
+  - Air speed, particle diameter and density for each of the 31 tests (table)
+  - Smooth duct for tests 1 to 16 and 1.5 mm roughness for tests 17 to 31
+  - Aerosol as a tracer species with deposition to surfaces
+  - Deposition read on the ceiling, wall and floor
+- Silent in the guide [A]:
+  - Duct length and cell size
+  - Aerosol inlet concentration and run time
+  - Which deposition mechanisms are on (all but thermophoretic assumed)
+  - The panel positions and how table rows map to file names
+- Main causes of the differences:
+  - Flow: NIST models a periodic duct (a periodic flow-only vent, 4 meshes, pressure gradient driven) with test panels; ours is a 2 m duct with an inlet and an open outlet
+  - Aerosol: NIST sets the species as an aerosol with an initial mass fraction; ours sets the diameter and density as extra keywords and no AEROSOL flag
+  - Panels: NIST has 20 cm by 10 cm test panels as obstructions with boundary file output; ours has 3 surface deposition devices
+  - Domain: NIST has 452 by 20 by 20 cells; ours 133 by 10 by 10
+- App gaps found and fixed:
+  - Species aerosol and deposition options are extra keywords, not typed
+  - No typed periodic-flow vent

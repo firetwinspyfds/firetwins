@@ -1,0 +1,26 @@
+# 3.68 NIST Vent Study: guide-only generation (15 files)
+
+- Generator: `nist_vent.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (about 88 to 101 per file (tests 10 to 12 not compared)). NOT simulated. NOT verified.
+- Independence: none for the inputs. Only the 12 file names were seen in a directory listing, which show no reference for tests 10 to 12.
+- Given in the guide [G]:
+  - Enclosure interior size, storey heights, gypsum board properties and thickness, lab room size
+  - Burner: 10 cm square, 1.65 L/min propane, 2.5 kW
+  - Thermocouple heights on both storeys
+  - The table of window and vent opening times and areas for the 15 tests
+  - Dimensioned drawings: burner, door, window and vent positions
+- Silent in the guide [A]:
+  - Cell size, domain placement, boundary conditions of the lab
+  - How a timed opening is modelled
+  - What the roof-vent column is (read as a vent over the burner)
+  - Back and side wall construction, soot yield, run time of the cool-down
+  - Round vent in tests 10 to 12 modelled as a square of the same side (circle diameter)
+- Main causes of the differences:
+  - Placement: Reference puts the enclosure at the origin with a small domain and a mesh multiplier; ours centres it in the 3 by 3 m lab, so every position is offset.
+  - Walls: Reference builds walls, floor, slab and roof as 2 cm obstructions; ours uses thin sheets with a gypsum layer.
+  - Timed openings: Reference uses clocks and holes; ours uses a time device, a control and holes.
+  - Burner and fuel: Reference has a 5 cm fire obstruction and a soot yield of 0.024; ours has a mass flux over the burner area and no soot yield.
+  - Thermocouples: Reference thermocouples use a sheathed-thermocouple property; ours are plain thermocouples.
+  - Run settings: Ambient 18 against 20 C; a time-shrink setting in the reference.
+- App gaps found and fixed:
+  - None new. The HOLE controlled by a control worked; a HOLE with a device id directly has no typed field (known).

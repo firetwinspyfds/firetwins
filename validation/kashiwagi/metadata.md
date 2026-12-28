@@ -1,0 +1,24 @@
+# 3.40 Kashiwagi Gasification: guide-only generation (6 files)
+
+- Generator: `kashiwagi.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (about 127 per file). NOT simulated. NOT verified.
+- Independence: none for the inputs. Only the file names were seen in a directory listing; the meaning of the suffix 1C was not looked up.
+- Given in the guide [G]:
+  - Domain, grid, boundary conditions, coflow, radiation angles, solid-phase settings and run time
+  - Density, conductivity law, specific heat of moisture, pine, char and ash
+  - The four reactions with rate constants, activation energies, reaction orders, yields and heats of reaction
+  - Moisture content 5 % by mass; flux 25 or 40 kW/m2; oxygen 0, 10.5 and 21 %
+- Silent in the guide [A]:
+  - Where the block sits in the domain
+  - Formula and heat of combustion of the fuel vapour
+  - Positions of the in-depth thermocouples (they are in the cited paper)
+  - Output; some model switches
+- Main causes of the differences:
+  - Domain placement: Reference places the domain around the block face at negative x; ours centres the block in a 0 to 0.076 m box.
+  - Names and layout: The reference uses an inflow surface, a sample surface with an exposed variant and a default wall; ours has a block, a lateral and a coflow surface.
+  - Material arrays: Reference writes reaction arrays as NU_SPEC(1:2,2) and N_O2=0,0.7; ours writes the same reactions per reaction, so the comparison tool shows them as different. The values match.
+  - Conductivity and specific heat: Reference uses temperature ramps for both; ours uses a ramp for conductivity and a constant specific heat, as the guide says.
+  - Model switches: Reference sets a new char model, ADJUST_H, GAS_DIFFUSION_DEPTH and N_T; the guide does not mention them.
+  - Species and output: Reference declares seven species and writes boundary files and profiles; ours does not.
+- App gaps found and fixed:
+  - Per-reaction products of a material (species and material yields for each reaction) and the oxygen order of each reaction have no typed fields; they were written as extra keywords. A material with a conductivity ramp also gets CONDUCTIVITY written unless it equals the model default, but FDS says none should be given. Both are open fixes.

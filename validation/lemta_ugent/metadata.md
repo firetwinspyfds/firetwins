@@ -1,0 +1,24 @@
+# 3.45 LEMTA/UGent Pool Fires: guide-only generation (8 files)
+
+- Generator: `lemta_ugent.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (about 78 per file). NOT simulated. NOT verified.
+- Independence: none for the inputs. Only the 8 file names were seen in a directory listing.
+- Given in the guide [G]:
+  - Four pan sizes (5.5, 8.0, 10.5, 15.0 cm) and liquid depth 4.6 cm
+  - Nine thermocouple heights, 5 to 45 mm above the pan floor
+  - Full liquid property table for both fuels: density, effective conductivity, specific heat, heat of vaporization, heat of combustion, boiling point, soot, CO and radiative fraction
+  - Mass transfer coefficients 1.5 mm/s (heptane) and 10 mm/s (methanol)
+- Silent in the guide [A]:
+  - Domain, cell size, run time, ambient temperature
+  - Pan wall and base materials
+  - How the pool is ignited
+  - Radiation absorption of the liquid, fuel formulas
+  - Output
+- Main causes of the differences:
+  - Domain: Reference models a quarter of the pan with a mesh multiplier and a small domain; ours is the full pan in a larger domain.
+  - Pan and base: Reference has a steel sheet and a Fermacell board under the pool; ours has a plain steel pan.
+  - Fuel: Reference uses the library fuel; ours writes the formula and the heat of combustion from the table.
+  - Ignition and run: Different ignition flux, run time (1600 s against 300 s) and ambient temperature (18 against 20 C).
+  - Output: Reference writes slices and boundary files; ours writes only the thermocouples and a burning rate.
+- App gaps found and fixed:
+  - The mass transfer coefficient of a liquid material has no typed field; it was written as an extra keyword. The solid-phase thermocouple depth now uses the typed DEVC depth field added in the batch.

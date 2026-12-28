@@ -1,0 +1,23 @@
+# 3.88 Steckler Compartment Experiments: guide-only generation (55 files)
+
+- Generator: `steckler.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (84 to 88 per file). NOT simulated. NOT verified.
+- Independence: none for the inputs. Only the 55 file names were seen in a directory listing.
+- Given in the guide [G]:
+  - Compartment size 2.8 by 2.8 by 2.13 m and the layers of floor, walls and ceiling with thicknesses
+  - Methane burner 30 cm diameter, fire sizes 31.6 to 158 kW
+  - The 55-test table: door width and height, fire size and burner location
+  - Drawing of the room and the burner positions A to H
+- Silent in the guide [A]:
+  - Material properties, cell size, domain around the room, run time
+  - Where the door is in the wall and how its sill is set
+  - Height of the raised burner
+  - Positions of the doorway and in-room profile devices
+- Main causes of the differences:
+  - Domain and symmetry: Reference models half the room (a symmetry plane through the burner) with the door in a different wall, a smaller mesh multiplier and the area outside the door; ours is the full room.
+  - Burner: Reference gives a heat release per area of 1048 kW/m2 for 62.9 kW (burner area 0.06 m2) and builds the burner from several vents; ours is one disc of 30 cm diameter at 890 kW/m2.
+  - Walls: Reference makes the walls from 10 cm fibre board obstructions with an insulation material; ours uses thin sheets with the layers from the guide.
+  - Run: Run time 1800 against 600 s; ambient 22 against 20 C; a time-shrink factor in the reference.
+  - Output: Reference writes a slice and thermocouples with a property; ours has plain thermocouples and velocity devices.
+- App gaps found and fixed:
+  - None new.

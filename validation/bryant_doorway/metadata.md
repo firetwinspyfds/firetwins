@@ -1,0 +1,22 @@
+# 3.11 Bryant Doorway Velocity Measurements: guide-only generation (7 files)
+
+- Generator: `bryant_doorway.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (72 real differences each). NOT simulated. NOT verified.
+- Independence: no reference input was opened before the build. The seven reference file names were seen in a listing and give the heat release rates.
+- Given in the guide [G]:
+  - Compartment inner size 3.6 by 2.4 by 2.4 m; doorway 0.79 by 1.96 m with a 0.37 m jamb
+  - Compartment raised 0.30 m above the laboratory floor
+  - Natural gas burner 31 cm square, centred
+  - Heat release rates from 34 to 511 kW
+- Silent in the guide [A]:
+  - The seven exact heat release rates (we took them from the file names)
+  - Wall and ceiling lining materials
+  - Domain around the door, mesh, run time
+  - Position of the door in the wall, measurement points, soot yield
+- Main causes of the differences:
+  - Domain and mesh: The NIST input uses a smaller domain with a different cell size and a long run (1800 s with time shrinking).
+  - Walls: NIST uses gypsum board and steel plate surfaces; ours are adiabatic.
+  - Burner: NIST burner is 0.30 m square (HRRPUA 1778 kW/m2 at 160 kW); the guide says 31 cm.
+  - Devices and output: Velocity and temperature devices and slices differ.
+- App gaps found and fixed:
+  - None found: every feature used was already available.

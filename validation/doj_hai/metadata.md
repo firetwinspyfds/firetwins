@@ -1,0 +1,26 @@
+# 3.19 DoJ/HAI Pool Fire Experiments: guide-only generation (44 files)
+
+- Generator: `doj_hai.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (about 100 per file). NOT simulated. NOT verified.
+- Independence: the first 60 lines of the reference input DSF3_3cm.fds were printed by mistake after the guide had been read. They showed the pool surface layout, the steel-sheet walls, the CATF split and the 3 cm cell size. The inputs here were still built from the guide text, but their structure is influenced by that sight.
+- Given in the guide [G]:
+  - The 44-test matrix: pan size, fuel, depth and substrate
+  - Components and mass fractions of gasoline and kerosene, with molecular weight, density, specific heat, heat of vaporization and boiling point of each
+  - Absorption coefficient 150 per m and liquid conductivity 0.02 W/(m.K)
+  - All components evaporate as n-hexane; an external flux ignites the pool for 10 s (gasoline) or 25 s (kerosene)
+  - Vinyl 1.2 mm on plywood 14.7 mm
+- Silent in the guide [A]:
+  - Domain size, cell size, run time
+  - Size and shape of the ignition flux
+  - Heat of combustion, soot and CO yields of the gas
+  - Concrete, vinyl and plywood properties; steel pan walls
+  - Output: which devices and profiles
+- Main causes of the differences:
+  - Names: The reference names components HEXANE, HEPTANE and so on; we use N-HEXANE and so on. Same physics, different labels.
+  - Domain and mesh: Reference uses a small domain with a 3 cm mesh in a repeated block; ours is one larger domain.
+  - Pan and ignition: Reference builds the pan from steel-sheet obstructions and uses a named ramp for the flux; ours differs in construction.
+  - Gas: Heat of combustion and soot yield are not in the guide.
+  - Output: Reference records burning rate of each component, surface temperature and profiles; ours records one burning-rate device.
+- App gaps found and fixed:
+  - The molecular weight of a liquid component (MW on a material) had no field. It does now.
+  - The comparison tool did not recognise the form MATL_ID(1,1:6)=... as six entries. Fixed in the tool.

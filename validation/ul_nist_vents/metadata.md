@@ -1,0 +1,23 @@
+# 3.92 UL/NIST Vent Experiments: guide-only generation (4 files)
+
+- Generator: `ul_nist_vents.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (141 to 153 per file). NOT simulated. NOT verified.
+- Independence: none for the inputs. Only the 4 file names were seen in a directory listing.
+- Given in the guide [G]:
+  - Compartment size, door and vent sizes, burner size and height (from the drawing)
+  - For each of the 31 intervals: end time, fire size and number of open vents
+  - Thermocouple arrays and instrumentation described, without positions
+- Silent in the guide [A]:
+  - Wall materials, cell size, domain around the compartment
+  - Burner position, door position, vent position (read from a perspective drawing)
+  - How fast the fire size changes between intervals
+  - Thermocouple positions
+- Main causes of the differences:
+  - Door and burner position: My reading of the perspective drawing put the door in the short end wall and the burner at the left end. NIST's input has the door in the long wall, 0.9 m from the right end, and the burner in the back-left corner. This is a real misreading by me, or an ambiguity of the drawing, and it is left as generated.
+  - Vents: NIST makes one 2.4 by 1.2 m opening with 0.1 m curbs and two controls; ours has two 1.3 m square holes timed with devices and controls, and curbs of 0.55 m.
+  - Walls: NIST uses gypsum, concrete floor and steel plate with 10 cm obstructions; ours has one assumed wall material.
+  - Fire: NIST burner is 0.8 m square with a heat release per area of 1562.5 kW/m2 and a time table; ours is 0.76 m square with a ramp.
+  - Run: NIST runs 1800 s with a time-shrink factor; ours runs until the last interval of each fire.
+  - Output: NIST writes slices and several devices; ours has two thermocouple arrays at assumed positions.
+- App gaps found and fixed:
+  - None new.

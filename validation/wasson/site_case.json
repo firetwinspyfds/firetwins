@@ -1,0 +1,49 @@
+{
+ "sec": "3.108",
+ "stage": 2,
+ "result": "Differences found: 35 real, 13 benign per file (8 files)",
+ "page": "wasson-impinging-plumes.html",
+ "folder": "wasson",
+ "script": "wasson.py",
+ "built": "8 of 8 files (6 tests, test 3 at 3 cell sizes)",
+ "gen": "fds",
+ "what": "A propane burner under a 1.2 m square ceiling; the height of the ceiling above the burner and the heat release rate change per test. A gauge at the stagnation point measures heat flux, an aspirated thermocouple the gas temperature.",
+ "given": [
+  "Ceiling 1.2 m square; burner 0.3 m square and 0.15 m tall",
+  "Table of 6 tests: heat release rate 50 or 90 kW and ceiling distance H",
+  "Propane soot yield 0.024 and CO yield 0.005",
+  "Burner front surface temperature 400 C",
+  "Heat flux gauge and gas temperature at the stagnation point"
+ ],
+ "open": [
+  "Cell sizes (12, 25, 50 mm: from the file names)",
+  "Domain, ceiling construction and thickness, run time",
+  "Radiative fraction",
+  "Gauge and thermocouple positions and output intervals"
+ ],
+ "causes": [
+  [
+   "Domain",
+   "NIST models one quarter of the apparatus with a mesh multiplier (30 by 30 by 32 cells); ours is the whole apparatus in one mesh (150 by 150 by 118 cells at 12 mm)"
+  ],
+  [
+   "Run time",
+   "NIST runs 500 s with a time shrink factor of 10; the guide gives no time, ours runs 60 s"
+  ],
+  [
+   "Ceiling",
+   "NIST uses gypsum 4 cm thick; the guide does not name the ceiling material, ours is an assumed 2.5 cm board"
+  ],
+  [
+   "Radiative fraction",
+   "NIST uses 0.29 for propane; the guide gives none, ours is the FDS default of 0.35"
+  ],
+  [
+   "Outputs",
+   "NIST has boundary files and temperature profile devices through the ceiling; ours has one gauge heat flux and one thermocouple device"
+  ]
+ ],
+ "gaps": [
+  "None new."
+ ]
+}

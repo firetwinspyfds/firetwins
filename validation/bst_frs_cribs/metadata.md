@@ -1,0 +1,22 @@
+# 3.12 BST/FRS Wood Crib Fire Experiments: guide-only generation (6 files)
+
+- Generator: `bst_frs_cribs.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (about 305 per file). NOT simulated. NOT verified.
+- Independence: about 30 lines of the NIST input (wood, moisture and char materials with temperature-dependent ramps) were printed earlier in the session while checking another feature. The values here come from general knowledge. The six file names were seen in a listing.
+- Given in the guide [G]:
+  - Compartment 22.9 by 5.6 by 2.8 m, full-width opening of variable height
+  - Roof, wall and floor materials with thickness and density; ceramic fibre lining
+  - 33 cribs of 1 m by 1 m in 11 rows; sticks 5 cm square, 5 cm apart; wood 400 kg/m3 at 10 % moisture
+  - Fire load and opening for each of the six tests; the three rear cribs ignited together; thermocouple lines 300 mm below the ceiling
+- Silent in the guide [A]:
+  - Conductivity and specific heat of every material
+  - Wood pyrolysis constants, fuel gas yields, heat of combustion
+  - Spacing of the rows and the crib shape in the model
+  - Domain, mesh, run time, ignition source
+- Main causes of the differences:
+  - Domain: The NIST input models half the width of the compartment (a symmetry plane) in repeated blocks; ours is one block.
+  - Materials: NIST wall and roof layers are half the stated thickness (symmetry of a slab); several materials have different names and values.
+  - Reaction: Fuel formula, heat of combustion, critical flame temperature and soot yield differ.
+  - Cribs and devices: Crib objects, ignition and thermocouples differ.
+- App gaps found and fixed:
+  - The area multiplier of a surface (how the unresolved stick area of a crib is accounted for) had no editor field. It does now.

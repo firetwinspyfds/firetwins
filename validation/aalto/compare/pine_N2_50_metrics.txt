@@ -1,0 +1,5 @@
+pine_N2_50  (MLRPUA, kg/m2/s; errors in g/m2/s)
+peak: experiment 8.8000 at 60 s | NIST input 11.5549 at 40 s | FireTwins input 11.5551 at 40 s
+FireTwins vs NIST run                MAE   0.0005  RMSE   0.0009  NRMSE   0.01 % of ref peak  peak 11.5551 vs 11.5549 g/m2/s (0.00 % diff)
+NIST run vs experiment               MAE   1.5548  RMSE   1.8867  NRMSE  21.44 % of ref peak  peak 11.5549 vs 8.8000 g/m2/s (31.31 % diff)
+FireTwins run vs experiment          MAE   1.5549  RMSE   1.8868  NRMSE  21.44 % of ref peak  peak 11.5551 vs 8.8000 g/m2/s (31.31 % diff)

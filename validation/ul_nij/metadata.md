@@ -1,0 +1,23 @@
+# 3.94 UL/NIJ House Experiments: guide-only generation (3 files)
+
+- Generator: `ul_nij.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (206 to 211 real per file). NOT simulated. NOT verified.
+- Independence: Only the file names were seen in a directory listing; the file contents were opened after generation.
+- Given in the guide [G]:
+  - 250 kW burner, 0.6 m by 0.6 m, surface 0.6 m above the floor
+  - Ceiling height 2.4 m and the exterior openings with their widths from the floor plan
+  - Opening times of the front and back doors and windows A to G, and burner-off time, for tests 1, 2 and 5 (table)
+  - Eight thermocouple tree positions (approximate)
+- Silent in the guide [A]:
+  - Burner position (the drawing shows only instrumentation)
+  - Wall thickness and material, window sill and head heights, door height
+  - Leakage area of 0.08 m2 at 10 Pa (no typed input)
+  - Cell size, run time, burner fuel and radiative fraction
+- Main causes of the differences:
+  - Footprint: NIST has a 14 m by 7.9 m house and walls of 2.5 cm gypsum board; ours follows the 11.92 m by 7.55 m of the drawing dimensions with 10 cm walls
+  - Burner: NIST places the burner at x 8.7 to 9.3, y 1.6 to 2.2; ours is an assumed living room position
+  - Mode: NIST runs SIMULATION_MODE SVLES with a multiplied mesh; ours is one fine mesh
+  - Openings: NIST has door and window surfaces with a timer device for each; ours removes a cover obstruction by a timer device
+- App gaps found and fixed:
+  - No typed leakage-area input (LEAK area at a pressure difference)
+  - The two-story colonial plan was not built (complex plan)

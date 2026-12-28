@@ -1,0 +1,24 @@
+# 3.109 Waterloo Methanol Pool Fire Experiment: guide-only generation (6 files)
+
+- Generator: `waterloo.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (241 to 330 real per file). NOT simulated. NOT verified.
+- Independence: Only the 6 file names were seen in a directory listing.
+- Given in the guide [G]:
+  - Pool diameter 30.5 cm, methanol flow 1.35 cm3/s (about 24.6 kW)
+  - Two-step reaction (fuel to CO, then CO to CO2) and no soot
+  - Methanol properties: boiling 64.6 C, heat of vaporization 1098.3 kJ/kg, conductivity 0.2, specific heat 2.53, density 792, absorption 1140 1/m
+  - Cell sizes 2, 1 and 0.5 cm; prescribed and predicted burning rate
+  - Thermocouple bead 100 um; radiative fraction predicted
+- Silent in the guide [A]:
+  - Domain size and the pan and stand geometry
+  - Run time
+  - Mesh splitting
+  - Vent conditions around the fire
+- Main causes of the differences:
+  - Reaction: NIST gives a CO yield of 0.002, a soot yield of 0.001, a radiative fraction of 0.22 and a carbon-to-CO fraction; the guide says no soot and a predicted radiative fraction, ours uses the FDS defaults
+  - Burning rate: NIST gives a mass flux of 0.0151 kg/m2/s with a surface temperature of 64.6 C; ours is the 1.35 cm3/s flow over the pool area (0.0146 kg/m2/s)
+  - Domain: NIST models a quarter of the plume in four meshes with a steel pan geometry and a thermocouple property; ours is one 0.8 m mesh with a simple stand
+  - Run time: NIST runs 60 s; ours 20 s
+  - Outputs: NIST has slices of species and mixing quantities and its own device lines; ours has radial thermocouple and velocity lines at 11 heights
+- App gaps found and fixed:
+  - Thermocouple bead diameter is the typed Device field `diameter`; no new gap.

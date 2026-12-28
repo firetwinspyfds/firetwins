@@ -1,0 +1,27 @@
+# 3.106 VTT Large Hall Tests: guide-only generation (3 files)
+
+- Generator: `vtt.py` -> `fds/`. Reference: `fds_smv/fds-master/Validation` (never modified).
+- Status: GENERATION COMPLETED. Input comparison: MISMATCH FOUND (174 real per file). NOT simulated. NOT verified.
+- Independence: Only the 3 file names were seen in a directory listing.
+- Given in the guide [G]:
+  - Hall size, wall, ceiling and floor construction (sheet metal on mineral wool, concrete floor)
+  - Leakage area 2 m2 (cases 1, 2); doors and 11 m3/s exhaust duct (case 3)
+  - Pan position, pan size per case, fuel surface 1 m above the floor
+  - Heat of combustion 44 600 kJ/kg, combustion efficiency 0.85, radiative fraction 0.35
+  - Roof profile and the two obstructions (drawing)
+- Silent in the guide [A]:
+  - Heat release curve of each case (the guide gives only the 2 to 4 MW range)
+  - Thermal properties of the materials
+  - Soot yield
+  - Cell size, run time and thermocouple positions
+  - How the leakage is distributed (the 2 m2 is not written in the input)
+- Main causes of the differences:
+  - Domain: NIST models a 4 m by 4 m column around the fire in five meshes (32 by 32 by 144 cells in the fire mesh); ours is the whole hall in one 0.5 m mesh (54 by 28 by 38)
+  - Materials: NIST uses a steel wall and concrete of 2000 kg/m3, 1.0 W/m/K and 0.1 m; the guide gives no properties, ours are assumed (concrete 2300, 1.8, 0.2 m)
+  - Fire: NIST has a ramp named FIRE and a fire surface; the HRR is not in the guide, ours is an assumed 2, 3 and 4 MW with a 60 s ramp
+  - Soot yield: NIST 0.015; ours 0.037, an assumed value
+  - Openings: NIST has leakage vents on the end walls at two heights; the guide gives only the 2 m2 total, ours has none for cases 1 and 2
+  - Run control: NIST gives its own heat release output interval and a simulation mode; ours uses defaults
+- App gaps found and fixed:
+  - No typed leakage-area input: the 2 m2 of cases 1 and 2 could not be written
+  - None else new.
