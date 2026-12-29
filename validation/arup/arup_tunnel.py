@@ -42,7 +42,7 @@ def build(out_dir):
     # ---- tunnel: concrete, 2 m thick, arch profile as boxes along 100 m of the tunnel [R]
     api.add_entity(Material(name="CONCRETE", specific_heat=0.88, conductivity=1.0, density=2100.0))
     conc = api.add_entity(Surface(name="CONCRETE", color="GRAY 50", transparency=0.6, layers=[Layer(material_id="CONCRETE", thickness=2.0)]))
-    api.surfaces.set_extra(conc, "DEFAULT", True)
+    api.surfaces.update(conc, default=True)
     for xb in CH["profile"]:
         api.add_entity(Obstruction(name=f"TUNNEL_{len(P.obstructions)}", x_min=xb[0], x_max=xb[1], y_min=xb[2], y_max=xb[3], z_min=xb[4], z_max=xb[5],
                                    surface_id="CONCRETE"))

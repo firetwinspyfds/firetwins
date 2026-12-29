@@ -59,7 +59,7 @@ EXTRA = {"atmospheric_dispersion": ("3.4", dict(
     what="A fire in a road tunnel: a heptane pool fire with temperatures measured along the tunnel.",
     given=["The case description of the FDS Validation Guide, section 3.2"],
     open=["This case was built with the official NIST input at hand, so it is not a guide-only build. The choices taken from it are listed in validation/arup/reference_choices.json."],
-    causes=[("Thermocouple property", "Our input also writes RTI=50, C_FACTOR=0.7 and OFFSET=0.1 on the property BIG TC; there is no other real difference.")])),
+    causes=[("None of substance", "No real difference in 1 of 1 input file.")])),
     "atf_corridors": ("3.3", dict(
     folder="atf_corridors", built="6 of 6 files", guide_only=False,
     what="Corridor fire experiments at 50, 100, 240, 250 and 500 kW and a mixed-power case.",
