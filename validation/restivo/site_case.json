@@ -1,7 +1,7 @@
 {
  "sec": "3.77",
- "stage": 2,
- "result": "Differences found: 19 real, 10 benign (1 files)",
+ "stage": 4,
+ "result": "Differences found: 19 real, 10 benign (1 files); results: partial agreement, RMS 0.05 to 0.16 m/s",
  "page": "restivo-air-flow.html",
  "folder": "restivo",
  "script": "restivo.py",
@@ -40,5 +40,42 @@
  ],
  "gaps": [
   "Bounded (XB) devices wrote an XYZ as well, which FDS rejects: fixed by leaving XYZ out for line devices (already done in the writer)"
- ]
+ ],
+ "measured": {
+  "verdict": "The flow pattern is reproduced, but the velocities differ: RMS differences are 0.05 to 0.16 m/s, against an inlet velocity of 0.455 m/s. We do not count this as agreement. Our input uses a single 0.1 m mesh and runs 300 s; the guide gives neither. This case is not a blind test: the NIST input was printed to the screen by mistake before ours was written.",
+  "img": "restivo-results.png",
+  "alt": "Axial velocity along four lines, experiment and FDS. The shapes agree; FDS differs most along the ceiling.",
+  "head": [
+   "Line",
+   "Peak, experiment (m/s)",
+   "Peak, our run (m/s)",
+   "RMS difference (m/s)"
+  ],
+  "rows": [
+   [
+    "Floor line (z = 0.084 m)",
+    "0.099",
+    "0.302",
+    "0.046"
+   ],
+   [
+    "Ceiling line (z = 2.916 m)",
+    "0.490",
+    "0.455",
+    "0.158"
+   ],
+   [
+    "Vertical line, x = 3 m",
+    "0.358",
+    "0.255",
+    "0.069"
+   ],
+   [
+    "Vertical line, x = 6 m",
+    "0.286",
+    "0.253",
+    "0.052"
+   ]
+  ]
+ }
 }

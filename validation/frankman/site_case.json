@@ -1,7 +1,7 @@
 {
  "sec": "3.32",
- "stage": 2,
- "result": "Differences found: about 70 (1 files)",
+ "stage": 4,
+ "result": "Differences found: about 70 (1 files); results: does not agree, median difference 45 %",
  "page": "frankman-vegetation.html",
  "folder": "frankman",
  "script": "frankman.py",
@@ -44,5 +44,90 @@
  ],
  "gaps": [
   "Surface HORIZONTAL (free convection of horizontal cylinders) is not a typed field. It is written through the additional keywords box, so the file is correct, but it has no checkbox."
- ]
+ ],
+ "measured": {
+  "verdict": "FDS with our input gives a lower peak temperature rise than measured: the median difference is 45 %. This does not agree with the experiment. Our input contains values the guide does not give (plate temperature, particle length and layout, cell size), so the gap does not show a fault in FDS.",
+  "img": "frankman-results.png",
+  "alt": "Peak temperature rise of the 12 fuel elements, experiment and FDS. FDS is lower for 11 of 12.",
+  "head": [
+   "Element",
+   "Experiment (°C)",
+   "Our run (°C)",
+   "Difference"
+  ],
+  "rows": [
+   [
+    "SmEx15",
+    "62",
+    "22.2",
+    "-64 %"
+   ],
+   [
+    "SmEx25",
+    "27",
+    "17.0",
+    "-37 %"
+   ],
+   [
+    "SmEx35",
+    "25",
+    "11.9",
+    "-53 %"
+   ],
+   [
+    "SmEx45",
+    "9",
+    "9.0",
+    "+0 %"
+   ],
+   [
+    "LgEx15",
+    "98",
+    "57.7",
+    "-41 %"
+   ],
+   [
+    "LgEx25",
+    "47",
+    "32.3",
+    "-31 %"
+   ],
+   [
+    "LgEx35",
+    "33",
+    "19.5",
+    "-41 %"
+   ],
+   [
+    "LgEx45",
+    "22",
+    "12.8",
+    "-42 %"
+   ],
+   [
+    "Pine15",
+    "87",
+    "27.5",
+    "-68 %"
+   ],
+   [
+    "Pine25",
+    "47",
+    "18.2",
+    "-61 %"
+   ],
+   [
+    "Pine35",
+    "27",
+    "13.1",
+    "-51 %"
+   ],
+   [
+    "Pine45",
+    "18",
+    "9.4",
+    "-48 %"
+   ]
+  ]
+ }
 }
