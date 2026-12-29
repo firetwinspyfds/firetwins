@@ -9,9 +9,9 @@ def key(c): return [int(x) for x in c["sec"].split(".")]
 cases.sort(key=key)
 def status(c):
     if c.get("flag") == "sparse": return "Not built: guide too sparse"
-    if c["stage"] == 4: return "Built, compared and simulated"
-    if c["sec"] in go: return "Built from the guide only, compared with NIST input"
-    return "Input compared with NIST input"
+    if c["stage"] == 4: return "Inputs and results compared"
+    if c["sec"] in go: return "Inputs compared only: built from the guide alone"
+    return "Inputs compared only: built with NIST input at hand"
 n = collections.Counter(status(c) for c in cases)
 d = docx.Document()
 d.add_heading("FireTwins V&V Case Register", 0)
@@ -22,6 +22,8 @@ t.rows[0].cells[0].text, t.rows[0].cells[1].text = "Status", "Cases"
 for k, v in sorted(n.items(), key=lambda kv: -kv[1]):
     r = t.add_row().cells; r[0].text, r[1].text = k, str(v)
 r = t.add_row().cells; r[0].text, r[1].text = "Total", str(len(cases))
+d.add_paragraph("'Inputs compared' means our input file was compared with NIST's input file. 'Results compared' means our simulation results were compared with "
+                "the experiment or a correlation. A case with compared inputs only has not been validated.")
 d.add_heading("2. Method and independence", 1)
 for s in ("Four cases (3.1 Aalto Woods, 3.2 ArupFire Tunnel, 3.3 ATF Corridors, 3.4 Atmospheric Dispersion) were built with the official NIST input at hand, so they are not independent guide-only builds.",
           "Each guide-only case is built from the text and figures of the Validation Guide with the FireTwins Python API, without reading NIST's input files first. Every value in a generator is tagged [G] given in the guide, [F] read from a figure, [D] derived, or [A] assumed.",
