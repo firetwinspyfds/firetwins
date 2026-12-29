@@ -21,14 +21,15 @@ U0 = 7.2                      # [G] free-stream velocity, m/s
 X_UP, X_DOWN = 4 * H, 20 * H  # [A] step at x = 0; 4h of channel before it (probe at -3h needs >= 3h), 20h after it: 24h in total [G]
 WIDTH = 4 * H                 # [G]
 Z_TOP = 6 * H                 # [G] channel height after the step; the inlet (5h high) sits on the step: z = h .. 6h
-NX, NY, NZ = 240, 40, 60      # [A] cells: dx = h/10 = 0.98 mm (one block: periodic boundaries need a single mesh)
-DX = (X_UP + X_DOWN) / NX
+RESOLUTIONS = (5, 10, 20)     # [G] h/dz of the guide's grid study (Velocity chapter)
 SUB = (H, 2 * H, 3 * H, 6 * H)  # [A] sub-inlet boundaries in z: bottom h..2h, middle 2h..3h, top 3h..6h ("split into three": the guide gives no heights)
 T_END = 0.5                   # [A] s, about 15 flow-through times (24h / 7.2 m/s = 0.033 s)
 DT_DEVC = 0.001               # [A]
 
 
-def build(chid, out_dir, t_end=T_END):
+def build(chid, out_dir, t_end=T_END, res=10):
+    NX, NY, NZ = 24 * res, 4 * res, 6 * res      # [D] cubic cells of h/res (one block: periodic boundaries need a single mesh)
+    DX = H / res
     api = FdsApi(); api.new(chid=chid, title="Backward facing step, Jovic and Driver, Re=5100")
     P = api.project
     api.meshes.add_mesh(ijk=(NX, NY, NZ), xb=(-X_UP, X_DOWN, -WIDTH / 2, WIDTH / 2, 0.0, Z_TOP), id="channel")
@@ -63,4 +64,5 @@ def build(chid, out_dir, t_end=T_END):
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "fds")
     os.makedirs(out, exist_ok=True)
-    print(build("backward_facing_step", out))
+    for n in RESOLUTIONS:
+        print(build(f"backward_facing_step_{n}", out, res=n))

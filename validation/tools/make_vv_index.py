@@ -34,7 +34,7 @@ DONE = {
     "3.8": ("GENERATION COMPLETED", "MISMATCH FOUND: built from the guide and its plan figure, 21 files, 56-58 real differences each (mesh, HRR curve, IDs, activation logic, devices, slices)", "not run", "validation/bittern"),
     "3.9": ("GENERATION COMPLETED", "MISMATCH FOUND: built from the guide and its figure, 40 files, 265-457 real differences each (the layout of the hot cavity is read differently: roof chimney vs vertical channel beside the room)", "not run", "validation/bouchair"),
     "3.10": ("GENERATION COMPLETED", "MISMATCH FOUND: built from the guide only, 24 files, 45 real differences each (domain, spray set-up, radiation angles, measuring devices)", "not run", "validation/bre_spray"),
-    "3.5": ("GENERATION COMPLETED", "MISMATCH FOUND: built from the guide only, 294 real differences vs backward_facing_step_10", "guide-only test run only", "validation/backward_facing_step"),
+    "3.5": ("GENERATION COMPLETED", "MISMATCH FOUND: built from the guide only, 3 files, 188 to 487 real differences", "guide-only test run only", "validation/backward_facing_step"),
 }
 
 

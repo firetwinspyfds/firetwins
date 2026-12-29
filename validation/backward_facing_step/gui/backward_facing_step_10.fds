@@ -1,4 +1,4 @@
-&HEAD CHID='backward_facing_step', TITLE='Backward facing step, Jovic and Driver, Re=5100' /
+&HEAD CHID='backward_facing_step_10', TITLE='Backward facing step, Jovic and Driver, Re=5100' /
 
 &TIME T_END=0.5, T_BEGIN=0.0 /
 &DUMP DT_SLCF=0.1, DT_BNDF=0.1, DT_ISOF=0.1, DT_DEVC=0.001, DT_PL3D=10.0, SMOKE3D=.FALSE., DT_CTRL=1.0 /

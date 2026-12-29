@@ -34,7 +34,7 @@ STATE = {
     "3.2": (2, "No real difference in 1 of 1 input file; not simulated", "arup.html"),
     "3.3": (2, "No real difference in 6 of 6 input files; cannot be run with FDS 6.10.1", "atf-corridors.html"),
     "3.4": (4, "No real difference in 3 of 3 input files; all 3 simulated and compared with the correlation", "atmospheric-dispersion.html"),
-    "3.5": (2, "Differences found: about 300 (1 of 3 files built)", "backward-facing-step.html"),
+    "3.5": (2, "Differences found: 188 to 487 per file (3 files)", "backward-facing-step.html"),
     "3.6": (2, "Differences found: about 1,630 per file (47 files)", "beyler-hood.html"),
     "3.7": (2, "Differences found: about 70 per file (13 files)", "bgc-gri-lng.html"),
     "3.8": (2, "Differences found: 56 to 58 per file (21 files)", "bittern-sprinkler.html"),
@@ -43,12 +43,12 @@ STATE = {
 
 # content of the five guide-only case pages (written from validation/<case>/metadata.md and the diff reports)
 GUIDE_ONLY = {
-    "3.5": dict(folder="backward_facing_step", script="backward_facing_step.py", built="1 of 3 files (the h/10 case, backward_facing_step_10)", gen="fds",
+    "3.5": dict(folder="backward_facing_step", script="backward_facing_step.py", built="3 of 3 files", gen="fds",
         what="Air flows over a backward-facing step in a channel (Jovic and Driver experiment, Reynolds number 5100). The test measures how well FDS predicts the separated flow behind the step.",
         given=["Step height 0.0098 m, channel length and width in step heights", "Inlet and channel heights (expansion ratio 1.2)", "Synthetic Eddy Method inflow, 100 eddies, RMS velocity 0.5 and 1.0 m/s",
                "Mirror top, periodic sides, open outlet; line devices at four stations"],
         open=["Heights of the three sub-inlets", "The inlet velocity profile (7.2 or 7.72 m/s, ramp)", "Maximum eddy length (guide 0.03 m, NIST input 0.003 m)", "Wall surface, air viscosity, radiation switch, statistics devices"],
-        causes=[("Mesh and blocks", "The NIST input splits the channel into blocks with a multiplier; ours is one block."), ("Inlet", "Sub-inlet heights, profile and turbulence settings differ."), ("Devices", "Statistics devices and their placement differ.")],
+        causes=[("Mesh and blocks", "The NIST inputs split the channel into blocks with a multiplier; ours use one block, at the three resolutions of the guide (h/5, h/10, h/20)."), ("Inlet", "Sub-inlet heights, profile and turbulence settings differ."), ("Devices", "Statistics devices and their placement differ.")],
         gaps=["Synthetic Eddy Method inputs (N_EDDY, L_EDDY, VEL_RMS) were not authorable; now they are."]),
     "3.6": dict(folder="beyler_hood", script="beyler_hood.py", built="47 of 47 files", gen="fds",
         what="Small gas and liquid burners under a closed cylindrical hood. The exhaust gas composition is measured at different burner heights and fuel rates.",

@@ -15,7 +15,7 @@ def status(c):
 n = collections.Counter(status(c) for c in cases)
 d = docx.Document()
 d.add_heading("FireTwins V&V Case Register", 0)
-d.add_paragraph("Status as of 2026-12-21. Source: validation/ in the FireTwins repository and the case pages on the FireTwins website. 111 cases of the FDS Validation Guide, chapter 3.")
+d.add_paragraph("Status as of 2026-12-29. Source: validation/ in the FireTwins repository and the case pages on the FireTwins website. 111 cases of the FDS Validation Guide, chapter 3.")
 d.add_heading("1. Summary", 1)
 t = d.add_table(rows=1, cols=2); t.style = "Light Grid Accent 1"
 t.rows[0].cells[0].text, t.rows[0].cells[1].text = "Status", "Cases"
@@ -23,9 +23,11 @@ for k, v in sorted(n.items(), key=lambda kv: -kv[1]):
     r = t.add_row().cells; r[0].text, r[1].text = k, str(v)
 r = t.add_row().cells; r[0].text, r[1].text = "Total", str(len(cases))
 d.add_heading("2. Method and independence", 1)
-for s in ("Each guide-only case is built from the text and figures of the Validation Guide with the FireTwins Python API, without reading NIST's input files first. Every value in a generator is tagged [G] given in the guide, [F] read from a figure, [D] derived, or [A] assumed.",
+for s in ("Four cases (3.1 Aalto Woods, 3.2 ArupFire Tunnel, 3.3 ATF Corridors, 3.4 Atmospheric Dispersion) were built with the official NIST input at hand, so they are not independent guide-only builds.",
+          "Each guide-only case is built from the text and figures of the Validation Guide with the FireTwins Python API, without reading NIST's input files first. Every value in a generator is tagged [G] given in the guide, [F] read from a figure, [D] derived, or [A] assumed.",
           "The generated inputs are then compared with NIST's with fdsdiff. Every difference is recorded and the cases that were not fully independent say so on their pages (3.77 Restivo: reference input printed by mistake).",
-          "Generated inputs were then run with FDS 6.10.1 on a 2-core machine, the first file of each case, capped at 30 minutes: the 'FDS run' column gives the outcome (completed, partial with the simulated time reached, or failed). No run is compared with experiment yet. Only 2 cases (Aalto, the cone and room-corner series) have simulations compared with experiment.",
+          "Generated inputs were then run with FDS 6.10.1 on a 2-core machine, the first file of each case, capped at 30 minutes: the 'FDS run' column gives the outcome (completed, partial with the simulated time reached, or failed). These capped runs are not compared with experiment. Only 3.1 Aalto Woods (14 cone files, compared with experiment) and 3.4 Atmospheric Dispersion (3 files, compared with the plume-rise correlation) have compared results.",
+          "Each built case has a user manual (FireTwins_User_Manual_<case>.docx) linked from its page on the website.",
           "A case is marked 'guide too sparse' when the guide lacks the values to build an input; nothing is invented to fill the gap."):
     d.add_paragraph(s, style="List Bullet")
 d.add_heading("3. Case-by-case register", 1)
@@ -46,11 +48,17 @@ for row in t.rows:
     for cell in row.cells:
         for p in cell.paragraphs:
             for run in p.runs: run.font.size = Pt(8)
-d.add_heading("4. Application gaps found", 1)
+d.add_heading("4. Files not yet built in partly built cases", 1)
+for sec, g in sorted(go.items(), key=lambda kv: key({"sec": kv[0]})):
+    w = g["built"].split()
+    if len(w) > 2 and w[0] != w[2]:
+        d.add_paragraph(sec + " " + next(c["name"] for c in cases if c["sec"] == sec) + ": " + g["built"], style="List Bullet")
+d.add_heading("5. Application gaps found", 1)
 for s in ("No typed leakage area or localized leakage (VTT, OLIVE-Fire, UL/NIJ).", "No periodic flow-only vent or grid stretching (TRNZ) (Sippola, LNG Dispersion).",
           "No Nusselt number override for surface heat transfer (Loughborough).", "Species aerosol and deposition options are written only as extra keywords (NIST soot gauge, Sippola).",
           "The ramp pause at a set oxygen level is not built (UMD Line Burner). Surface HORIZONTAL, per-reaction MATL products and N_O2 remain.",
-          "Fixed since the survey began: Surface MASS_FRACTION (commit e7b718b) and WIND U_STAR and TMP_REF (commit 34c599c)."):
+          "A material with two reactions cannot take N_O2 per reaction; a loaded cylindrical surface shows GEOMETRY as CARTESIAN in its dialog (it saves correctly); a new liquid material gets N_REACTIONS=1.",
+          "Fixed since the survey began: unset PROP values (RTI, C_FACTOR, OFFSET) are no longer written, DEVC TIME_AVERAGED=.FALSE. is kept (0.3.3), Surface MASS_FRACTION (commit e7b718b) and WIND U_STAR and TMP_REF (commit 34c599c)."):
     d.add_paragraph(s, style="List Bullet")
-out = os.path.join(HERE, "..", "FireTwins_VV_Case_Register_2026-12-21.docx")
+out = os.path.join(HERE, "..", "FireTwins_VV_Case_Register_2026-12-29.docx")
 d.save(out); print(out, dict(n))
