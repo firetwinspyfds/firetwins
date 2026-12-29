@@ -59,7 +59,7 @@ def build(chid, out_dir):
     material("CONCRETE", "NBSIR 88-3752", conductivity=1.8, specific_heat=1.04, density=2280.0)
     material("STEEL", "Drysdale, Intro to Fire Dynamics", emissivity=0.95, specific_heat=0.46, conductivity=45.8, density=7850.0)
     gyp = api.add_entity(Surface(name="GYPSUM BOARD", color="BEIGE", layers=[Layer(material_id="GYPSUM", thickness=0.013)]))   # walls and ceilings [G 1.2 cm, R 1.3 cm]
-    api.surfaces.set_extra(gyp, "DEFAULT", True)
+    api.surfaces.update(gyp, default=True)
     api.add_entity(Surface(name="CONCRETE FLOOR", color="GRAY 60", layers=[Layer(material_id="CONCRETE", thickness=0.102)]))   # cement board floor [R]
     api.add_entity(Surface(name="WOOD FLOOR", color="BURLY WOOD 4", layers=[Layer(material_id="YELLOW PINE", thickness=0.015)]))   # stairs and landing [R]
     api.add_entity(Surface(name="STEEL PLATE", color="BLACK", layers=[Layer(material_id="STEEL", thickness=0.005)]))   # burner pan [R]
