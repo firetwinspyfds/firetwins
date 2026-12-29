@@ -73,11 +73,11 @@ def build(series, n, out_dir):
         x0, x1, y0, y1 = vx * FT, (vx + 4) * FT, vy * FT, (vy + 8) * FT
         cov = Obstruction(name=f"VENT_{k + 1}", x_min=x0, x_max=x1, y_min=y0, y_max=y1, z_min=ct, z_max=H, surface_ids=["TILE"] * 3)    # [A] cover; the vent is opened by removing it
         if vop is not None and vop[0] == "M":
-            api.add_entity(Device(name=f"VENT_OPEN_{k + 1}", quantity="TIME", xyz=(0.0, 0.0, 0.0), setpoint=float(vop[1])))             # [G] manual opening time
+            api.add_entity(Device(name=f"VENT_OPEN_{k + 1}", quantity="TIME", xyz=(0.0, 0.0, 0.0), setpoint=float(vop[1]), initial_state=True))   # [G] manual opening time; cover removed
             cov.devc_id = f"VENT_OPEN_{k + 1}"
         elif vop is not None and vop[0] == "L":
             api.add_entity(Prop(name=f"LINK_{k + 1}", quantity="LINK TEMPERATURE", rti=148.0, c_factor=0.7, activation_temperature=float(vop[1])))   # [G] link; RTI and C factor of the sprinkler assumed for the vent [A]
-            api.add_entity(Device(name=f"VENT_LINK_{k + 1}", prop_id=f"LINK_{k + 1}", xyz=(x0 + 0.6, y0 + 1.2, ct - 0.11)))
+            api.add_entity(Device(name=f"VENT_LINK_{k + 1}", prop_id=f"LINK_{k + 1}", quantity="", xyz=(x0 + 0.6, y0 + 1.2, ct - 0.11), initial_state=True))
             cov.devc_id = f"VENT_LINK_{k + 1}"
         elif vop is not None and vop[0] == "O":
             continue                                                                                                                     # all open at start: no cover
@@ -90,7 +90,7 @@ def build(series, n, out_dir):
     api.add_entity(Prop(name="SPRINKLER", quantity="SPRINKLER LINK TEMPERATURE", rti=148.0, c_factor=0.7, activation_temperature=74.0))  # [G] the 74 or 100 C links of the tables are the vent links
     for i in range(7):
         for j in range(7):
-            api.add_entity(Device(name=f"SPK_{i + 1}_{j + 1}", prop_id="SPRINKLER", xyz=((35.08 + 10 * i) * FT, (14.83 + 10 * j) * FT, ct - 0.11)))             # [G] 11 cm below ceiling, [F] grid
+            api.add_entity(Device(name=f"SPK_{i + 1}_{j + 1}", prop_id="SPRINKLER", quantity="", xyz=((35.08 + 10 * i) * FT, (14.83 + 10 * j) * FT, ct - 0.11)))             # [G] 11 cm below ceiling, [F] grid
     # burner 1 m x 1 m, 0.6 m off the floor [G]
     bx, by = P[0] * FT, P[1] * FT
     api.add_entity(Obstruction(name="BURNER_BASE", x_min=bx - 0.5, x_max=bx + 0.5, y_min=by - 0.5, y_max=by + 0.5, z_min=0.0, z_max=0.6, surface_ids=["INERT"] * 3))

@@ -24,3 +24,5 @@
 - App gaps found and fixed:
   - Sprinkler spray needs a flow rate; none in the guide
   - No typed fusible-link vent: vent covers are obstructions removed by a device
+
+Correction 2026-12-29: the earlier inputs wrote QUANTITY=TEMPERATURE on the sprinkler and vent-link devices (overriding their PROP) and lacked INITIAL_STATE=.TRUE. on the vent devices (vents appeared instead of opening). Both fixed.
