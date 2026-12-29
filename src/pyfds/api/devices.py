@@ -51,9 +51,12 @@ class DeviceManager(DeviceSystems, _CollectionManager):
 
     def add_sprinkler(self, xyz: List[float], prop_id: str, **kwargs) -> Any:
         from pyfds.domain.model import Device
-        # QUANTITY comes from the property set; a set without one (or not created yet) needs it on the DEVC
-        own = any(p.name == prop_id and p.quantity for p in self._project.props)
-        d = Device(xyz=xyz, quantity="" if own else "SPRINKLER LINK TEMPERATURE", prop_id=prop_id,
+        # QUANTITY comes from the property set. Without one there: a link if the set has an activation temperature,
+        # otherwise TIME (a nozzle switched on by the clock)
+        prop = next((p for p in self._project.props if p.name == prop_id), None)
+        quantity = "" if prop and prop.quantity else (
+            "SPRINKLER LINK TEMPERATURE" if prop and prop.activation_temperature is not None else "TIME")
+        d = Device(xyz=xyz, quantity=quantity, prop_id=prop_id,
                    name=kwargs.pop("id", None) or f"SPK_{len(self.all())+1:03d}",
                    **kwargs)
         self.add(d)

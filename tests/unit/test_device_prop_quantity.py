@@ -22,7 +22,11 @@ def test_new_device_takes_the_prop_quantity():
     api.devices.add(d)
     assert d.quantity == ""
     assert api.devices.add_sprinkler([1.0, 1.0, 2.0], "LINK", id="c").quantity == ""
-    assert api.devices.add_sprinkler([1.0, 1.0, 2.0], "MISSING", id="d").quantity == "SPRINKLER LINK TEMPERATURE"
+    api.add_entity(Prop(name="NOZ", flow_rate=5.0))                       # a nozzle switched on by the clock
+    api.add_entity(Prop(name="BARE_LINK", activation_temperature=74.0))
+    assert api.devices.add_sprinkler([1.0, 1.0, 2.0], "NOZ", id="d").quantity == "TIME"
+    assert api.devices.add_sprinkler([1.0, 1.0, 2.0], "MISSING", id="f").quantity == "TIME"
+    assert api.devices.add_sprinkler([1.0, 1.0, 2.0], "BARE_LINK", id="g").quantity == "SPRINKLER LINK TEMPERATURE"
     assert api.add_entity(Device(name="e", prop_id="TC")).quantity == "TEMPERATURE"
 
 
