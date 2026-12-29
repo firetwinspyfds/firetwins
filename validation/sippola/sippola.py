@@ -31,9 +31,8 @@ def build(n, out_dir):
     api.species.set_extra(sp, "AEROSOL", ".TRUE.")                                                                  # [A] needed for the species to be a particle
     api.species.set_extra(sp, "MEAN_DIAMETER", f"{d}E-6")                                                          # [G]
     api.species.set_extra(sp, "DENSITY_SOLID", f"{rho}.")                                                          # [G]
-    api.species.set_extra(sp, "GRAVITATIONAL_DEPOSITION", ".TRUE.")                                                # [A]
-    api.species.set_extra(sp, "TURBULENT_DEPOSITION", ".TRUE.")
-    api.species.set_extra(sp, "THERMOPHORETIC_DEPOSITION", ".FALSE.")
+    api.project.misc.fds_extra = {"GRAVITATIONAL_DEPOSITION": ".TRUE.", "TURBULENT_DEPOSITION": ".TRUE.",   # [A] FDS reads these on &MISC
+                                  "THERMOPHORETIC_DEPOSITION": ".FALSE."}
     api.add_entity(Surface(name="INLET", vel=-v, spec_id_surf=["AEROSOL"], mass_fractions=[1.0e-6], color="BLUE"))     # [G] speed, [A] concentration
     api.add_entity(Surface(name="DUCT", roughness=0.0 if n <= 16 else 0.0015, color="GRAY"))                          # [G] smooth steel, or 1.5 mm insulation
     api.add_entity(Vent(name="INLET", surface_id="INLET", x_min=0, x_max=0, y_min=0, y_max=B, z_min=0, z_max=B))
