@@ -18,6 +18,26 @@ class DeviceManager(DeviceSystems, _CollectionManager):
         from pyfds.domain.model import Device
         super().__init__(api, Device)
 
+    def quantity_for_prop(self, prop_id, quantity: str) -> str:
+        """The QUANTITY a device keeps once it uses *prop_id* (empty: FDS takes the one of the PROP)."""
+        from pyfds.domain.model.devices import quantity_for_prop
+        return quantity_for_prop(self._project.props, prop_id, quantity)
+
+    def update(self, entity_or_name, **fields):
+        """As the base ``update``; a new PROP_ID also settles the quantity, unless the caller gives one."""
+        if "prop_id" in fields and "quantity" not in fields:
+            entity = self._resolve(entity_or_name)
+            quantity = self.quantity_for_prop(fields["prop_id"], entity.quantity)
+            if quantity != entity.quantity:
+                fields["quantity"] = quantity
+        return super().update(entity_or_name, **fields)
+
+    def update_many(self, entities_or_names, **fields):
+        if "prop_id" not in fields or "quantity" in fields:
+            return super().update_many(entities_or_names, **fields)
+        with self._api.history.transaction("edit devices (prop_id)"):
+            return [self.update(e, **fields) for e in [self._resolve(x) for x in entities_or_names]]
+
     def add_thermocouple(self, xyz: List[float], devc_id: str = "", **kwargs) -> Any:
         from pyfds.domain.model import Device
         # NB: Device.id is a read-only alias for .name (see FdsEntity) — the
@@ -31,7 +51,9 @@ class DeviceManager(DeviceSystems, _CollectionManager):
 
     def add_sprinkler(self, xyz: List[float], prop_id: str, **kwargs) -> Any:
         from pyfds.domain.model import Device
-        d = Device(xyz=xyz, quantity="TIME", prop_id=prop_id,
+        # QUANTITY comes from the property set; a set without one (or not created yet) needs it on the DEVC
+        own = any(p.name == prop_id and p.quantity for p in self._project.props)
+        d = Device(xyz=xyz, quantity="" if own else "SPRINKLER LINK TEMPERATURE", prop_id=prop_id,
                    name=kwargs.pop("id", None) or f"SPK_{len(self.all())+1:03d}",
                    **kwargs)
         self.add(d)

@@ -300,8 +300,11 @@ class EntityEditorModel:
         """A throwaway copy of the object with the unsaved edits applied (the project is untouched)."""
         probe = entity.model_copy(deep=True)
         if edited:
-            for name, value in self.changes(entity, edited).items():
+            changes = self.changes(entity, edited)
+            for name, value in changes.items():
                 setattr(probe, name, value)
+            if self.attr == "devices" and "prop_id" in changes and "quantity" not in changes:   # as DeviceManager.update will
+                probe.quantity = self.manager.quantity_for_prop(changes["prop_id"], probe.quantity)
         return probe
 
     def validate(self, entity: Any, edited: Dict[str, Any]) -> None:

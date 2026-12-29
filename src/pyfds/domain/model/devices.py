@@ -8,6 +8,18 @@ from typing import List, Optional, Tuple
 from pydantic import field_validator, model_validator
 
 
+def quantity_for_prop(props, prop_id: Optional[str], quantity: str) -> str:
+    """The QUANTITY a device keeps once it uses the property set *prop_id*. A DEVC without QUANTITY takes the one of its
+    PROP (sprinklers, links, smoke detectors), and writing the default TEMPERATURE would override it; a device left
+    without a quantity gets the default back when its PROP has none."""
+    own = any(p.name == prop_id and p.quantity for p in props)
+    if own and quantity == "TEMPERATURE":
+        return ""
+    if not own and not quantity:
+        return "TEMPERATURE"
+    return quantity
+
+
 class Device(FdsEntity):
     """&DEVC namelist."""
     name: str = "DefaultDevice"

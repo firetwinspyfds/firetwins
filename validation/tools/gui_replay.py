@@ -77,6 +77,9 @@ def replay_one(attr, title, ent, tag):
 pump(1200)
 api.project.chid = src.project.chid; api.project.title = src.project.title
 shot("G01_new_project")
+for e in src.project.props:                       # property sets first: devices pick them from a list
+    api.add_entity(e)
+if src.project.props: log["via_api"]["props"] = len(src.project.props)
 for attr, title in ORDER:
     ents = list(getattr(src, attr).all())
     if attr == "materials":                      # a residue has to exist before the material that names it
@@ -98,7 +101,7 @@ for attr, title in ORDER:
         if len(ents) > MAXDLG: log["via_api"][f"{attr} beyond the first {MAXDLG}"] = len(ents) - MAXDLG
         if attr in ("meshes", "surfaces", "obstructions", "devices"): shot(f"G_view_after_{attr}")
 # everything that has no editor, and the project settings, are copied through the api
-done = {a for a, _ in ORDER}
+done = {a for a, _ in ORDER} | {"props"}
 for k, v in vars(src.project).items():
     if k.startswith("_") or k in done: continue
     if isinstance(v, list) and v:

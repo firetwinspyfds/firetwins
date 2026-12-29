@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: a sprinkler, link or detector device created in the editor no longer gets `QUANTITY='TEMPERATURE'`, which overrode its property set.
+
 ## 0.3.3
 
 - Many more FDS keywords can be edited and survive opening and saving an input file, and 155 output quantities were added.

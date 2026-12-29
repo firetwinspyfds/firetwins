@@ -23,6 +23,11 @@ class AddEntityCommand(Command):
         self.description = f"add {type(entity).__name__} '{getattr(entity, 'name', '?')}'"
 
     def execute(self) -> CommandResult:
+        from pyfds.domain.model.devices import Device, quantity_for_prop
+        if isinstance(self._entity, Device) and self._entity.prop_id and "quantity" not in self._entity.model_fields_set:
+            quantity = quantity_for_prop(self._project.props, self._entity.prop_id, self._entity.quantity)
+            if quantity != self._entity.quantity:
+                self._entity.quantity = quantity
         try:
             self._project.add_entity(self._entity)
             return CommandResult.ok(f"Added {self.description}")
