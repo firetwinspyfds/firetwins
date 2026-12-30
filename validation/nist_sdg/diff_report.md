@@ -18,16 +18,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=40 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=2.30711e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=111.2 ours=117
@@ -372,16 +372,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=39.7 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=2.43627e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=111.5 ours=118
@@ -726,16 +726,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=38.9 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=2.26191e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=112.9 ours=119
@@ -1080,16 +1080,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=61.5 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=2.23443e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=210.2 ours=211
@@ -1434,16 +1434,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=63 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=2.33279e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=207.7 ours=208
@@ -1788,16 +1788,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=63.4 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=2.15974e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=207.8 ours=209
@@ -2142,16 +2142,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=44.7 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=6.10827e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=112.4 ours=114
@@ -2496,16 +2496,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=43.7 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=6.23663e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=111.3 ours=114
@@ -2850,16 +2850,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=43.6 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=5.78374e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=113.8 ours=116
@@ -3204,16 +3204,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=44.8 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=5.80596e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=114 ours=116
@@ -3558,16 +3558,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=70.2 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=5.88005e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=207.8 ours=207
@@ -3912,16 +3912,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=69.9 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=5.99488e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=210.6 ours=210
@@ -4266,16 +4266,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=68.4 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=6.23647e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=209.9 ours=209
@@ -4620,16 +4620,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=71.9 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=5.79627e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=207.5 ours=207
@@ -4974,16 +4974,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=42.8 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=5.88495e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=114.6 ours=116
@@ -5328,16 +5328,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=42.2 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=5.62317e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=113.7 ours=115
@@ -5682,16 +5682,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=43.4 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=5.56871e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=110.3 ours=112
@@ -6036,16 +6036,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=42.7 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=6.14672e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=112.5 ours=114
@@ -6390,16 +6390,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=66.3 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=5.76446e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=210.4 ours=208
@@ -6744,16 +6744,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=67.1 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=5.66239e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=208.4 ours=206
@@ -7098,16 +7098,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=64.9 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=5.83774e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=209.3 ours=207
@@ -7452,16 +7452,16 @@
     REAL    only in reference MESH#4                                     
     REAL    only in reference MESH#5                                     
     REAL    only in reference MESH#6                                     
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=False
     REAL    differs           MISC                                       GVEC: ref=9.80665,0,0 ours=0,0,-9.81
     REAL    reference only    MISC                                       SIMULATION_MODE=DNS
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=True
     REAL    differs           MISC                                       TMPA: ref=65.3 ours=20
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=False
     REAL    reference only    RADI                                       RADIATION=False
     REAL    only in reference SPEC LJ AIR                                
-    REAL    ours only         SPEC SOOT                                  GRAVITATIONAL_DEPOSITION=False
     REAL    reference only    SPEC SOOT                                  MASS_FRACTION_0=5.33768e-05
     REAL    differs           SPEC SOOT                                  MEAN_DIAMETER: ref=3.9e-07 ours=1e-07
-    REAL    ours only         SPEC SOOT                                  THERMOPHORETIC_DEPOSITION=True
-    REAL    ours only         SPEC SOOT                                  TURBULENT_DEPOSITION=False
     REAL    only in reference SURF ADIABATIC                             
     REAL    only in reference SURF SENSOR                                
     REAL    differs           SURF HOT                                   TMP_FRONT: ref=209.8 ours=207

@@ -55,13 +55,6 @@
   "sim_time": "300.00000",
   "note": ""
  },
- "3.40": {
-  "status": "FAILED",
-  "file": "pine_10p5O2_25",
-  "wall_min": 0,
-  "sim_time": "",
-  "note": "ERROR(328): SURF COFLOW SPEC OXYGEN not found. (CHID: pine_10p5O2_25) | ERROR: FDS was improperly set-up - FDS stopped (CHID: pine_10p5O2_25)"
- },
  "3.47": {
   "status": "TIMEOUT",
   "file": "Burro3",
@@ -89,13 +82,6 @@
   "wall_min": 30,
   "sim_time": "27.69757",
   "note": "steps 2200"
- },
- "3.66": {
-  "status": "TIMEOUT",
-  "file": "NIST_SDG-10p0-100-p39a",
-  "wall_min": 30,
-  "sim_time": "10.99255",
-  "note": "steps 3600"
  },
  "3.73": {
   "status": "TIMEOUT",

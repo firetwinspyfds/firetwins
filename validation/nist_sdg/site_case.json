@@ -43,7 +43,8 @@
   ]
  ],
  "gaps": [
-  "Species aerosol and deposition options (AEROSOL, THERMOPHORETIC_DEPOSITION, MEAN_DIAMETER and more) are written only as extra keywords: not typed in the Species model",
-  "Table row to file name mapping is mine"
+  "Species aerosol options (AEROSOL, MEAN_DIAMETER) and the deposition switches are written only as extra keywords, not typed",
+  "Table row to file name mapping is mine",
+  "Corrected on 30 December 2026: the files first published for this case did not start in FDS 6.10.1 because the deposition settings were written on the wrong input line. The downloads now set up correctly."
  ]
 }

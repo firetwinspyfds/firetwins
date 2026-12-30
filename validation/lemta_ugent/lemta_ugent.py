@@ -39,11 +39,11 @@ def build(code, size, out_dir):
     api.add_entity(Material(name=name, density=rho, conductivity=k, specific_heat=cp, absorption_coefficient=150.0, boiling_temperature=tb,
                             heat_of_reaction=hv, spec_ids=[name], nu_gases=[1.0], emissivity=1.0))
     api.add_entity(Material(name="STEEL", density=7850.0, conductivity=45.8, specific_heat=0.46, emissivity=0.8))          # [A] pan
-    api.materials.set_extra(name, "MASS_TRANSFER_COEFFICIENT", hm)                                                         # [G]
     api.add_entity(Reaction(name="FUEL", fuel=name, c=float(c), h=float(h), o=float(o), heat_of_combustion=hc, soot_yield=soot, co_yield=co,
                             radiative_fraction=rf))
     api.add_entity(Ramp(name="IGN", times=[0.0, T_IGN - 1, T_IGN], values=[1.0, 1.0, 0.0]))
     api.add_entity(Surface(name="POOL", layers=[Layer(material_id=name, thickness=DEPTH)], external_flux=25.0, ramp_ef="IGN", color="YELLOW"))   # [A] flux
+    api.surfaces.set_extra("POOL", "MASS_TRANSFER_COEFFICIENT", hm)                                                         # [G]
     api.add_entity(Surface(name="PAN", layers=[Layer(material_id="STEEL", thickness=0.002)], color="GRAY"))                   # [A]
     api.add_entity(Obstruction(name="POOL", x_min=-half, x_max=half, y_min=-half, y_max=half, z_min=0.0, z_max=DEPTH, surface_ids=["POOL", "PAN", "PAN"]))
     for nm, b in (("W1", (-half - 0.002, -half, -half, half)), ("W2", (half, half + 0.002, -half, half)),

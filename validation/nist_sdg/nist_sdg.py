@@ -41,9 +41,8 @@ def build(no, tag, out_dir):
     api.set_timing(t_end=60.0)                                                                             # [A]
     soot = api.add_entity(Species(name="SOOT"))
     api.species.set_extra(soot, "AEROSOL", ".TRUE.")                                                           # [A]
-    api.species.set_extra(soot, "THERMOPHORETIC_DEPOSITION", ".TRUE.")                                         # [G] thermophoretic deposition only
-    api.species.set_extra(soot, "TURBULENT_DEPOSITION", ".FALSE.")
-    api.species.set_extra(soot, "GRAVITATIONAL_DEPOSITION", ".FALSE.")
+    api.project.misc.fds_extra = {"THERMOPHORETIC_DEPOSITION": ".TRUE.",              # [G] thermophoretic deposition only; FDS reads these on &MISC
+                                  "TURBULENT_DEPOSITION": ".FALSE.", "GRAVITATIONAL_DEPOSITION": ".FALSE."}
     api.species.set_extra(soot, "MEAN_DIAMETER", "1.E-7")                                                       # [A]
     q = slpm / 1000.0 / 60.0                                                                               # [D] m3/s
     api.add_entity(Surface(name="INLET", volume_flow=-q, tmp_gas_front=T_IN, spec_id_surf=["SOOT"], mass_fractions=[conc * 1e-6 / RHO_AIR], color="BLUE"))   # [G]/[D] soot mg/m3 to kg/kg

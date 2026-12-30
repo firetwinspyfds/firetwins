@@ -47,6 +47,7 @@
   ]
  ],
  "gaps": [
-  "Per-reaction products of a material (species and material yields for each reaction) and the oxygen order of each reaction have no typed fields; they were written as extra keywords. A material with a conductivity ramp also gets CONDUCTIVITY written unless it equals the model default, but FDS says none should be given. Both are open fixes."
+  "Per-reaction products of a material (species and material yields for each reaction) and the oxygen order of each reaction have no typed fields; they were written as extra keywords. A material with a conductivity ramp also gets CONDUCTIVITY written unless it equals the model default, but FDS says none should be given. Both are open fixes.",
+  "Corrected on 30 December 2026: the files first published for this case did not start in FDS 6.10.1 because the indices of the material reactions were written in the wrong order. The downloads now set up correctly. The Materials dialog cannot yet save this two-reaction material; the user manual says what to correct."
  ]
 }

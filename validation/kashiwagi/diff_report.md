@@ -1,6 +1,6 @@
 # Kashiwagi_Gasification: FireTwins-generated vs firemodels/fds Validation input files
 
-## pine_10p5O2_25.fds  -  125 real, 8 benign
+## pine_10p5O2_25.fds  -  121 real, 8 benign
 
     REAL    differs           HEAD                                       CHID: ref=PINE_10P5O2_25_1C ours=PINE_10P5O2_25
     REAL    differs           MESH#1                                     XB: ref=-0.028,0.048,-0.038,0.038,-0.038,0.038 ours=0,0.076,0,0.076,0,0.076
@@ -30,33 +30,29 @@
     REAL    reference only    MATL PINE                                  ADJUST_H=False
     REAL    differs           MATL PINE                                  CONDUCTIVITY_RAMP: ref=K DRY WOOD ours=K_PINE
     REAL    ours only         MATL PINE                                  EMISSIVITY=1
-    REAL    reference only    MATL PINE                                  MATL_ID(1,2)=CHAR
-    REAL    ours only         MATL PINE                                  MATL_ID(2,1)=CHAR
-    REAL    reference only    MATL PINE                                  NU_MATL(1,2)=0.3
-    REAL    ours only         MATL PINE                                  NU_MATL(2,1)=0.3
+    REAL    ours only         MATL PINE                                  NU_SPEC(1,2)=1.2
     REAL    reference only    MATL PINE                                  NU_SPEC(1:2,2)=-0.5,1.2
-    REAL    ours only         MATL PINE                                  NU_SPEC(2,1)=1.2
     REAL    ours only         MATL PINE                                  NU_SPEC(2,2)=-0.5
     REAL    reference only    MATL PINE                                  N_O2=0,0.7
     REAL    ours only         MATL PINE                                  N_O2(2)=0.7
     REAL    reference only    MATL PINE                                  N_T=0,0
     REAL    ours only         MATL PINE                                  SPECIFIC_HEAT=2.5
     REAL    reference only    MATL PINE                                  SPECIFIC_HEAT_RAMP=C_V DRY WOOD
+    REAL    ours only         MATL PINE                                  SPEC_ID(1,2)=FUEL VAPOR
     REAL    reference only    MATL PINE                                  SPEC_ID(1:2,2)=OXYGEN,FUEL VAPOR
-    REAL    ours only         MATL PINE                                  SPEC_ID(2,1)=FUEL VAPOR
     REAL    ours only         MATL PINE                                  SPEC_ID(2,2)=OXYGEN
     REAL    reference only    MATL CHAR                                  ADJUST_H=False
     REAL    differs           MATL CHAR                                  CONDUCTIVITY_RAMP: ref=K + K_R CHAR ours=K_CHAR
     REAL    ours only         MATL CHAR                                  EMISSIVITY=1
     REAL    reference only    MATL CHAR                                  GAS_DIFFUSION_DEPTH=0.001
     REAL    ours only         MATL CHAR                                  NU_SPEC=3.66
-    REAL    ours only         MATL CHAR                                  NU_SPEC(1,2)=-2.67
     REAL    reference only    MATL CHAR                                  NU_SPEC(1:2,1)=-2.67,3.66
+    REAL    ours only         MATL CHAR                                  NU_SPEC(2,1)=-2.67
     REAL    ours only         MATL CHAR                                  SPECIFIC_HEAT=1.5
     REAL    reference only    MATL CHAR                                  SPECIFIC_HEAT_RAMP=C_V CHAR
     REAL    ours only         MATL CHAR                                  SPEC_ID=CARBON DIOXIDE
-    REAL    ours only         MATL CHAR                                  SPEC_ID(1,2)=OXYGEN
     REAL    reference only    MATL CHAR                                  SPEC_ID(1:2,1)=OXYGEN,CARBON DIOXIDE
+    REAL    ours only         MATL CHAR                                  SPEC_ID(2,1)=OXYGEN
     REAL    differs           MATL ASH                                   CONDUCTIVITY_RAMP: ref=K + K_R ASH ours=K_ASH
     REAL    ours only         MATL ASH                                   EMISSIVITY=1
     REAL    ours only         MATL ASH                                   SPECIFIC_HEAT=1.5
@@ -136,7 +132,7 @@
     benign  ours only         RADI                                       RADIATION_ITERATIONS=1
     benign  ours only         VENT OPEN MB ZMAX                          ID=TOP
 
-## pine_10p5O2_40.fds  -  125 real, 8 benign
+## pine_10p5O2_40.fds  -  121 real, 8 benign
 
     REAL    differs           HEAD                                       CHID: ref=PINE_10P5O2_40_1C ours=PINE_10P5O2_40
     REAL    differs           MESH#1                                     XB: ref=-0.028,0.048,-0.038,0.038,-0.038,0.038 ours=0,0.076,0,0.076,0,0.076
@@ -166,33 +162,29 @@
     REAL    reference only    MATL PINE                                  ADJUST_H=False
     REAL    differs           MATL PINE                                  CONDUCTIVITY_RAMP: ref=K DRY WOOD ours=K_PINE
     REAL    ours only         MATL PINE                                  EMISSIVITY=1
-    REAL    reference only    MATL PINE                                  MATL_ID(1,2)=CHAR
-    REAL    ours only         MATL PINE                                  MATL_ID(2,1)=CHAR
-    REAL    reference only    MATL PINE                                  NU_MATL(1,2)=0.3
-    REAL    ours only         MATL PINE                                  NU_MATL(2,1)=0.3
+    REAL    ours only         MATL PINE                                  NU_SPEC(1,2)=1.2
     REAL    reference only    MATL PINE                                  NU_SPEC(1:2,2)=-0.5,1.2
-    REAL    ours only         MATL PINE                                  NU_SPEC(2,1)=1.2
     REAL    ours only         MATL PINE                                  NU_SPEC(2,2)=-0.5
     REAL    reference only    MATL PINE                                  N_O2=0,0.7
     REAL    ours only         MATL PINE                                  N_O2(2)=0.7
     REAL    reference only    MATL PINE                                  N_T=0,0
     REAL    ours only         MATL PINE                                  SPECIFIC_HEAT=2.5
     REAL    reference only    MATL PINE                                  SPECIFIC_HEAT_RAMP=C_V DRY WOOD
+    REAL    ours only         MATL PINE                                  SPEC_ID(1,2)=FUEL VAPOR
     REAL    reference only    MATL PINE                                  SPEC_ID(1:2,2)=OXYGEN,FUEL VAPOR
-    REAL    ours only         MATL PINE                                  SPEC_ID(2,1)=FUEL VAPOR
     REAL    ours only         MATL PINE                                  SPEC_ID(2,2)=OXYGEN
     REAL    reference only    MATL CHAR                                  ADJUST_H=False
     REAL    differs           MATL CHAR                                  CONDUCTIVITY_RAMP: ref=K + K_R CHAR ours=K_CHAR
     REAL    ours only         MATL CHAR                                  EMISSIVITY=1
     REAL    reference only    MATL CHAR                                  GAS_DIFFUSION_DEPTH=0.001
     REAL    ours only         MATL CHAR                                  NU_SPEC=3.66
-    REAL    ours only         MATL CHAR                                  NU_SPEC(1,2)=-2.67
     REAL    reference only    MATL CHAR                                  NU_SPEC(1:2,1)=-2.67,3.66
+    REAL    ours only         MATL CHAR                                  NU_SPEC(2,1)=-2.67
     REAL    ours only         MATL CHAR                                  SPECIFIC_HEAT=1.5
     REAL    reference only    MATL CHAR                                  SPECIFIC_HEAT_RAMP=C_V CHAR
     REAL    ours only         MATL CHAR                                  SPEC_ID=CARBON DIOXIDE
-    REAL    ours only         MATL CHAR                                  SPEC_ID(1,2)=OXYGEN
     REAL    reference only    MATL CHAR                                  SPEC_ID(1:2,1)=OXYGEN,CARBON DIOXIDE
+    REAL    ours only         MATL CHAR                                  SPEC_ID(2,1)=OXYGEN
     REAL    differs           MATL ASH                                   CONDUCTIVITY_RAMP: ref=K + K_R ASH ours=K_ASH
     REAL    ours only         MATL ASH                                   EMISSIVITY=1
     REAL    ours only         MATL ASH                                   SPECIFIC_HEAT=1.5
@@ -272,7 +264,7 @@
     benign  ours only         RADI                                       RADIATION_ITERATIONS=1
     benign  ours only         VENT OPEN MB ZMAX                          ID=TOP
 
-## pine_21O2_25.fds  -  125 real, 8 benign
+## pine_21O2_25.fds  -  121 real, 8 benign
 
     REAL    differs           HEAD                                       CHID: ref=PINE_21O2_25_1C ours=PINE_21O2_25
     REAL    differs           MESH#1                                     XB: ref=-0.028,0.048,-0.038,0.038,-0.038,0.038 ours=0,0.076,0,0.076,0,0.076
@@ -302,33 +294,29 @@
     REAL    reference only    MATL PINE                                  ADJUST_H=False
     REAL    differs           MATL PINE                                  CONDUCTIVITY_RAMP: ref=K DRY WOOD ours=K_PINE
     REAL    ours only         MATL PINE                                  EMISSIVITY=1
-    REAL    reference only    MATL PINE                                  MATL_ID(1,2)=CHAR
-    REAL    ours only         MATL PINE                                  MATL_ID(2,1)=CHAR
-    REAL    reference only    MATL PINE                                  NU_MATL(1,2)=0.3
-    REAL    ours only         MATL PINE                                  NU_MATL(2,1)=0.3
+    REAL    ours only         MATL PINE                                  NU_SPEC(1,2)=1.2
     REAL    reference only    MATL PINE                                  NU_SPEC(1:2,2)=-0.5,1.2
-    REAL    ours only         MATL PINE                                  NU_SPEC(2,1)=1.2
     REAL    ours only         MATL PINE                                  NU_SPEC(2,2)=-0.5
     REAL    reference only    MATL PINE                                  N_O2=0,0.7
     REAL    ours only         MATL PINE                                  N_O2(2)=0.7
     REAL    reference only    MATL PINE                                  N_T=0,0
     REAL    ours only         MATL PINE                                  SPECIFIC_HEAT=2.5
     REAL    reference only    MATL PINE                                  SPECIFIC_HEAT_RAMP=C_V DRY WOOD
+    REAL    ours only         MATL PINE                                  SPEC_ID(1,2)=FUEL VAPOR
     REAL    reference only    MATL PINE                                  SPEC_ID(1:2,2)=OXYGEN,FUEL VAPOR
-    REAL    ours only         MATL PINE                                  SPEC_ID(2,1)=FUEL VAPOR
     REAL    ours only         MATL PINE                                  SPEC_ID(2,2)=OXYGEN
     REAL    reference only    MATL CHAR                                  ADJUST_H=False
     REAL    differs           MATL CHAR                                  CONDUCTIVITY_RAMP: ref=K + K_R CHAR ours=K_CHAR
     REAL    ours only         MATL CHAR                                  EMISSIVITY=1
     REAL    reference only    MATL CHAR                                  GAS_DIFFUSION_DEPTH=0.001
     REAL    ours only         MATL CHAR                                  NU_SPEC=3.66
-    REAL    ours only         MATL CHAR                                  NU_SPEC(1,2)=-2.67
     REAL    reference only    MATL CHAR                                  NU_SPEC(1:2,1)=-2.67,3.66
+    REAL    ours only         MATL CHAR                                  NU_SPEC(2,1)=-2.67
     REAL    ours only         MATL CHAR                                  SPECIFIC_HEAT=1.5
     REAL    reference only    MATL CHAR                                  SPECIFIC_HEAT_RAMP=C_V CHAR
     REAL    ours only         MATL CHAR                                  SPEC_ID=CARBON DIOXIDE
-    REAL    ours only         MATL CHAR                                  SPEC_ID(1,2)=OXYGEN
     REAL    reference only    MATL CHAR                                  SPEC_ID(1:2,1)=OXYGEN,CARBON DIOXIDE
+    REAL    ours only         MATL CHAR                                  SPEC_ID(2,1)=OXYGEN
     REAL    differs           MATL ASH                                   CONDUCTIVITY_RAMP: ref=K + K_R ASH ours=K_ASH
     REAL    ours only         MATL ASH                                   EMISSIVITY=1
     REAL    ours only         MATL ASH                                   SPECIFIC_HEAT=1.5
@@ -408,7 +396,7 @@
     benign  ours only         RADI                                       RADIATION_ITERATIONS=1
     benign  ours only         VENT OPEN MB ZMAX                          ID=TOP
 
-## pine_21O2_40.fds  -  125 real, 8 benign
+## pine_21O2_40.fds  -  121 real, 8 benign
 
     REAL    differs           HEAD                                       CHID: ref=PINE_21O2_40_1C ours=PINE_21O2_40
     REAL    differs           MESH#1                                     XB: ref=-0.028,0.048,-0.038,0.038,-0.038,0.038 ours=0,0.076,0,0.076,0,0.076
@@ -438,33 +426,29 @@
     REAL    reference only    MATL PINE                                  ADJUST_H=False
     REAL    differs           MATL PINE                                  CONDUCTIVITY_RAMP: ref=K DRY WOOD ours=K_PINE
     REAL    ours only         MATL PINE                                  EMISSIVITY=1
-    REAL    reference only    MATL PINE                                  MATL_ID(1,2)=CHAR
-    REAL    ours only         MATL PINE                                  MATL_ID(2,1)=CHAR
-    REAL    reference only    MATL PINE                                  NU_MATL(1,2)=0.3
-    REAL    ours only         MATL PINE                                  NU_MATL(2,1)=0.3
+    REAL    ours only         MATL PINE                                  NU_SPEC(1,2)=1.2
     REAL    reference only    MATL PINE                                  NU_SPEC(1:2,2)=-0.5,1.2
-    REAL    ours only         MATL PINE                                  NU_SPEC(2,1)=1.2
     REAL    ours only         MATL PINE                                  NU_SPEC(2,2)=-0.5
     REAL    reference only    MATL PINE                                  N_O2=0,0.7
     REAL    ours only         MATL PINE                                  N_O2(2)=0.7
     REAL    reference only    MATL PINE                                  N_T=0,0
     REAL    ours only         MATL PINE                                  SPECIFIC_HEAT=2.5
     REAL    reference only    MATL PINE                                  SPECIFIC_HEAT_RAMP=C_V DRY WOOD
+    REAL    ours only         MATL PINE                                  SPEC_ID(1,2)=FUEL VAPOR
     REAL    reference only    MATL PINE                                  SPEC_ID(1:2,2)=OXYGEN,FUEL VAPOR
-    REAL    ours only         MATL PINE                                  SPEC_ID(2,1)=FUEL VAPOR
     REAL    ours only         MATL PINE                                  SPEC_ID(2,2)=OXYGEN
     REAL    reference only    MATL CHAR                                  ADJUST_H=False
     REAL    differs           MATL CHAR                                  CONDUCTIVITY_RAMP: ref=K + K_R CHAR ours=K_CHAR
     REAL    ours only         MATL CHAR                                  EMISSIVITY=1
     REAL    reference only    MATL CHAR                                  GAS_DIFFUSION_DEPTH=0.001
     REAL    ours only         MATL CHAR                                  NU_SPEC=3.66
-    REAL    ours only         MATL CHAR                                  NU_SPEC(1,2)=-2.67
     REAL    reference only    MATL CHAR                                  NU_SPEC(1:2,1)=-2.67,3.66
+    REAL    ours only         MATL CHAR                                  NU_SPEC(2,1)=-2.67
     REAL    ours only         MATL CHAR                                  SPECIFIC_HEAT=1.5
     REAL    reference only    MATL CHAR                                  SPECIFIC_HEAT_RAMP=C_V CHAR
     REAL    ours only         MATL CHAR                                  SPEC_ID=CARBON DIOXIDE
-    REAL    ours only         MATL CHAR                                  SPEC_ID(1,2)=OXYGEN
     REAL    reference only    MATL CHAR                                  SPEC_ID(1:2,1)=OXYGEN,CARBON DIOXIDE
+    REAL    ours only         MATL CHAR                                  SPEC_ID(2,1)=OXYGEN
     REAL    differs           MATL ASH                                   CONDUCTIVITY_RAMP: ref=K + K_R ASH ours=K_ASH
     REAL    ours only         MATL ASH                                   EMISSIVITY=1
     REAL    ours only         MATL ASH                                   SPECIFIC_HEAT=1.5
@@ -544,7 +528,7 @@
     benign  ours only         RADI                                       RADIATION_ITERATIONS=1
     benign  ours only         VENT OPEN MB ZMAX                          ID=TOP
 
-## pine_N2_25.fds  -  125 real, 8 benign
+## pine_N2_25.fds  -  121 real, 8 benign
 
     REAL    differs           HEAD                                       CHID: ref=PINE_N2_25_1C ours=PINE_N2_25
     REAL    differs           MESH#1                                     XB: ref=-0.028,0.048,-0.038,0.038,-0.038,0.038 ours=0,0.076,0,0.076,0,0.076
@@ -574,33 +558,29 @@
     REAL    reference only    MATL PINE                                  ADJUST_H=False
     REAL    differs           MATL PINE                                  CONDUCTIVITY_RAMP: ref=K DRY WOOD ours=K_PINE
     REAL    ours only         MATL PINE                                  EMISSIVITY=1
-    REAL    reference only    MATL PINE                                  MATL_ID(1,2)=CHAR
-    REAL    ours only         MATL PINE                                  MATL_ID(2,1)=CHAR
-    REAL    reference only    MATL PINE                                  NU_MATL(1,2)=0.3
-    REAL    ours only         MATL PINE                                  NU_MATL(2,1)=0.3
+    REAL    ours only         MATL PINE                                  NU_SPEC(1,2)=1.2
     REAL    reference only    MATL PINE                                  NU_SPEC(1:2,2)=-0.5,1.2
-    REAL    ours only         MATL PINE                                  NU_SPEC(2,1)=1.2
     REAL    ours only         MATL PINE                                  NU_SPEC(2,2)=-0.5
     REAL    reference only    MATL PINE                                  N_O2=0,0.7
     REAL    ours only         MATL PINE                                  N_O2(2)=0.7
     REAL    reference only    MATL PINE                                  N_T=0,0
     REAL    ours only         MATL PINE                                  SPECIFIC_HEAT=2.5
     REAL    reference only    MATL PINE                                  SPECIFIC_HEAT_RAMP=C_V DRY WOOD
+    REAL    ours only         MATL PINE                                  SPEC_ID(1,2)=FUEL VAPOR
     REAL    reference only    MATL PINE                                  SPEC_ID(1:2,2)=OXYGEN,FUEL VAPOR
-    REAL    ours only         MATL PINE                                  SPEC_ID(2,1)=FUEL VAPOR
     REAL    ours only         MATL PINE                                  SPEC_ID(2,2)=OXYGEN
     REAL    reference only    MATL CHAR                                  ADJUST_H=False
     REAL    differs           MATL CHAR                                  CONDUCTIVITY_RAMP: ref=K + K_R CHAR ours=K_CHAR
     REAL    ours only         MATL CHAR                                  EMISSIVITY=1
     REAL    reference only    MATL CHAR                                  GAS_DIFFUSION_DEPTH=0.001
     REAL    ours only         MATL CHAR                                  NU_SPEC=3.66
-    REAL    ours only         MATL CHAR                                  NU_SPEC(1,2)=-2.67
     REAL    reference only    MATL CHAR                                  NU_SPEC(1:2,1)=-2.67,3.66
+    REAL    ours only         MATL CHAR                                  NU_SPEC(2,1)=-2.67
     REAL    ours only         MATL CHAR                                  SPECIFIC_HEAT=1.5
     REAL    reference only    MATL CHAR                                  SPECIFIC_HEAT_RAMP=C_V CHAR
     REAL    ours only         MATL CHAR                                  SPEC_ID=CARBON DIOXIDE
-    REAL    ours only         MATL CHAR                                  SPEC_ID(1,2)=OXYGEN
     REAL    reference only    MATL CHAR                                  SPEC_ID(1:2,1)=OXYGEN,CARBON DIOXIDE
+    REAL    ours only         MATL CHAR                                  SPEC_ID(2,1)=OXYGEN
     REAL    differs           MATL ASH                                   CONDUCTIVITY_RAMP: ref=K + K_R ASH ours=K_ASH
     REAL    ours only         MATL ASH                                   EMISSIVITY=1
     REAL    ours only         MATL ASH                                   SPECIFIC_HEAT=1.5
@@ -680,7 +660,7 @@
     benign  ours only         RADI                                       RADIATION_ITERATIONS=1
     benign  ours only         VENT OPEN MB ZMAX                          ID=TOP
 
-## pine_N2_40.fds  -  125 real, 8 benign
+## pine_N2_40.fds  -  121 real, 8 benign
 
     REAL    differs           HEAD                                       CHID: ref=PINE_N2_40_1C ours=PINE_N2_40
     REAL    differs           MESH#1                                     XB: ref=-0.028,0.048,-0.038,0.038,-0.038,0.038 ours=0,0.076,0,0.076,0,0.076
@@ -710,33 +690,29 @@
     REAL    reference only    MATL PINE                                  ADJUST_H=False
     REAL    differs           MATL PINE                                  CONDUCTIVITY_RAMP: ref=K DRY WOOD ours=K_PINE
     REAL    ours only         MATL PINE                                  EMISSIVITY=1
-    REAL    reference only    MATL PINE                                  MATL_ID(1,2)=CHAR
-    REAL    ours only         MATL PINE                                  MATL_ID(2,1)=CHAR
-    REAL    reference only    MATL PINE                                  NU_MATL(1,2)=0.3
-    REAL    ours only         MATL PINE                                  NU_MATL(2,1)=0.3
+    REAL    ours only         MATL PINE                                  NU_SPEC(1,2)=1.2
     REAL    reference only    MATL PINE                                  NU_SPEC(1:2,2)=-0.5,1.2
-    REAL    ours only         MATL PINE                                  NU_SPEC(2,1)=1.2
     REAL    ours only         MATL PINE                                  NU_SPEC(2,2)=-0.5
     REAL    reference only    MATL PINE                                  N_O2=0,0.7
     REAL    ours only         MATL PINE                                  N_O2(2)=0.7
     REAL    reference only    MATL PINE                                  N_T=0,0
     REAL    ours only         MATL PINE                                  SPECIFIC_HEAT=2.5
     REAL    reference only    MATL PINE                                  SPECIFIC_HEAT_RAMP=C_V DRY WOOD
+    REAL    ours only         MATL PINE                                  SPEC_ID(1,2)=FUEL VAPOR
     REAL    reference only    MATL PINE                                  SPEC_ID(1:2,2)=OXYGEN,FUEL VAPOR
-    REAL    ours only         MATL PINE                                  SPEC_ID(2,1)=FUEL VAPOR
     REAL    ours only         MATL PINE                                  SPEC_ID(2,2)=OXYGEN
     REAL    reference only    MATL CHAR                                  ADJUST_H=False
     REAL    differs           MATL CHAR                                  CONDUCTIVITY_RAMP: ref=K + K_R CHAR ours=K_CHAR
     REAL    ours only         MATL CHAR                                  EMISSIVITY=1
     REAL    reference only    MATL CHAR                                  GAS_DIFFUSION_DEPTH=0.001
     REAL    ours only         MATL CHAR                                  NU_SPEC=3.66
-    REAL    ours only         MATL CHAR                                  NU_SPEC(1,2)=-2.67
     REAL    reference only    MATL CHAR                                  NU_SPEC(1:2,1)=-2.67,3.66
+    REAL    ours only         MATL CHAR                                  NU_SPEC(2,1)=-2.67
     REAL    ours only         MATL CHAR                                  SPECIFIC_HEAT=1.5
     REAL    reference only    MATL CHAR                                  SPECIFIC_HEAT_RAMP=C_V CHAR
     REAL    ours only         MATL CHAR                                  SPEC_ID=CARBON DIOXIDE
-    REAL    ours only         MATL CHAR                                  SPEC_ID(1,2)=OXYGEN
     REAL    reference only    MATL CHAR                                  SPEC_ID(1:2,1)=OXYGEN,CARBON DIOXIDE
+    REAL    ours only         MATL CHAR                                  SPEC_ID(2,1)=OXYGEN
     REAL    differs           MATL ASH                                   CONDUCTIVITY_RAMP: ref=K + K_R ASH ours=K_ASH
     REAL    ours only         MATL ASH                                   EMISSIVITY=1
     REAL    ours only         MATL ASH                                   SPECIFIC_HEAT=1.5

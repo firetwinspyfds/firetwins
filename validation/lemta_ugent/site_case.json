@@ -44,6 +44,7 @@
   ]
  ],
  "gaps": [
-  "The mass transfer coefficient of a liquid material has no typed field; it was written as an extra keyword. The solid-phase thermocouple depth now uses the typed DEVC depth field added in the batch."
+  "The mass transfer coefficient of a liquid surface has no typed field; it is written as an extra keyword. The solid-phase thermocouple depth uses the typed DEVC depth field.",
+  "Corrected on 30 December 2026: the files first published for this case did not start in FDS 6.10.1 because the mass transfer coefficient was written on the material instead of the surface. The downloads now set up correctly."
  ]
 }

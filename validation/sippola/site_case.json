@@ -1,7 +1,7 @@
 {
  "sec": "3.83",
- "stage": 2,
- "result": "Differences found: 119 to 120 real per file (31 files)",
+ "stage": 4,
+ "result": "Differences found: 119 to 120 real per file (31 files); results: does not agree, rough ducts about 100 times low on wall and ceiling",
  "page": "sippola-aerosol-deposition.html",
  "folder": "sippola",
  "script": "sippola.py",
@@ -40,7 +40,57 @@
   ]
  ],
  "gaps": [
-  "Species aerosol and deposition options are extra keywords, not typed",
-  "No typed periodic-flow vent"
- ]
+  "Species aerosol options are extra keywords, not typed",
+  "No typed periodic-flow vent",
+  "Corrected on 30 December 2026: the files first published for this case did not start in FDS 6.10.1 because the deposition settings were written on the wrong input line. The downloads now set up correctly."
+ ],
+ "measured": {
+  "verdict": "Our results do not agree with the measurements. The floor is closest. In the rough ducts the wall and ceiling deposition velocities are typically about 100 times too low. A likely reason, which we have not tested, is that our input is a 2 m duct with a simple inlet, while the NIST input models a 14 m periodic duct with forced flow. Our velocity is derived from the slope of the deposited mass and the inlet concentration.",
+  "img": "sippola-results.png",
+  "alt": "Deposition velocity on ceiling, wall and floor, our run against experiment, 31 tests, logarithmic axes.",
+  "head": [
+   "Duct",
+   "Surface",
+   "Median ratio, our run / experiment",
+   "Within a factor of 3"
+  ],
+  "rows": [
+   [
+    "Smooth, tests 1-16",
+    "Ceiling",
+    "2.6",
+    "6 of 16"
+   ],
+   [
+    "Smooth, tests 1-16",
+    "Wall",
+    "0.4",
+    "10 of 16"
+   ],
+   [
+    "Smooth, tests 1-16",
+    "Floor",
+    "0.77",
+    "15 of 16"
+   ],
+   [
+    "Rough, tests 17-31",
+    "Ceiling",
+    "0.0085",
+    "1 of 15"
+   ],
+   [
+    "Rough, tests 17-31",
+    "Wall",
+    "0.0081",
+    "1 of 15"
+   ],
+   [
+    "Rough, tests 17-31",
+    "Floor",
+    "0.21",
+    "6 of 15"
+   ]
+  ]
+ }
 }

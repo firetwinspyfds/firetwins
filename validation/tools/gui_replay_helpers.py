@@ -6,6 +6,8 @@ SH = os.path.join(tempfile.gettempdir(), "gui_case", "shots")
 app = QApplication.instance() or QApplication([])
 from pyfds.gui.theme import apply_theme, saved_theme
 apply_theme(saved_theme(), app, remember=False)
+from pyfds.plugins import addon as _addon
+_addon.discover_addons = lambda *a, **k: 0      # installed add-ons stay out of the manual screenshots
 from pyfds.gui.main_window import MainWindow
 win = MainWindow(); win.resize(1500, 900); win.show()
 def pump(ms=300):

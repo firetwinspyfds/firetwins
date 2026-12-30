@@ -9,12 +9,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=45 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=22 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -137,12 +137,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=45 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=22 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -265,12 +265,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=38 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=21.8 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -393,12 +393,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=46 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=22.2 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -521,12 +521,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=46 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=22.4 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -649,12 +649,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=43 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=24.1 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -777,12 +777,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=44 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=23 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -905,12 +905,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=43 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=23 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -1033,12 +1033,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=42 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=22.9 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -1161,12 +1161,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=46 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=23 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -1289,12 +1289,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=44 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=23.1 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -1417,12 +1417,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=27 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=26.9 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -1545,11 +1545,11 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=25.4 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -1672,12 +1672,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=35 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=25.6 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -1800,12 +1800,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=26 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=25.9 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -1928,12 +1928,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=41 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=25.9 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -2056,12 +2056,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=26 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=22 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -2184,12 +2184,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=26 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=22 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -2312,12 +2312,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=38 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=22.6 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -2440,12 +2440,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=43 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=22.8 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -2568,12 +2568,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=28 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=23.2 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -2696,12 +2696,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=32 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=24.8 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -2824,12 +2824,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=31 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=23.4 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -2952,12 +2952,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=39 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=23.9 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -3080,12 +3080,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=44 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=24.7 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -3208,12 +3208,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=33 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=24.3 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -3336,12 +3336,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=28 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=26.1 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -3464,12 +3464,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=27 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=26.8 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -3592,12 +3592,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=32 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=27 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -3720,12 +3720,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=22 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=27.6 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 
@@ -3848,12 +3848,12 @@
     REAL    only in reference MESH#4                                     
     REAL    differs           TIME                                       T_END: ref=35 ours=20
     REAL    reference only    MISC                                       BNDF_DEFAULT=False
+    REAL    ours only         MISC                                       GRAVITATIONAL_DEPOSITION=True
     REAL    differs           MISC                                       HUMIDITY: ref=282 ours=40
+    REAL    ours only         MISC                                       THERMOPHORETIC_DEPOSITION=False
     REAL    differs           MISC                                       TMPA: ref=27.2 ours=20
-    REAL    ours only         SPEC AEROSOL                               GRAVITATIONAL_DEPOSITION=True
+    REAL    ours only         MISC                                       TURBULENT_DEPOSITION=True
     REAL    reference only    SPEC AEROSOL                               MASS_FRACTION_0=1e-05
-    REAL    ours only         SPEC AEROSOL                               THERMOPHORETIC_DEPOSITION=False
-    REAL    ours only         SPEC AEROSOL                               TURBULENT_DEPOSITION=True
     REAL    only in reference WIND#1                                     
     REAL    only in reference VENT PERIODIC FLOW ONLY                    
     REAL    only in reference SLCF CELL_CENTERED=True PBY=0 QUANTITY=U-VELOCITY 

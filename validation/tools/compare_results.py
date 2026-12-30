@@ -79,5 +79,44 @@ def restivo():
         head=["Line", "Peak, experiment (m/s)", "Peak, our run (m/s)", "RMS difference (m/s)"], rows=table))
 
 
+def sippola():
+    exp = {}
+    for r in rows(EXP / "Sippola_Aerosol_Deposition/Sippola_deposition_velocity.csv")[1:]:
+        for i in range(0, len(r) - 6, 10):
+            if r[i].strip():
+                exp.setdefault(int(float(r[i])), np.array([num(x) for x in r[i + 4:i + 7]]))
+    conc = 1.0e-6 * 1.204                                     # inlet aerosol concentration of our input, kg/m3
+    ours = {}
+    for n in sorted(exp):
+        a = np.array([[num(v) for v in r] for r in rows(RUNS / f"sippola/Sippola_Test_{n:02d}_devc.csv")[2:]])
+        late = a[:, 0] >= 10
+        ours[n] = np.array([np.polyfit(a[late, 0], a[late, k], 1)[0] / conc for k in (1, 2, 3)])   # deposition velocity, m/s
+    names = ("Ceiling", "Wall", "Floor")
+    fig, ax = plt.subplots(1, 3, figsize=(12, 4.4))
+    for k, (a, name) in enumerate(zip(ax, names)):
+        x, y = np.array([exp[n][k] for n in ours]), np.array([ours[n][k] for n in ours])
+        lim = [min(x.min(), y.min()) / 2, max(x.max(), y.max()) * 2]
+        a.loglog(lim, lim, "k-", lw=0.8)
+        for f in (0.5, 2):
+            a.loglog(lim, [f * v for v in lim], "k:", lw=0.8)
+        smooth = np.array([n <= 16 for n in ours])
+        a.loglog(x[smooth], y[smooth], "o", ms=5, color="#d55e00", label="smooth duct")
+        a.loglog(x[~smooth], y[~smooth], "s", ms=5, color="#0072b2", label="rough duct")
+        a.set_xlim(lim); a.set_ylim(lim); a.set_title(name); a.set_xlabel("experiment (m/s)"); a.set_ylabel("our run (m/s)")
+    ax[0].legend(fontsize=8); plt.tight_layout(); plt.savefig(IMG / "sippola-results.png", dpi=100); plt.close()
+    table = []
+    for label, group in (("Smooth, tests 1-16", range(1, 17)), ("Rough, tests 17-31", range(17, 32))):
+        for k, name in enumerate(names):
+            rat = np.array([ours[n][k] / exp[n][k] for n in group])
+            table.append([label, name, f"{np.median(rat):.2g}", f"{int(np.sum((rat > 1 / 3) & (rat < 3)))} of {len(rat)}"])
+    save("sippola", "does not agree, rough ducts about 100 times low on wall and ceiling", dict(
+        verdict="Our results do not agree with the measurements. The floor is closest. In the rough ducts the wall and ceiling deposition velocities are typically "
+                "about 100 times too low. A likely reason, which we have not tested, is that our input is a 2 m duct with a simple inlet, while the NIST input "
+                "models a 14 m periodic duct with forced flow. Our velocity is derived from the slope of the deposited mass and the inlet concentration.",
+        img="sippola-results.png", alt="Deposition velocity on ceiling, wall and floor, our run against experiment, 31 tests, logarithmic axes.",
+        head=["Duct", "Surface", "Median ratio, our run / experiment", "Within a factor of 3"], rows=table))
+
+
 frankman()
 restivo()
+sippola()

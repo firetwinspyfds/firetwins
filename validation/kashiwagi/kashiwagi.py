@@ -49,14 +49,14 @@ def build(case, out_dir):
                                        MaterialReaction(a=1.1e5, e=8.8e4, n_s=1.0, heat_of_reaction=-5700.0)]))
     pine_x = {}
     for key, val in (("N_O2(2)", 0.7), ("SPEC_ID(1,1)", "'FUEL VAPOR'"), ("NU_SPEC(1,1)", 0.70), ("MATL_ID(1,1)", "'CHAR'"), ("NU_MATL(1,1)", 0.30),
-                     ("SPEC_ID(2,1)", "'FUEL VAPOR'"), ("SPEC_ID(2,2)", "'OXYGEN'"), ("NU_SPEC(2,1)", 1.20), ("NU_SPEC(2,2)", -0.5),
-                     ("MATL_ID(2,1)", "'CHAR'"), ("NU_MATL(2,1)", 0.30)):
+                     ("SPEC_ID(1,2)", "'FUEL VAPOR'"), ("SPEC_ID(2,2)", "'OXYGEN'"), ("NU_SPEC(1,2)", 1.20), ("NU_SPEC(2,2)", -0.5),
+                     ("MATL_ID(1,2)", "'CHAR'"), ("NU_MATL(1,2)", 0.30)):     # indices are (species, reaction)
         pine_x[key] = str(val)
     api.materials.get("PINE").fds_extra = pine_x             # indexed keywords: N_O2 is a scalar typed field, so these go in as raw text
     api.add_entity(Material(name="CHAR", density=108.0, conductivity=0.5, conductivity_ramp="K_CHAR", specific_heat=1.5, emissivity=1.0,
                             reactions=[MaterialReaction(a=5.0e8, e=1.4e5, n_s=1.0, heat_of_reaction=-20000.0)]))
     char_x = {}
-    for key, val in (("N_O2(1)", 0.8), ("SPEC_ID(1,1)", "'CARBON DIOXIDE'"), ("SPEC_ID(1,2)", "'OXYGEN'"), ("NU_SPEC(1,1)", 3.66), ("NU_SPEC(1,2)", -2.67),
+    for key, val in (("N_O2(1)", 0.8), ("SPEC_ID(1,1)", "'CARBON DIOXIDE'"), ("SPEC_ID(2,1)", "'OXYGEN'"), ("NU_SPEC(1,1)", 3.66), ("NU_SPEC(2,1)", -2.67),
                      ("MATL_ID(1,1)", "'ASH'"), ("NU_MATL(1,1)", 0.01)):
         char_x[key] = str(val)
     api.materials.get("CHAR").fds_extra = char_x
